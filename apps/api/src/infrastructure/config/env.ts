@@ -1,0 +1,41 @@
+/**
+ * Configuração da API (variáveis de ambiente / arquivo .env na raiz).
+ * Veja .env.example para a explicação de cada uma.
+ */
+import { randomBytes } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+
+// Carrega o .env da raiz do repositório (quando existir)
+for (const file of [path.resolve(process.cwd(), '.env'), path.resolve(process.cwd(), '../../.env')]) {
+  if (existsSync(file)) {
+    process.loadEnvFile(file);
+    break;
+  }
+}
+
+const isProduction = process.env.NODE_ENV === 'production';
+const driver = (process.env.DATA_DRIVER || 'memory').toLowerCase();
+if (driver !== 'memory' && driver !== 'postgres') throw new Error(`DATA_DRIVER inválido: ${driver}`);
+
+let sessionSecret = process.env.SESSION_SECRET || '';
+if (!sessionSecret) {
+  if (isProduction) throw new Error('Defina SESSION_SECRET em produção (ex.: openssl rand -hex 32).');
+  sessionSecret = randomBytes(32).toString('hex'); // dev: novo a cada início (logins expiram ao reiniciar)
+}
+
+export const env = {
+  isProduction,
+  port: Number(process.env.PORT || 3000),
+  dataDriver: driver as 'memory' | 'postgres',
+  databaseUrl: process.env.DATABASE_URL || '',
+  databaseSsl: process.env.DATABASE_SSL === 'true',
+  sessionSecret,
+  sessionHours: Number(process.env.SESSION_HOURS || 8),
+  adminEmail: process.env.ADMIN_EMAIL || (isProduction ? '' : 'admin@iap.local'),
+  adminPassword: process.env.ADMIN_PASSWORD || (isProduction ? '' : 'admin12345'),
+  /** Pasta do site compilado (apps/web/dist). Em produção a API também serve o site. */
+  webDist: process.env.WEB_DIST || '',
+  /** Quantos proxies confiáveis existem na frente (para pegar o IP real no limite de envios) */
+  trustProxy: Number(process.env.TRUST_PROXY || 1),
+};

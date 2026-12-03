@@ -1,26 +1,38 @@
-# Imagem de PRODUÇÃO local: gera o build estático e serve com nginx.
-# Usada pelo serviço "prod" (profile "prod") do docker-compose.yml.
+# Imagem de PRODUÇÃO: um único servidor Node que entrega a API (/api) e o site.
+# Usada pelo serviço "app" (profile "prod") do docker-compose.yml e serve
+# para hospedar em qualquer lugar que rode Docker (Render, Fly.io, Railway...).
 
-# ---- 1) build ----
+# ---- 1) build do site e da API ----
 FROM node:22-alpine AS build
 WORKDIR /app
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json tsconfig.base.json ./
+COPY packages/shared/package.json packages/shared/
+COPY apps/api/package.json apps/api/
+COPY apps/web/package.json apps/web/
 RUN npm ci
 COPY . .
-
-# Variáveis públicas embutidas no build (vêm do .env via docker-compose)
-ARG VITE_USE_MOCK=true
-ARG VITE_SUPABASE_URL=
-ARG VITE_SUPABASE_ANON_KEY=
-ARG VITE_SITE_URL=https://exemplo.org
-ENV VITE_USE_MOCK=$VITE_USE_MOCK \
-    VITE_SUPABASE_URL=$VITE_SUPABASE_URL \
-    VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY \
-    VITE_SITE_URL=$VITE_SITE_URL
+# Endereço público do site (Open Graph / compartilhamento)
+ARG SITE_URL=https://exemplo.org
+ENV SITE_URL=$SITE_URL
 RUN npm run build
 
-# ---- 2) servidor ----
-FROM nginx:1.27-alpine
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist /usr/share/nginx/html
-EXPOSE 80
+# ---- 2) execução ----
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production \
+    PORT=3000 \
+    WEB_DIST=/app/web
+COPY package.json package-lock.json ./
+COPY packages/shared/package.json packages/shared/
+COPY apps/api/package.json apps/api/
+COPY apps/web/package.json apps/web/
+# Só as dependências de execução da API (o resto já está no bundle)
+RUN npm ci --omit=dev --workspace @iap/api && npm cache clean --force
+COPY --from=build /app/apps/api/dist apps/api/dist
+COPY --from=build /app/apps/api/migrations apps/api/migrations
+COPY --from=build /app/apps/web/dist web
+
+USER node
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1:3000/api/health || exit 1
+CMD ["node", "apps/api/dist/server.js"]

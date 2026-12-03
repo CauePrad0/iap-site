@@ -1,16 +1,16 @@
-# Imagem de DESENVOLVIMENTO (servidor do Vite com hot reload).
-# Usada pelo serviço "web" do docker-compose.yml.
+# Imagem de DESENVOLVIMENTO (usada pelos serviços "api" e "web" do docker-compose.yml).
+# O código é montado como volume; aqui só instalamos as dependências.
 FROM node:22-alpine
 
 WORKDIR /app
 
-# Instala as dependências primeiro (aproveita o cache do Docker)
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json tsconfig.base.json ./
+COPY packages/shared/package.json packages/shared/
+COPY apps/api/package.json apps/api/
+COPY apps/web/package.json apps/web/
 RUN npm ci
 
-# O código é montado como volume pelo compose; esta cópia serve para
-# a imagem também funcionar sozinha.
 COPY . .
 
-EXPOSE 5173
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+EXPOSE 3000 5173
+CMD ["npm", "run", "dev"]

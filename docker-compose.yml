@@ -1,35 +1,93 @@
 # Uso:
-#   docker compose up                      → site em modo desenvolvimento: http://localhost:5173
-#   docker compose --profile prod up prod  → build final com nginx:        http://localhost:8080
-# Os modos mock/Supabase são escolhidos no arquivo .env (veja .env.example).
+#   docker compose up                          → site http://localhost:5173 + API http://localhost:3000 (dados em memória)
+#   docker compose --profile db up             → idem + Postgres local (use DATA_DRIVER=postgres no .env)
+#   docker compose --profile prod up --build app → versão final (Node serve site + API) em http://localhost:8080
+# Portas ocupadas? Troque com WEB_PORT, API_PORT, DB_PORT e PROD_PORT no .env.
+
+x-dev: &dev
+  build:
+    context: .
+    dockerfile: Dockerfile
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - .:/app                                   # código montado → hot reload
+    # node_modules do container (Linux), separados dos do seu sistema
+    - node_modules:/app/node_modules
+    - api_node_modules:/app/apps/api/node_modules
+    - web_node_modules:/app/apps/web/node_modules
+    - shared_node_modules:/app/packages/shared/node_modules
 
 services:
-  web:
-    build:
-      context: .
-      dockerfile: Dockerfile
+  api:
+    <<: *dev
+    command: npm run dev --workspace @iap/api
     ports:
-      - "5173:5173"
-    volumes:
-      - .:/app                      # código montado → hot reload
-      - node_modules:/app/node_modules  # node_modules do container (Linux), separado do seu
+      - "${API_PORT:-3000}:3000"
     environment:
+      PORT: "3000"
+      DATA_DRIVER: ${DATA_DRIVER:-memory}
+      # Dentro do Docker o banco se chama "db" (serviço abaixo)
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-postgres://iap:iap@db:5432/iap}
+    depends_on:
+      db:
+        condition: service_healthy
+        required: false   # só espera o banco quando o profile "db" estiver ligado
+
+  web:
+    <<: *dev
+    command: sh -c "cd apps/web && npx vite --host 0.0.0.0 --port 5173 --strictPort"
+    ports:
+      - "${WEB_PORT:-5173}:5173"
+    environment:
+      API_PROXY_TARGET: http://api:3000
       # Garante o hot reload mesmo quando o sistema não repassa eventos de arquivo ao container
       WATCH_POLLING: "true"
-    # O Vite lê o arquivo .env direto da pasta montada; sem .env = modo mock.
+    depends_on:
+      - api
 
-  prod:
+  db:
+    profiles: ["db", "prod"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: iap
+      POSTGRES_PASSWORD: iap
+      POSTGRES_DB: iap
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iap -d iap"]
+      interval: 3s
+      retries: 20
+
+  app:
     profiles: ["prod"]
     build:
       context: .
       dockerfile: Dockerfile.prod
       args:
-        VITE_USE_MOCK: ${VITE_USE_MOCK:-true}
-        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
-        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:-}
-        VITE_SITE_URL: ${VITE_SITE_URL:-https://exemplo.org}
+        SITE_URL: ${SITE_URL:-https://exemplo.org}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DRIVER: ${PROD_DATA_DRIVER:-postgres}
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-postgres://iap:iap@db:5432/iap}
+      # Só para testar localmente; em produção de verdade defina um segredo forte
+      SESSION_SECRET: ${SESSION_SECRET:-segredo-local-apenas-para-teste-troque-em-producao}
+      TRUST_PROXY: "0"
     ports:
-      - "${PROD_PORT:-8080}:80"   # mude com PROD_PORT=8081 se a 8080 estiver ocupada
+      - "${PROD_PORT:-8080}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   node_modules:
+  api_node_modules:
+  web_node_modules:
+  shared_node_modules:
+  db_data:

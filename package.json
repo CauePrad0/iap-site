@@ -1,32 +1,26 @@
 {
   "name": "instituicao-ana-prado",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "typecheck": "tsc -b"
+    "dev": "npm run dev --workspace @iap/api & npm run dev --workspace @iap/web",
+    "dev:api": "npm run dev --workspace @iap/api",
+    "dev:web": "npm run dev --workspace @iap/web",
+    "build": "npm run build --workspace @iap/web && npm run build --workspace @iap/api",
+    "start": "npm run start --workspace @iap/api",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "create-admin": "npm run create-admin --workspace @iap/api --"
   },
-  "dependencies": {
-    "@fontsource/cormorant-garamond": "^5.3.0",
-    "@fontsource/lato": "^5.3.0",
-    "@supabase/supabase-js": "^2.118.0",
-    "i18next": "^26.7.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-i18next": "^17.1.11",
-    "react-router-dom": "^7.18.5"
+  "engines": {
+    "node": ">=22"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.4",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.2.1",
-    "tailwindcss": "^4.3.4",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.5"
+    "typescript": "^7.0.2"
   }
 }

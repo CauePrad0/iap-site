@@ -3,8 +3,43 @@
 Site da **Instituição Ana Prado (IAP)**, obra social de Pau Amarelo (PE), em homenagem à vovó Ana Prado (1951–2023).
 Idiomas: português (padrão), espanhol e inglês.
 
-Stack: React + Vite + TypeScript + Tailwind CSS · react-i18next · Supabase (só para os depoimentos).
-O resultado é um **site estático** (pasta `dist/`), que pode ser hospedado de graça (Cloudflare Pages, Netlify…).
+> Termos da casa, em todos os idiomas: sempre **Instituição** e sempre **contribuir / contribuição**.
+
+## Arquitetura
+
+Monorepo com npm workspaces, organizado em **Clean Architecture**:
+
+```
+packages/shared/        Contrato comum: tipos, limites e validação (zod) usados pelo site E pela API
+apps/api/               Backend Node.js + TypeScript (Express)
+  src/domain/             Entidades (Testimonial, Admin), erros e portas (interfaces de repositório/serviços)
+  src/application/        Casos de uso: SubmitTestimonial, ListPublicTestimonials, ModerateTestimonial,
+                          DeleteTestimonial, AuthenticateAdmin, EnsureAdmin...
+  src/infrastructure/     Implementações: memória, Postgres (+ migrations), scrypt, token HMAC, config
+  src/interfaces/http/    Express: rotas, controllers, middlewares (auth, rate limit, erros)
+  src/main.ts             Composition root (liga tudo)
+  migrations/*.sql        Banco de dados (aplicado automaticamente ao iniciar)
+  tests/                  Testes (vitest + supertest)
+apps/web/               Frontend React + TypeScript + Vite + Tailwind
+  src/domain/             Tipos e portas (TestimonialGateway, AdminGateway)
+  src/application/        Casos de uso (conteúdo, envio/moderação de depoimentos)
+  src/infrastructure/     Cliente HTTP da API, i18n (traduções)
+  src/presentation/       Páginas, componentes, vidro líquido (glass/), estilos
+  src/config/site.ts      ← configuração editável
+  src/content/            ← textos e obras editáveis
+```
+
+As dependências apontam sempre para dentro: `presentation → application → domain` e `infrastructure → domain`.
+Trocar o banco (memória ↔ Postgres) ou o transporte (HTTP) não muda nenhum caso de uso.
+
+### Visual: vidro líquido
+Inspirado em https://liquidglass.onemorethink.dev (que usa um shader WebGL). Aqui o efeito é recriado com CSS + filtro SVG, sem WebGL, leve e acessível:
+- **Refração real** nas bordas (mapa de deslocamento gerado para o tamanho e o raio de cada elemento) com **dispersão cromática** — Chrome, Edge e Android.
+- Safari, Firefox e iPhone recebem um vidro **fosco** (blur + brilho), sem refração.
+- Aro especular que acompanha a direção do ponteiro, reflexo superior, sombreado interno e sombra projetada.
+- Botões "líquidos": incham com efeito de mola, achatam ao clicar e seguem levemente o ponteiro.
+- Respeita "reduzir movimento", "reduzir transparência" e "aumentar contraste" do sistema.
+- Componente: `apps/web/src/presentation/glass/Glass.tsx` (`<Glass variant="panel|bar|clear|tinted|gold|frost">`).
 
 ---
 
@@ -16,29 +51,33 @@ O resultado é um **site estático** (pasta `dist/`), que pode ser hospedado de 
 docker compose up
 ```
 
-Abra **http://localhost:5173**. Sem nenhuma configuração, o site sobe em **modo mock** (depoimentos de exemplo, salvos só no navegador).
+- Site: **http://localhost:5173** · API: **http://localhost:3000/api/health**
+- Sem configurar nada, a API usa **dados em memória** (depoimentos de exemplo; somem ao reiniciar).
+- Admin de desenvolvimento em **/admin**: `admin@iap.local` / `admin12345`.
 
 | Ação | Comando |
 |---|---|
-| Subir (em segundo plano) | `docker compose up -d` |
+| Subir em segundo plano | `docker compose up -d` |
 | Parar | `docker compose down` |
-| Ver logs | `docker compose logs -f web` |
-| Rebuild (após mudar `package.json`) | `docker compose up --build` (se der erro de dependência: `docker compose down -v` e suba de novo) |
-| Testar a versão final (build + nginx) | `docker compose --profile prod up --build prod` → **http://localhost:8080** |
-| …se a porta 8080 estiver ocupada | `PROD_PORT=8081 docker compose --profile prod up --build prod` |
+| Ver logs | `docker compose logs -f api web` |
+| Rebuild (mudou `package.json`) | `docker compose down -v && docker compose up --build` |
+| Com Postgres local | `DATA_DRIVER=postgres` no `.env` e `docker compose --profile db up` |
+| Versão final (como em produção) | `docker compose --profile prod up --build app` → **http://localhost:8080** |
+| Porta ocupada? | defina `WEB_PORT`, `API_PORT`, `DB_PORT` ou `PROD_PORT` no `.env` |
 
-O código fica montado no container, então qualquer arquivo salvo atualiza a página na hora (hot reload).
-O `node_modules` do container fica num volume separado, para não conflitar com o do seu sistema.
+O código fica montado nos containers: salvar um arquivo atualiza a página (site) ou reinicia a API.
+Os `node_modules` dos containers ficam em volumes separados, sem conflitar com os do seu sistema.
 
 ### Sem Docker
-
-Requer Node.js 20+.
+Requer Node.js 22+.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # gera a pasta dist/
-npm run preview    # serve o dist/ localmente
+npm run dev          # API (porta 3000) + site (porta 5173)
+npm test             # testes da API
+npm run typecheck    # checagem de tipos de tudo
+npm run build        # gera apps/web/dist e apps/api/dist
+npm start            # roda a API compilada (defina WEB_DIST=apps/web/dist para servir o site junto)
 ```
 
 ---
@@ -47,134 +86,86 @@ npm run preview    # serve o dist/ localmente
 
 | O quê | Arquivo |
 |---|---|
-| E-mail de contato, Pix, Zelle, números de impacto, números financeiros, redes sociais, imagem da capa | `src/config/site.ts` |
-| Texto da página Inicial e da Nossa História (por idioma) | `src/content/pt.json`, `es.json`, `en.json` |
-| Obras (cartões da página Obras) | `src/content/works.json` |
-| Textos da interface (menus, botões, formulários) | `src/i18n/locales/pt.json`, `es.json`, `en.json` |
-| Fotos e imagens | pasta `public/images/` |
-| Ilustração provisória da capa | `src/components/CoverIllustration.tsx` (melhor: só preencher `coverImage` em `site.ts`) |
+| E-mail de contato, Pix, Zelle, números, redes sociais, **foto de fundo** | `apps/web/src/config/site.ts` |
+| Texto da Inicial e da Nossa História (por idioma) | `apps/web/src/content/pt.json`, `es.json`, `en.json` |
+| Obras (cartões da página Obras) | `apps/web/src/content/works.json` |
+| Textos da interface (menus, botões, formulários) | `apps/web/src/infrastructure/i18n/locales/*.json` |
+| Fotos e imagens | `apps/web/public/images/` |
 
 Procure por **`[PREENCHER]`** para achar tudo que ainda é placeholder.
 
+### Foto de fundo (qualidade máxima)
+A foto é servida **exatamente como o arquivo original**, sem recompressão, sem filtro e sem véu por cima. Para trocar:
+1. Coloque a imagem em `apps/web/public/images/` (de preferência com **2560 px ou mais** de largura, para ficar nítida em telas grandes).
+2. Em `site.ts → backgroundImage`, ajuste `src`, `width`, `height` e `focus` (o ponto da foto que fica visível no celular, ex.: `'35% 60%'`).
+3. Atualize também o `preload` em `apps/web/index.html`.
+
 ### Nossa História
-Cada item de `"sections"` é um bloco com título, parágrafos e (opcional) uma foto:
-
+Cada item de `"sections"` é um bloco com título, parágrafos e (opcional) foto:
 ```json
-{
-  "title": "Como tudo começou",
-  "paragraphs": ["Primeiro parágrafo…", "Segundo parágrafo…"],
-  "image": { "src": "/images/historia/foto1.jpg", "alt": "Descrição da foto para quem não enxerga", "caption": "Legenda" }
-}
+{ "title": "Como tudo começou", "paragraphs": ["…", "…"],
+  "image": { "src": "/images/historia/foto1.jpg", "alt": "Descrição da foto", "caption": "Legenda" } }
 ```
 
-### Adicionar uma nova obra
-Em `src/content/works.json`, copie um bloco e ajuste. Já existe um bloco-modelo (`"hidden": true`) que não aparece no site.
-
+### Nova obra
+Em `apps/web/src/content/works.json`, copie um bloco (há um modelo com `"hidden": true`):
 ```json
-{
-  "id": "biblioteca",
-  "icon": "book",                      // basket | cookie | book | hands | heart
-  "image": "/images/obras/biblioteca.jpg",  // ou "" para mostrar só o ícone
-  "hidden": false,
-  "pt": { "title": "Biblioteca", "summary": "…", "details": ["…"], "facts": ["Quando: …", "Onde: …"] },
-  "es": { "title": "Biblioteca", "summary": "…", "details": ["…"], "facts": ["…"] },
-  "en": { "title": "Library", "summary": "…", "details": ["…"], "facts": ["…"] }
-}
+{ "id": "biblioteca", "icon": "book", "image": "/images/obras/biblioteca.jpg", "hidden": false,
+  "pt": { "title": "Biblioteca", "summary": "…", "details": ["…"], "facts": ["Quando: …"] },
+  "es": { … }, "en": { … } }
 ```
-Se faltar a tradução de algum idioma (título vazio), o site mostra o texto em português.
-
-### Números
-Em `site.ts`, cada número tem `value` (número puro, sem pontos), `format` opcional (`'currencyBRL'`, `'currencyUSD'`), `prefix`/`suffix` (ex.: `'+'`, `' kg'`) e o rótulo nos 3 idiomas. A formatação (1.500 / 1,500) se ajusta ao idioma.
-
-### Imagens
-- Use JPG para fotos, com até ~1600 px de largura e ~300 KB (ex.: https://squoosh.app para comprimir).
-- `public/images/ana.jpg` — foto de vovó Ana na capa (hoje é um recorte do logo).
-- `public/images/qrcode-pix.png` — **hoje é um QR falso de exemplo**; troque pelo QR gerado no app do banco.
-- `public/logo.png` é usado no compartilhamento (Open Graph). Os favicons (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`) e `logo-192.jpg` foram gerados a partir do logo.
+Ícones: `basket`, `cookie`, `book`, `hands`, `heart`. Sem tradução, aparece o texto em português.
 
 ---
 
-## 3. Depoimentos: modo mock × Supabase
+## 3. Depoimentos e administração
 
-O modo é escolhido no arquivo **`.env`** (copie de `.env.example`):
+- Envio público → status **pendente**. Só depoimentos **aprovados** aparecem no site.
+- Exibidos sempre no idioma original (o autor escolhe o idioma no formulário).
+- Validação igual no site e na API (`packages/shared`), e limites também no banco.
+- Anti-spam: campo invisível (honeypot), tempo mínimo de preenchimento, 5 envios / 15 min por IP.
+- Login do /admin: senha com scrypt, sessão em cookie `httpOnly` + `SameSite=Strict` (e `Secure` em produção), 10 tentativas / 15 min por IP.
 
-```bash
-cp .env.example .env
-```
+### API
+| Método | Rota | Acesso |
+|---|---|---|
+| GET | `/api/health` | público |
+| GET | `/api/testimonials` | público (só aprovados) |
+| POST | `/api/testimonials` | público (vira pendente) |
+| POST / GET / DELETE | `/api/admin/session` | login / quem sou eu / sair |
+| GET | `/api/admin/testimonials?status=pending` | admin |
+| PATCH | `/api/admin/testimonials/:id` `{ "status": "approved" \| "rejected" }` | admin |
+| DELETE | `/api/admin/testimonials/:id` | admin |
 
-| Modo | `.env` |
-|---|---|
-| **Mock** (padrão, sem backend) | `VITE_USE_MOCK=true` |
-| **Supabase** | `VITE_USE_MOCK=false` + `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` |
+### Banco de dados
+`DATA_DRIVER=memory` (padrão) ou `DATA_DRIVER=postgres` + `DATABASE_URL`.
+As tabelas são criadas automaticamente pelas migrations de `apps/api/migrations/` ao iniciar a API.
 
-Depois de mudar o `.env`, o Vite reinicia sozinho (se não, `docker compose restart web`).
+**Postgres grátis na nuvem (Supabase):** crie o projeto → *Project Settings → Database → Connection string* (URI, “Session pooler”) → use em `DATABASE_URL` com `DATABASE_SSL=true`. O RLS fica ativado sem políticas, então a API pública automática do Supabase não expõe nada; só o servidor Node acessa o banco.
 
-> No modo mock, o `/admin` abre **sem login** e mostra um aviso de que é só para desenvolvimento. Os dados ficam no `localStorage` do navegador.
-
-### Como funcionam as regras (Row Level Security)
-- O público **só consegue inserir** depoimentos com status `pending` e consentimento marcado, e **só consegue ler** os `approved`.
-- Só usuários cadastrados na tabela **`admins`** podem ver pendentes, aprovar, rejeitar e excluir.
-- O banco também limita tamanhos (nome ≤ 80, relação ≤ 120, texto entre 20 e 2000 caracteres).
-- No site: campo invisível “honeypot”, tempo mínimo de preenchimento e intervalo de 3 minutos entre envios no mesmo navegador.
-- Os depoimentos aparecem sempre no idioma em que foram escritos (o autor escolhe o idioma no formulário).
-
-### Opção A — Supabase na nuvem (plano gratuito)
-1. Crie um projeto em https://supabase.com.
-2. Em **SQL Editor**, cole e rode todo o conteúdo de `supabase/migrations/20261102000000_testimonials.sql` (cria tabelas, função `is_admin` e políticas).
-3. Em **Project Settings → API**, copie a *Project URL* e a *anon / publishable key* para o `.env`. **Nunca** use a `service_role` key no site.
-4. Em **Authentication → Sign In / Providers**, desative “Allow new users to sign up” (só administradores entram).
-
-### Opção B — Supabase local (Supabase CLI, usa o Docker por conta própria)
-```bash
-npx supabase init      # cria supabase/config.toml (mantém a pasta migrations)
-npx supabase start     # sobe o Supabase local e aplica as migrations + seed.sql
-```
-No `.env`, use `VITE_SUPABASE_URL=http://127.0.0.1:54321` e a *anon key* exibida no terminal (`npx supabase status` mostra de novo).
-O painel local fica em http://127.0.0.1:54323. Para recriar o banco do zero: `npx supabase db reset`. Para parar: `npx supabase stop`.
-(O navegador acessa o Supabase pelo `localhost`, então funciona também com o site rodando no Docker.)
-
-### Criar o usuário administrador
-1. No painel do Supabase: **Authentication → Users → Add user → Create new user** (e-mail + senha, marque *Auto Confirm User*).
-2. No **SQL Editor**, rode (trocando o e-mail):
-   ```sql
-   insert into public.admins (user_id)
-   select id from auth.users where email = 'admin@exemplo.org';
-   ```
-3. Acesse **/admin** no site e entre com esse e-mail e senha.
-
-Para remover um admin: `delete from public.admins where user_id = (select id from auth.users where email = '…');`
+### Criar administradores
+- Pelo `.env`: `ADMIN_EMAIL` e `ADMIN_PASSWORD` (criado ao iniciar a API, se ainda não existir).
+- Pelo terminal (Postgres), cria ou troca a senha:
+  ```bash
+  npm run create-admin -- coordenacao@exemplo.org "uma-senha-forte"
+  # no Docker:
+  docker compose exec api npm run create-admin --workspace @iap/api -- coordenacao@exemplo.org "uma-senha-forte"
+  ```
 
 ---
 
-## 4. Deploy (grátis)
+## 4. Deploy
 
-Configuração de build em qualquer serviço:
-- **Comando de build:** `npm run build`
-- **Pasta de saída:** `dist`
-- **Variáveis de ambiente:** `VITE_USE_MOCK=false`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_SITE_URL` (ex.: `https://anaprado.org`)
+O `Dockerfile.prod` gera **um único servidor Node** que entrega o site e a API (sem servidor extra).
 
-**Cloudflare Pages:** Workers & Pages → Create → Pages → conecte o repositório Git (GitHub/GitLab) → preset “Vite” (ou os valores acima) → adicione as variáveis → Deploy.
-**Netlify:** Add new site → Import from Git → mesmos valores.
-
-O arquivo `public/_redirects` faz as rotas (`/doar`, `/obras`…) funcionarem ao recarregar a página. Depois, configure o domínio próprio no painel do serviço.
-
-> Se você publicar com `VITE_USE_MOCK=true`, os depoimentos não serão salvos de verdade (aparece o aviso “modo de demonstração”).
-
----
-
-## 5. Estrutura
-
+Variáveis obrigatórias em produção:
 ```
-public/                 imagens, favicons, _redirects, robots.txt
-src/config/site.ts      configuração central
-src/content/            textos de conteúdo e obras
-src/i18n/               traduções da interface
-src/components/         Header, Footer, ornamentos, ilustração da capa…
-src/pages/              Capa, Inicial, História, Obras, Depoimentos, Doar, Admin
-src/lib/testimonials/   mock + Supabase (mesma interface)
-supabase/migrations/    SQL da tabela e das políticas
-supabase/seed.sql       dados de exemplo para o Supabase local
-Dockerfile              imagem de desenvolvimento (Vite)
-Dockerfile.prod         build estático + nginx
-docker-compose.yml      serviços "web" (dev) e "prod" (profile prod)
+DATA_DRIVER=postgres
+DATABASE_URL=...            # ex.: Supabase (grátis)
+DATABASE_SSL=true
+SESSION_SECRET=...          # openssl rand -hex 32
+ADMIN_EMAIL=... / ADMIN_PASSWORD=...   # primeiro administrador
+SITE_URL=https://seu-dominio.org       # também como build arg
 ```
+
+Opções de hospedagem de baixo custo: **Render** (Web Service com Docker, plano gratuito — "dorme" sem acesso e acorda em ~30 s), **Fly.io**, **Railway** ou **Koyeb**. Aponte para o repositório, escolha `Dockerfile.prod`, porta `3000` e cadastre as variáveis acima. Health check: `/api/health`.
