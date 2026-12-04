@@ -1,43 +1,46 @@
 import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { SplitTitle, EASE } from '../motion';
+import { HeartIcon } from '../icons';
+import { Blob, Squiggle } from './Doodles';
 
 /**
- * Abertura editorial das páginas internas: número da seção, título grande
- * que entra palavra por palavra e uma introdução alinhada à direita.
+ * Abertura das páginas internas: etiqueta com coraçãozinho, título grande
+ * e acolhedor, um sublinhado feito à mão e a introdução logo abaixo.
  */
 export default function PageHero({
-  index,
   label,
   title,
   intro,
   children,
 }: {
-  index: string;
+  /** mantido por compatibilidade; não é mais exibido */
+  index?: string;
   label: string;
   title: string;
   intro?: string;
   children?: ReactNode;
 }) {
   return (
-    <header className="mx-auto max-w-7xl px-4 pb-10 pt-10 sm:px-8 sm:pb-16 sm:pt-16">
-      <motion.p className="eyebrow" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, ease: EASE }}>
-        <span className="tabular-nums text-mango-dark">{index}</span> {label}
+    <header className="relative mx-auto max-w-6xl px-4 pb-10 pt-10 sm:px-8 sm:pb-14 sm:pt-16">
+      <Blob variant={1} className="pointer-events-none absolute -right-24 -top-10 -z-10 h-72 w-72 text-peach-light sm:h-96 sm:w-96" />
+      <motion.p className="tag" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
+        <HeartIcon size={18} />
+        {label}
       </motion.p>
-      <div className="mt-6 grid items-end gap-8 lg:grid-cols-[1.6fr_1fr]">
-        <SplitTitle text={title} className="display" delay={0.1} />
-        {(intro || children) && (
-          <motion.div
-            className="max-w-md border-l-2 border-gold pl-5 lg:mb-3"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
-          >
-            {intro && <p className="text-lg text-ink-soft">{intro}</p>}
-            {children}
-          </motion.div>
-        )}
-      </div>
+      <SplitTitle text={title} className="display mt-5 max-w-[16ch]" delay={0.1} />
+      <Squiggle className="mt-3 h-4 w-44 text-gold" />
+      {(intro || children) && (
+        <motion.div
+          className="mt-6 max-w-2xl"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
+        >
+          {intro && <p className="text-xl leading-relaxed text-ink-soft">{intro}</p>}
+          {children}
+        </motion.div>
+      )}
     </header>
   );
 }

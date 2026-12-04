@@ -67,7 +67,7 @@ export function SplitTitle({
 
   return (
     <Tag id={id} className={className} aria-label={text.replaceAll('*', '')}>
-      <motion.span aria-hidden="true" className="inline" {...trigger} transition={{ staggerChildren: 0.06, delayChildren: delay }}>
+      <motion.span aria-hidden="true" className="inline" {...trigger} transition={{ staggerChildren: 0.07, delayChildren: delay }}>
         {words.map((w, i) => {
           const starts = w.startsWith('*');
           const ends = w.endsWith('*');
@@ -76,10 +76,10 @@ export function SplitTitle({
           const isItalic = italic;
           if (ends) italic = false;
           return (
-            <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom -mb-[0.12em]">
+            <span key={i} className="inline-block">
               <motion.span
                 className="inline-block will-change-transform"
-                variants={{ hidden: { y: '105%', rotate: 4 }, show: { y: '0%', rotate: 0, transition: { duration: 0.9, ease: EASE } } }}
+                variants={{ hidden: { opacity: 0, y: '0.35em' }, show: { opacity: 1, y: '0em', transition: { duration: 0.8, ease: EASE } } }}
               >
                 {isItalic ? <em>{clean}</em> : clean}
               </motion.span>
@@ -122,15 +122,15 @@ export function CountUp({ stat, lang, className }: { stat: Stat; lang: Lang; cla
   );
 }
 
-/** Faixa de palavras correndo (pausa no hover; parada com "reduzir movimento") */
-export function Marquee({ items, className = '', duration = 38 }: { items: string[]; className?: string; duration?: number }) {
-  const row = (hidden: boolean) => (
-    <ul className="flex shrink-0 items-center" data-copy={hidden || undefined}>
+/** Faixa de palavras correndo devagar, com coraçõezinhos (pausa no hover; parada com "reduzir movimento") */
+export function Marquee({ items, className = '', duration = 55 }: { items: string[]; className?: string; duration?: number }) {
+  const row = (copy: boolean) => (
+    <ul className="flex shrink-0 items-center" data-copy={copy || undefined}>
       {items.map((it, i) => (
         <li key={i} className="flex items-center whitespace-nowrap">
-          <span className="px-6">{it}</span>
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0 text-mango">
-            <path fill="currentColor" d="M12 2c.6 4.8 2.2 7.4 10 10-7.8 2.6-9.4 5.2-10 10-.6-4.8-2.2-7.4-10-10 7.8-2.6 9.4-5.2 10-10z" />
+          <span className="px-7">{it}</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0 text-terracotta">
+            <path fill="currentColor" d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" />
           </svg>
         </li>
       ))}

@@ -29,7 +29,7 @@ export default function Contribute() {
           <Reveal className="sheet px-6 py-8 sm:px-10 sm:py-12">
             <section aria-labelledby="pix-title">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 id="pix-title" className="font-display text-6xl leading-none tracking-tight sm:text-7xl">
+                <h2 id="pix-title" className="font-display text-6xl leading-none sm:text-7xl">
                   {t('contribute.pix.title')}
                 </h2>
                 <p className="text-ink-soft">{t('contribute.pix.subtitle')}</p>
@@ -37,12 +37,12 @@ export default function Contribute() {
 
               <div className="mt-8 grid items-start gap-8 sm:grid-cols-[1fr_auto]">
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-ink-soft">{t('contribute.pix.keyLabel')}</p>
-                  <p className="mt-2 break-all rounded-xl border-[1.5px] border-dashed border-ink/40 bg-paper px-4 py-3 font-mono text-xl font-semibold tracking-tight sm:text-2xl">
+                  <p className="font-bold text-ink">{t('contribute.pix.keyLabel')}</p>
+                  <p className="mt-2 break-all rounded-2xl border-2 border-dashed border-gold bg-gold-light/50 px-4 py-3 font-mono text-xl font-semibold tracking-tight sm:text-2xl">
                     {site.pix.key}
                   </p>
                   <CopyButton text={pixKeyToCopy(site.pix.key)} />
-                  <dl className="mt-6 divide-y divide-line border-y border-line">
+                  <dl className="mt-6 divide-y divide-line rounded-2xl bg-cream px-4">
                     <Row label={t('contribute.pix.keyType')} value={site.pix.keyType[lang]} />
                     <Row label={t('contribute.pix.holder')} value={site.pix.holder} />
                     <Row label={t('contribute.pix.bank')} value={site.pix.bank} />
@@ -61,7 +61,7 @@ export default function Contribute() {
                     width={220}
                     height={220}
                     loading="lazy"
-                    className="h-48 w-48 rounded-xl bg-white p-2.5 shadow-[0_20px_40px_-24px_rgb(31_43_29/0.6)] ring-1 ring-ink/10"
+                    className="h-48 w-48 rounded-3xl bg-white p-3 shadow-[0_20px_40px_-24px_rgb(110_80_50/0.6)] ring-4 ring-peach-light"
                   />
                   <figcaption className="mt-3 max-w-48 text-sm text-ink-soft">{t('contribute.pix.qrHint')}</figcaption>
                 </motion.figure>
@@ -70,27 +70,27 @@ export default function Contribute() {
           </Reveal>
 
           {/* ZELLE */}
-          <Reveal delay={0.1} className="relative isolate overflow-hidden rounded-[22px] px-6 py-8 text-paper sm:px-10 sm:py-12">
+          <Reveal delay={0.1} className="relative isolate overflow-hidden rounded-[28px] px-6 py-8 sm:px-10 sm:py-12">
             <section aria-labelledby="zelle-title">
-              <Grainient palette="noite" className="absolute inset-0 -z-10" />
-              <h2 id="zelle-title" className="font-display text-5xl leading-none tracking-tight !text-paper sm:text-6xl">
+              <Grainient palette="aconchego" className="absolute inset-0 -z-10" />
+              <h2 id="zelle-title" className="font-display text-5xl leading-none sm:text-6xl">
                 {t('contribute.zelle.title')}
               </h2>
-              <p className="mt-3 text-paper/75">{t('contribute.zelle.subtitle')}</p>
-              <dl className="mt-8 divide-y divide-paper/20 border-y border-paper/20">
-                <Row dark label={t('contribute.zelle.recipient')} value={site.zelle.recipient} />
-                <Row dark label={t('contribute.zelle.contact')} value={site.zelle.contact} big />
-                <Row dark label={t('contribute.zelle.bank')} value={site.zelle.bank} />
+              <p className="mt-3 text-ink-soft">{t('contribute.zelle.subtitle')}</p>
+              <dl className="mt-8 divide-y divide-line rounded-2xl bg-white/70 px-4">
+                <Row label={t('contribute.zelle.recipient')} value={site.zelle.recipient} />
+                <Row label={t('contribute.zelle.contact')} value={site.zelle.contact} big />
+                <Row label={t('contribute.zelle.bank')} value={site.zelle.bank} />
               </dl>
-              <p className="mt-6 rounded-xl bg-paper/10 px-4 py-3 text-paper/85">{site.zelle.note[lang]}</p>
+              <p className="hand mt-6 text-2xl leading-snug text-terracotta-dark">{site.zelle.note[lang]}</p>
             </section>
           </Reveal>
         </div>
 
         {/* Contribuições que não são dinheiro */}
-        <Reveal as="section" className="mt-16 grid items-center gap-8 border-y border-ink py-12 md:grid-cols-[auto_1fr_auto] md:gap-12">
+        <Reveal as="section" className="mt-16 grid items-center gap-8 rounded-[36px] bg-peach-light px-7 py-10 sm:px-12 md:grid-cols-[auto_1fr_auto] md:gap-12">
           <motion.span
-            className="flex h-20 w-20 items-center justify-center rounded-full bg-mango text-ink"
+            className="flex h-20 w-20 items-center justify-center rounded-full bg-white text-terracotta shadow-sm"
             initial="rest"
             whileInView="hover"
             viewport={{ once: true }}
@@ -98,13 +98,13 @@ export default function Contribute() {
             <HeartIcon size={38} />
           </motion.span>
           <div>
-            <h2 className="font-display text-3xl leading-tight tracking-tight sm:text-4xl">{t('contribute.inKind.title')}</h2>
+            <h2 className="font-display text-3xl leading-tight sm:text-4xl">{t('contribute.inKind.title')}</h2>
             <p className="mt-3 max-w-2xl text-lg text-ink-soft">{t('contribute.inKind.text')}</p>
           </div>
           <div>
             <motion.a
               href={mailto(site.contactEmail, t('contribute.inKind.subject'), t('contribute.inKind.body'))}
-              className="btn btn-primary"
+              className="btn btn-warm"
               initial="rest"
               whileHover="hover"
               whileFocus="hover"
@@ -128,11 +128,11 @@ function pixKeyToCopy(key: string) {
   return /^[\d./-]+$/.test(key) ? key.replace(/\D/g, '') : key;
 }
 
-function Row({ label, value, big = false, dark = false }: { label: string; value: string; big?: boolean; dark?: boolean }) {
+function Row({ label, value, big = false }: { label: string; value: string; big?: boolean }) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-      <dt className={`text-sm font-semibold uppercase tracking-[0.12em] ${dark ? 'text-paper/65' : 'text-ink-soft'}`}>{label}</dt>
-      <dd className={`break-words text-right ${big ? 'text-lg font-semibold' : ''}`}>{value}</dd>
+      <dt className="font-bold text-ink-soft">{label}</dt>
+      <dd className={`break-words text-right ${big ? 'text-lg font-bold text-forest' : ''}`}>{value}</dd>
     </div>
   );
 }
@@ -157,7 +157,7 @@ function CopyButton({ text }: { text: string }) {
         <CopyIcon copied={state === 'copied'} />
         {state === 'copied' ? t('contribute.pix.copied') : t('contribute.pix.copy')}
       </button>
-      <p role="status" className="mt-2 min-h-6 text-sm font-semibold text-sage-dark">
+      <p role="status" className="mt-2 min-h-6 text-sm font-bold text-sage-dark">
         {state === 'copied' ? t('contribute.pix.copied') : state === 'failed' ? t('contribute.pix.copyFail') : ''}
       </p>
     </div>

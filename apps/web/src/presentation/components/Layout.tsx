@@ -22,8 +22,8 @@ export default function Layout({ showFooter = true, overlayHeader = false }: { s
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="grain relative flex min-h-dvh flex-col">
-        {!overlayHeader && <motion.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-mango" style={{ scaleX: progress }} />}
+      <div className="grain relative flex min-h-dvh flex-col overflow-x-clip">
+        {!overlayHeader && <motion.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-1 origin-left rounded-r-full bg-gold" style={{ scaleX: progress }} />}
         <Header overlay={overlayHeader} />
         <main id="conteudo" tabIndex={-1} className="flex-1 focus:outline-none">
           <AnimatePresence mode="wait">

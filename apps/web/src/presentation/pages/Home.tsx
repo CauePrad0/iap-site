@@ -7,15 +7,16 @@ import { useContent } from '../hooks/useContent';
 import { usePageMeta } from '../hooks/usePageMeta';
 import Stats from '../components/Stats';
 import Grainient from '../effects/Grainient';
-import { ArrowIcon, ArrowUpRightIcon, BasketIcon, HeartIcon, QuoteIcon } from '../icons';
-import { EASE, Marquee, Reveal, SplitTitle } from '../motion';
+import { ArrowIcon, BasketIcon, HeartIcon, QuoteIcon } from '../icons';
+import { Marquee, Reveal, SplitTitle, EASE } from '../motion';
+import { Blob, HeartDoodle, LeafDoodle, Squiggle } from '../components/Doodles';
 
 const MotionLink = motion.create(Link);
 
 const PATHS = [
-  { to: '/obras', key: 'works', Icon: BasketIcon },
-  { to: '/depoimentos', key: 'testimonials', Icon: QuoteIcon },
-  { to: '/contribuir', key: 'contribute', Icon: HeartIcon },
+  { to: '/obras', key: 'works', Icon: BasketIcon, tint: 'bg-peach-light', bubble: 'bg-peach' },
+  { to: '/depoimentos', key: 'testimonials', Icon: QuoteIcon, tint: 'bg-leaf', bubble: 'bg-sage-light/70' },
+  { to: '/contribuir', key: 'contribute', Icon: HeartIcon, tint: 'bg-gold-light', bubble: 'bg-gold/60' },
 ] as const;
 
 /** Página Inicial (/inicio) */
@@ -26,74 +27,70 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Abertura */}
-      <header className="mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-8 sm:pt-16">
-        <motion.p className="eyebrow" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, ease: EASE }}>
-          <span className="tabular-nums text-mango-dark">01</span> {t('siteName')}
-        </motion.p>
-        <SplitTitle text={t('home.heroTitle')} className="display mt-6 max-w-[14ch]" delay={0.1} />
-        <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.2fr] md:gap-16">
-          <span aria-hidden="true" className="hidden md:block" />
-          <Reveal delay={0.3}>
-            <div className="prose-iap text-ink-soft">
+      {/* 1. Abertura: texto de um lado, foto acolhida numa mancha do outro */}
+      <header className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-10 pt-8 sm:px-8 sm:pt-14 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <motion.p className="tag" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
+            <HeartIcon size={18} />
+            {t('siteName')}
+          </motion.p>
+          <SplitTitle text={t('home.heroTitle')} className="display mt-5" delay={0.1} />
+          <Reveal delay={0.35}>
+            <div className="prose-iap mt-6 text-ink-soft">
               {content.home.intro.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
-            <MotionLink to="/historia" className="btn btn-ghost mt-7" initial="rest" whileHover="hover" whileFocus="hover">
-              {t('home.historyButton')}
-              <ArrowIcon size={20} />
-            </MotionLink>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <MotionLink to="/historia" className="btn btn-primary" initial="rest" whileHover="hover" whileFocus="hover">
+                {t('home.historyButton')}
+                <ArrowIcon size={20} />
+              </MotionLink>
+              <MotionLink to="/contribuir" className="btn btn-ghost" initial="rest" whileHover="hover" whileFocus="hover">
+                <HeartIcon size={20} />
+                {t('nav.contribute')}
+              </MotionLink>
+            </div>
           </Reveal>
         </div>
+
+        <HeroPhoto />
       </header>
 
-      {/* 2. Foto da Instituição com parallax */}
-      <ParallaxPhoto />
-
-      {/* 3. Faixa de palavras */}
+      {/* 2. Faixa de palavras, escrita à mão */}
       <Marquee
         items={t('home.marquee', { returnObjects: true }) as string[]}
-        className="mt-16 border-y border-ink bg-ink py-5 font-display text-3xl italic text-paper sm:text-5xl"
+        className="hand mx-2 mt-12 rounded-full bg-peach-light py-3 text-[2.2rem] text-forest sm:mx-4 sm:text-5xl"
       />
 
-      {/* 4. Números */}
-      <div className="mx-auto mt-20 max-w-7xl px-4 sm:px-8">
+      {/* 3. Números */}
+      <div className="mx-auto mt-20 max-w-6xl px-4 sm:px-8">
         <Stats title={t('home.impactTitle')} stats={site.impactNumbers} />
       </div>
 
-      {/* 5. Caminhos */}
-      <section aria-labelledby="paths-title" className="mx-auto mt-24 max-w-7xl px-4 sm:px-8">
-        <SplitTitle as="h2" onView text={t('home.cardsTitle')} className="h-section max-w-[18ch]" />
-        <ul className="mt-10 border-t border-ink">
-          {PATHS.map(({ to, key, Icon }, i) => (
-            <Reveal as="li" key={key} delay={i * 0.06} className="border-b border-ink">
+      {/* 4. Caminhos: três cartões coloridos */}
+      <section aria-labelledby="paths-title" className="mx-auto mt-24 max-w-6xl px-4 sm:px-8">
+        <SplitTitle as="h2" id="paths-title" onView text={t('home.cardsTitle')} className="h-section max-w-[20ch]" />
+        <Squiggle className="mt-2 h-4 w-40 text-gold" />
+        <ul className="mt-10 grid gap-5 lg:grid-cols-3">
+          {PATHS.map(({ to, key, Icon, tint, bubble }, i) => (
+            <Reveal as="li" key={key} delay={i * 0.1}>
               <MotionLink
                 to={to}
                 initial="rest"
                 whileHover="hover"
                 whileFocus="hover"
-                className="group relative isolate grid grid-cols-[auto_1fr_auto] items-center gap-4 overflow-hidden py-7 sm:gap-8 sm:py-9"
+                className={`group flex h-full flex-col rounded-[30px] p-7 transition-[translate,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-28px_rgb(110_80_50/0.6)] sm:p-8 ${tint}`}
               >
-                {/* Fundo que sobe no hover */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-gold transition-transform duration-500 ease-out-quint group-hover:scale-y-100 group-focus-visible:scale-y-100"
-                />
-                <span className="flex items-center gap-3 pl-1 sm:gap-6 sm:pl-3">
-                  <span className="text-sm font-semibold tabular-nums text-mango-dark group-hover:text-ink">0{i + 1}</span>
-                  <span className="hidden h-14 w-14 items-center justify-center rounded-full ring-1 ring-ink/25 sm:flex">
-                    <Icon size={26} />
-                  </span>
+                <span className={`flex h-16 w-16 items-center justify-center rounded-full text-forest ${bubble}`}>
+                  <Icon size={30} />
                 </span>
-                <span className="min-w-0">
-                  <span className="block font-display text-3xl leading-none tracking-tight transition-transform duration-500 ease-out-quint group-hover:translate-x-2.5 sm:text-5xl">
-                    {t(`home.cards.${key}.title`)}
-                  </span>
-                  <span className="mt-2 block text-ink-soft sm:text-lg">{t(`home.cards.${key}.text`)}</span>
+                <span className="mt-6 font-display text-[2rem] font-bold leading-tight text-forest" style={{ fontVariationSettings: "'SOFT' 100" }}>
+                  {t(`home.cards.${key}.title`)}
                 </span>
-                <span className="pr-1 sm:pr-3">
-                  <ArrowUpRightIcon size={30} />
+                <span className="mt-2 flex-1 text-lg text-ink-soft">{t(`home.cards.${key}.text`)}</span>
+                <span className="mt-6 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-sage-dark shadow-sm">
+                  <ArrowIcon size={22} />
                 </span>
               </MotionLink>
             </Reveal>
@@ -101,50 +98,55 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* 6. Chamada para contribuir, sobre o gradiente animado */}
-      <section className="mx-auto mt-24 max-w-7xl px-4 sm:px-8">
-        <div className="relative isolate overflow-hidden rounded-[28px] px-6 py-16 text-paper sm:px-14 sm:py-24">
-          <Grainient palette="quintal" className="absolute inset-0 -z-10" />
-          <SplitTitle as="h2" onView text={t('home.ctaTitle')} className="h-section max-w-[14ch] !text-paper [&_em]:!text-gold" />
-          <Reveal delay={0.2}>
-            <p className="mt-6 max-w-md text-lg text-paper/85">{t('home.ctaText')}</p>
-            <MotionLink to="/contribuir" className="btn btn-light mt-8 px-8 text-lg" initial="rest" whileHover="hover" whileFocus="hover">
-              {t('nav.contribute')}
-              <ArrowIcon />
-            </MotionLink>
-          </Reveal>
-        </div>
+      {/* 5. Chamada para contribuir, num gradiente ensolarado */}
+      <section className="mx-auto mt-24 max-w-6xl px-4 sm:px-8">
+        <Reveal className="relative isolate overflow-hidden rounded-[36px] px-7 py-14 sm:px-14 sm:py-20">
+          <Grainient palette="aconchego" className="absolute inset-0 -z-10" />
+          <LeafDoodle className="absolute right-8 top-8 hidden h-20 w-20 text-sage sm:block" />
+          <SplitTitle as="h2" onView text={t('home.ctaTitle')} className="h-section max-w-[16ch]" />
+          <p className="mt-5 max-w-lg text-xl text-ink-soft">{t('home.ctaText')}</p>
+          <MotionLink to="/contribuir" className="btn btn-warm mt-8 px-9 text-lg" initial="rest" whileHover="hover" whileFocus="hover">
+            <HeartIcon />
+            {t('nav.contribute')}
+          </MotionLink>
+        </Reveal>
       </section>
     </>
   );
 }
 
-/** Foto original da Instituição; ao rolar, ela "assenta" (zoom e deslocamento suaves) */
-function ParallaxPhoto() {
+/** Foto original da Instituição numa moldura macia, com uma mancha pêssego atrás */
+function HeroPhoto() {
   const { t } = useTranslation();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1.18, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+  const y = useTransform(scrollYProgress, [0, 1], ['-4%', '4%']);
   const img = site.backgroundImage;
 
   return (
-    <figure ref={ref} className="mx-auto max-w-7xl px-4 sm:px-8">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] sm:aspect-[16/9]">
+    <motion.figure
+      ref={ref}
+      className="relative isolate mx-auto w-full max-w-lg"
+      initial={{ opacity: 0, scale: 0.94, rotate: 2 }}
+      animate={{ opacity: 1, scale: 1, rotate: 0 }}
+      transition={{ duration: 1.1, delay: 0.2, ease: EASE }}
+    >
+      <Blob variant={0} className="absolute -inset-6 -z-10 h-[calc(100%+3rem)] w-[calc(100%+3rem)] text-peach" />
+      <Blob variant={2} className="absolute -bottom-10 -left-10 -z-10 h-32 w-32 text-sage-light/60" />
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[44%_56%_48%_52%/46%_44%_56%_54%] shadow-[0_30px_60px_-34px_rgb(110_80_50/0.7)] ring-8 ring-white">
         <motion.img
           src={img.src}
           width={img.width}
           height={img.height}
           alt={t('cover.illustrationAlt')}
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover will-change-transform"
-          style={{ scale, y, objectPosition: img.focus }}
+          className="absolute inset-0 h-[110%] w-full object-cover will-change-transform"
+          style={{ y, objectPosition: '30% 60%' }}
         />
       </div>
-      <figcaption className="mt-3 flex items-center justify-between text-sm text-ink-soft">
-        <span>{t('home.photoCaption')}</span>
-        <span className="tabular-nums">7°55′S · 34°49′W</span>
+      <figcaption className="hand absolute -bottom-6 right-2 rotate-[-4deg] rounded-2xl bg-white px-4 py-1.5 text-2xl text-terracotta shadow-md">
+        {t('home.photoCaption')}
       </figcaption>
-    </figure>
+      <HeartDoodle className="absolute -right-4 top-6 h-10 w-11 text-terracotta" delay={1} />
+    </motion.figure>
   );
 }

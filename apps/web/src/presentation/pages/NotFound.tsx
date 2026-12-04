@@ -14,7 +14,7 @@ export default function NotFound() {
     <div className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-8">
       <motion.p
         aria-hidden="true"
-        className="font-display text-[34vw] italic leading-[0.8] tracking-[-0.06em] text-gold sm:text-[16rem]"
+        className="hand text-[38vw] leading-[0.8] text-peach sm:text-[15rem]"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: EASE }}

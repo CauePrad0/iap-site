@@ -4,7 +4,7 @@ import { LANGS, LIMITS, type TestimonialErrorCode } from '@iap/shared';
 import type { Lang } from '../../domain/types';
 import { useLang } from '../hooks/useContent';
 import { useDependencies } from '../providers/DependenciesProvider';
-import { CheckIcon } from '../icons';
+import { CheckIcon, QuoteIcon } from '../icons';
 import { Reveal, SplitTitle } from '../motion';
 
 type Field = 'name' | 'relation' | 'message' | 'consent';
@@ -97,7 +97,7 @@ export default function TestimonialForm() {
   if (sent) {
     return (
       <div ref={successRef} tabIndex={-1} role="status" className="sheet mx-auto max-w-2xl px-6 py-12 text-center focus:outline-none">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sage text-paper">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sage text-white">
           <CheckIcon size={34} />
         </span>
         <h3 className="mt-4 text-3xl">{t('testimonials.form.successTitle')}</h3>
@@ -128,8 +128,8 @@ export default function TestimonialForm() {
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <p className="eyebrow">
-          <span className="tabular-nums text-mango-dark">✎</span> {t('testimonials.title')}
+        <p className="tag">
+          <QuoteIcon size={18} /> {t('testimonials.title')}
         </p>
         <SplitTitle as="h2" id="form-title" onView text={t('testimonials.form.title')} className="h-section mt-5" />
         <p className="mt-5 max-w-md text-lg text-ink-soft">{t('testimonials.form.intro')}</p>
@@ -221,7 +221,7 @@ export default function TestimonialForm() {
       </div>
 
       <div>
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-paper px-4 py-3">
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-peach-light px-4 py-3">
           <input
             type="checkbox"
             checked={consent}

@@ -50,12 +50,12 @@ const hex = (h: string) => {
 
 /** Paletas prontas, todas tiradas das cores da casa */
 export const GRAINIENT_PALETTES = {
-  /** fim de tarde no quintal: verde-mata, sálvia, dourado e manga */
-  quintal: ['#1f2b1d', '#46603b', '#d2ab6b', '#e3893a'],
-  /** clara, para fundos de leitura */
-  papel: ['#f4efe3', '#e6dcc4', '#d9c49a', '#c9d3bd'],
-  /** escura e calma */
-  noite: ['#141c13', '#1f2b1d', '#3b5232', '#7d5f27'],
+  /** manhã ensolarada: creme, pêssego, dourado e folha (fundo claro, texto escuro) */
+  aconchego: ['#fcf0e2', '#f7d6bb', '#efcf93', '#d5e0c4'],
+  /** folhas da mangueira ao entardecer (fundo verde, texto claro) */
+  folhas: ['#3e5535', '#4b6542', '#6c8352', '#a8834a'],
+  /** pêssego suave */
+  pessego: ['#fbe9db', '#f5cfb6', '#f8e2c4', '#ecc3a8'],
 } as const;
 
 type Props = {
@@ -65,7 +65,7 @@ type Props = {
   speed?: number;
 };
 
-export default function Grainient({ palette = 'quintal', className = '', speed = 1 }: Props) {
+export default function Grainient({ palette = 'aconchego', className = '', speed = 1 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const colors = GRAINIENT_PALETTES[palette];
 

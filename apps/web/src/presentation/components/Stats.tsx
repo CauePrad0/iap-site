@@ -3,22 +3,24 @@ import type { Stat } from '../../domain/types';
 import { useLang } from '../hooks/useContent';
 import { CountUp, Reveal } from '../motion';
 
-/** Números de destaque em colunas com fios finos; contam ao aparecer */
-export default function Stats({ title, stats, dark = false }: { title: string; stats: Stat[]; dark?: boolean }) {
+const TINTS = ['bg-peach-light', 'bg-leaf', 'bg-gold-light', 'bg-white'];
+
+/** Números de destaque em cartões macios e coloridos; contam ao aparecer */
+export default function Stats({ title, stats }: { title: string; stats: Stat[] }) {
   const lang = useLang();
   const titleId = useId();
   const cols = stats.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3';
 
   return (
     <section aria-labelledby={titleId}>
-      <h2 id={titleId} className={`eyebrow ${dark ? '!text-paper/70' : ''}`}>
+      <h2 id={titleId} className="h-section">
         {title}
       </h2>
-      <dl className={`mt-6 grid grid-cols-1 sm:grid-cols-2 ${cols} border-t ${dark ? 'border-paper/20' : 'border-line'}`}>
+      <dl className={`mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 ${cols}`}>
         {stats.map((s, i) => (
-          <Reveal key={i} delay={i * 0.08} className={`flex flex-col-reverse border-b py-7 sm:pr-6 ${dark ? 'border-paper/20' : 'border-line'} lg:border-b-0 lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:pl-6`}>
-            <dt className={`mt-2 max-w-[16rem] leading-snug ${dark ? 'text-paper/75' : 'text-ink-soft'}`}>{s.label[lang]}</dt>
-            <dd className={`font-display text-5xl font-medium tracking-tight sm:text-6xl ${dark ? 'text-paper' : 'text-ink'}`} style={{ fontVariationSettings: "'SOFT' 100, 'opsz' 144" }}>
+          <Reveal key={i} delay={i * 0.08} className={`flex flex-col-reverse rounded-[26px] px-6 py-7 ${TINTS[i % TINTS.length]}`}>
+            <dt className="mt-1 text-lg leading-snug text-ink-soft">{s.label[lang]}</dt>
+            <dd className="font-display text-5xl font-bold text-forest sm:text-[3.4rem]" style={{ fontVariationSettings: "'SOFT' 100, 'opsz' 72" }}>
               <CountUp stat={s} lang={lang} />
             </dd>
           </Reveal>

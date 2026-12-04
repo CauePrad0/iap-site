@@ -63,25 +63,30 @@ export default function Testimonials() {
                 {/* lang = idioma original: o texto não é traduzido */}
                 <motion.figure
                   lang={item.language}
-                  whileHover={{ y: -4, rotate: i % 2 ? 0.6 : -0.6 }}
+                  whileHover={{ y: -4, rotate: i % 2 ? 0.8 : -0.8 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                  className={`relative rounded-[22px] px-6 pb-6 pt-14 sm:px-8 ${
-                    i % 3 === 1 ? 'bg-ink text-paper' : i % 3 === 2 ? 'bg-gold/35' : 'sheet'
+                  className={`relative rounded-[30px] px-6 pb-7 pt-14 sm:px-8 ${
+                    i % 3 === 1 ? 'bg-leaf' : i % 3 === 2 ? 'bg-peach-light' : 'sheet'
                   }`}
                 >
                   <span
                     aria-hidden="true"
-                    className={`absolute left-5 top-1 font-display text-8xl leading-none ${i % 3 === 1 ? 'text-gold' : 'text-mango'}`}
+                    className="absolute left-6 top-2 font-display text-8xl font-bold leading-none text-terracotta/80"
                   >
                     “
                   </span>
-                  <blockquote className="whitespace-pre-line font-display text-xl leading-snug sm:text-[1.4rem]">{item.message}</blockquote>
-                  <figcaption className={`mt-6 border-t pt-4 ${i % 3 === 1 ? 'border-paper/25' : 'border-line'}`}>
-                    <span className="block font-semibold">{item.name}</span>
-                    {item.relation && <span className={`block ${i % 3 === 1 ? 'text-paper/75' : 'text-ink-soft'}`}>{item.relation}</span>}
-                    <span className={`mt-1 block text-sm ${i % 3 === 1 ? 'text-paper/65' : 'text-ink-soft'}`} lang={lang}>
+                  <blockquote className="whitespace-pre-line text-xl leading-relaxed">{item.message}</blockquote>
+                  <figcaption className="mt-6 flex items-center gap-3">
+                    <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white font-display text-lg font-bold text-terracotta-dark shadow-sm">
+                      {item.name.trim().charAt(0).toUpperCase()}
+                    </span>
+                    <span>
+                    <span className="hand block text-2xl leading-none text-forest">{item.name}</span>
+                    {item.relation && <span className="block text-ink-soft">{item.relation}</span>}
+                    <span className="block text-sm text-ink-soft" lang={lang}>
                       {formatDate(item.createdAt, lang)}
                       {item.language !== lang && ` · ${t('testimonials.writtenIn', { lang: t(`languages.${item.language}`) })}`}
+                    </span>
                     </span>
                   </figcaption>
                 </motion.figure>

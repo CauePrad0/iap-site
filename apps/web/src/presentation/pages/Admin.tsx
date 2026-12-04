@@ -36,7 +36,7 @@ export default function Admin() {
       <div className="sheet px-6 py-6">
         <h1 className="font-display text-4xl tracking-tight">{t('admin.title')}</h1>
         {demo && (
-          <p role="note" className="mt-4 rounded-xl border-l-4 border-mango bg-mango/15 px-4 py-3 font-semibold text-ink">
+          <p role="note" className="mt-4 rounded-2xl bg-peach-light px-4 py-3 font-semibold text-ink">
             ⚠️ {t('admin.devWarning')}
           </p>
         )}
@@ -162,7 +162,7 @@ function Moderation() {
 
   return (
     <section className="mt-8">
-      <div role="tablist" aria-label={t('admin.title')} className="flex w-fit flex-wrap gap-1 rounded-xl p-1 ring-1 ring-ink/15">
+      <div role="tablist" aria-label={t('admin.title')} className="flex w-fit flex-wrap gap-1 rounded-full bg-white p-1 shadow-sm">
         {TABS.map((s) => (
           <button
             key={s}
@@ -170,7 +170,7 @@ function Moderation() {
             type="button"
             aria-selected={tab === s}
             onClick={() => setTab(s)}
-            className={`btn btn-sm border-transparent ${tab === s ? 'bg-ink text-paper' : 'text-ink hover:bg-ink/5'}`}
+            className={`btn btn-sm border-transparent ${tab === s ? 'bg-sage-dark text-white' : 'text-ink hover:bg-peach-light'}`}
           >
             {t(`admin.tabs.${s}`)}
           </button>

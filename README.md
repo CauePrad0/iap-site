@@ -32,15 +32,16 @@ apps/web/               Frontend React + TypeScript + Vite + Tailwind
 As dependências apontam sempre para dentro: `presentation → application → domain` e `infrastructure → domain`.
 Trocar o banco (memória ↔ Postgres) ou o transporte (HTTP) não muda nenhum caso de uso.
 
-### Visual: identidade "Quintal"
-O site nasce do quintal da Instituição (a mangueira, o gramado, o muro branco, a luz do fim de tarde em Pau Amarelo):
-- **Tipografia**: Fraunces (títulos, com os eixos SOFT/WONK, que dão um desenho macio e irregular) + Instrument Sans (texto). Fontes servidas pelo próprio site.
-- **Cores**: papel `#F4EFE3`, verde-mata `#1F2B1D`, sálvia `#5C7550`, dourado `#D2AB6B` e manga `#E3893A` (acento).
-- **Textura de papel** (grão) sobre todo o site e **gradiente animado com grão** (`effects/Grainient.tsx`, WebGL) nas chamadas e no rodapé.
-- **Movimento** com [motion](https://motion.dev): títulos que entram palavra por palavra, conteúdo que aparece ao rolar, números que contam, foto com parallax, faixa de palavras, linha do tempo que se desenha, transição entre páginas e barra de progresso de leitura (`presentation/motion/`).
-- **Ícones animados** no estilo dos *animated state icons* do 21st.dev (`presentation/icons/`): menu ↔ fechar, copiar ↔ copiado, setas, coração etc.
+### Visual: identidade "Colo de vó"
+Acolhedora, de confiança e cheia de cuidado, como a casa da vovó Ana:
+- **Tipografia**: Fraunces bem macia nos títulos, Nunito (redonda e fácil de ler) no texto e Caveat, uma letra à mão, nos destaques, como um bilhete dela.
+- **Cores**: creme `#FBF6EC`, pêssego `#F8DFCB`, sálvia `#5C7550`, verde-folha `#3E5535`, dourado `#D2AB6B` e terracota `#C7714A`.
+- **Formas**: tudo arredondado (botões em pílula, cartões macios, foto numa moldura orgânica), rabiscos feitos à mão (coração, folhinha, sublinhado) que se desenham ao aparecer.
+- **Gradiente animado com grão** (`effects/Grainient.tsx`, WebGL) em tons de sol e de folha, nas chamadas e no rodapé.
+- **Movimento calmo** com [motion](https://motion.dev): títulos que surgem palavra por palavra, conteúdo que aparece ao rolar, números que contam, transição suave entre páginas (`presentation/motion/`).
+- **Ícones animados** no estilo dos *animated state icons* do 21st.dev (`presentation/icons/`).
 - Desempenho: só `transform`/`opacity` são animados; o gradiente roda em meia resolução e pausa fora da tela.
-- Acessibilidade: respeita "reduzir movimento" (tudo para) e "aumentar contraste" (sem grão); leitores de tela recebem os títulos inteiros.
+- Acessibilidade: respeita "reduzir movimento" e "aumentar contraste"; leitores de tela recebem os títulos inteiros.
 
 ---
 

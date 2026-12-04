@@ -1,40 +1,57 @@
 @import 'tailwindcss';
 
 /* =====================================================================
-   IDENTIDADE "QUINTAL"
-   O site nasce do quintal da Instituição: a mangueira, o gramado, o muro
-   branco e a luz do fim da tarde em Pau Amarelo. Papel com textura,
-   tipografia editorial com personalidade e uma cor de manga de acento.
+   IDENTIDADE "COLO DE VÓ"
+   Acolhedora, de confiança e cheia de cuidado: como a casa da vovó Ana.
+   - formas arredondadas e macias (nada de cantos duros ou linhas pretas)
+   - cores quentes: creme, pêssego, sálvia, dourado e terracota
+   - títulos numa serifa cheinha e macia, texto redondo e fácil de ler
+   - toques de letra à mão, como um bilhete deixado na geladeira
    ===================================================================== */
 @theme {
-  /* Papel e tinta */
-  --color-paper: #f4efe3;
-  --color-paper-2: #ebe3d1;
-  --color-cream: #f8f5ec;
-  --color-white: #fffdf7;
-  --color-ink: #1f2b1d;
-  --color-ink-soft: #4b5545;
-  --color-line: rgb(31 43 29 / 0.16);
+  /* Fundos */
+  --color-paper: #fbf6ec;
+  --color-cream: #f8f1e3;
+  --color-white: #fffdf9;
+  --color-peach: #f8dfcb;
+  --color-peach-light: #fcefe3;
+  --color-blush: #f2c9b8;
+  --color-leaf: #e4ebd8;
+
+  /* Texto: um verde-escuro quente, mais suave que o preto */
+  --color-ink: #33402e;
+  --color-ink-soft: #5b6553;
+  --color-line: rgb(92 117 80 / 0.18);
 
   /* Cores da casa */
-  --color-forest: #1f2b1d;
+  --color-forest: #3e5535;
   --color-sage: #5c7550;
   --color-sage-dark: #46603b;
   --color-sage-light: #a9bb9c;
   --color-gold: #d2ab6b;
+  --color-gold-light: #f3e3c2;
   --color-gold-dark: #7d5f27;
-  --color-mango: #e3893a;
-  --color-mango-dark: #9a4f12;
+  --color-terracotta: #c7714a;
+  --color-terracotta-dark: #9b4d2c;
+  /* nomes antigos, mantidos por compatibilidade */
+  --color-mango: #c7714a;
+  --color-mango-dark: #9b4d2c;
 
   --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.34, 1.3, 0.64, 1);
 
-  --animate-marquee: marquee var(--marquee-duration, 38s) linear infinite;
+  --animate-marquee: marquee var(--marquee-duration, 55s) linear infinite;
   @keyframes marquee {
     to { transform: translate3d(-50%, 0, 0); }
+  }
+  --animate-float: float 7s ease-in-out infinite;
+  @keyframes float {
+    50% { transform: translateY(-10px) rotate(2deg); }
   }
 }
 
@@ -48,27 +65,26 @@
   }
   body {
     @apply bg-paper font-sans text-ink antialiased;
-    line-height: 1.65;
-    font-feature-settings: 'ss01', 'kern';
+    line-height: 1.7;
   }
   h1, h2, h3 {
     font-family: var(--font-display);
-    font-weight: 560;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    color: var(--color-ink);
-    /* Fraunces "macia" e com leves irregularidades (WONK): nada de serifa genérica */
-    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    font-weight: 680;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--color-forest);
+    /* Fraunces bem macia (SOFT) e sem as irregularidades: cheinha e amigável */
+    font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 48;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
-  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  ::selection { background: var(--color-peach); color: var(--color-ink); }
 
   /* Foco sempre bem visível para quem navega pelo teclado */
   :focus-visible {
-    outline: 3px solid var(--color-mango-dark);
+    outline: 3px solid var(--color-terracotta);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 10px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -81,145 +97,139 @@
   }
 }
 
-/* ---------------------------------------------------------------------
-   Textura de papel (grão) sobre o site inteiro.
-   SVG de ruído estático: custo zero por quadro (não anima).
-   --------------------------------------------------------------------- */
+/* Textura de papel bem leve (estática: não pesa) */
 .grain::after {
   content: '';
   position: fixed;
   inset: -50%;
   z-index: 70;
   pointer-events: none;
-  opacity: 0.09;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.16 0 0 0 0 0.11 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0 0.18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 @media (prefers-contrast: more) {
   .grain::after { display: none; }
 }
 
-/* ---------------------------------------------------------------------
-   Componentes
-   --------------------------------------------------------------------- */
 @layer components {
-  /* Rótulo editorial: "01 — Nossa História" */
-  .eyebrow {
+  /* Etiqueta amigável acima dos títulos */
+  .tag {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    font-size: 0.8rem;
-    font-weight: 650;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-ink-soft);
+    gap: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-peach-light);
+    padding: 0.35rem 0.95rem 0.35rem 0.75rem;
+    font-size: 0.92rem;
+    font-weight: 750;
+    color: var(--color-terracotta-dark);
   }
-  .eyebrow::before {
-    content: '';
-    width: 2.25rem;
-    height: 1.5px;
-    background: currentColor;
+  .tag svg { color: var(--color-terracotta); }
+
+  /* Letra à mão (bilhetes, legendas, destaques) */
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 600;
+    letter-spacing: 0;
   }
 
-  /* Títulos de exibição */
+  /* Títulos grandes */
   .display {
-    font-family: var(--font-display);
-    font-weight: 520;
-    font-size: clamp(2.9rem, 9.5vw, 8.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.035em;
-    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
-  }
-  .display em,
-  .h-section em {
-    font-style: italic;
-    font-weight: 400;
-    color: var(--color-sage-dark);
+    font-size: clamp(2.6rem, 7.2vw, 5.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
   }
   .h-section {
-    font-size: clamp(2.1rem, 5.2vw, 4rem);
-    line-height: 0.98;
+    font-size: clamp(2rem, 4.6vw, 3.3rem);
+    line-height: 1.08;
+  }
+  /* *destaque* dos títulos = escrito à mão, em terracota */
+  .display em,
+  .h-section em {
+    font-family: var(--font-hand);
+    font-style: normal;
+    font-weight: 650;
+    font-size: 1.18em;
+    line-height: 0.9;
+    letter-spacing: 0;
+    color: var(--color-terracotta);
   }
 
-  /* Botões: retângulo de cantos suaves com "preenchimento" que sobe no hover */
+  /* Botões: pílulas macias que "levantam" com carinho */
   .btn {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
     display: inline-flex;
     min-height: 3.25rem;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    border-radius: 14px;
-    border: 1.5px solid var(--color-ink);
-    padding: 0.8rem 1.5rem;
-    font-weight: 650;
-    font-size: 1rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.6rem;
+    font-weight: 800;
+    font-size: 1.02rem;
     line-height: 1.2;
-    transition: color 0.45s var(--ease-out-quint), border-color 0.45s var(--ease-out-quint), translate 0.3s var(--ease-out-quint);
+    transition: translate 0.35s var(--ease-soft), box-shadow 0.35s ease, background-color 0.3s ease, color 0.3s ease;
   }
-  .btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--btn-fill, var(--color-gold));
-    transform: translateY(101%);
-    border-radius: inherit;
-    transition: transform 0.5s var(--ease-out-quint);
-  }
-  .btn:hover::before,
-  .btn:focus-visible::before { transform: translateY(0); }
+  .btn:hover,
+  .btn:focus-visible { translate: 0 -2px; }
   .btn:active { translate: 0 1px; }
-  .btn:disabled { cursor: not-allowed; opacity: 0.6; }
-  .btn:disabled::before { transform: translateY(101%); }
+  .btn:disabled { cursor: not-allowed; opacity: 0.6; translate: 0 0; }
 
   .btn-primary {
-    background: var(--color-ink);
-    color: var(--color-paper);
-    --btn-fill: var(--color-gold);
+    background: var(--color-sage-dark);
+    color: var(--color-white);
+    box-shadow: 0 10px 22px -12px rgb(70 96 59 / 0.75);
   }
   .btn-primary:hover,
-  .btn-primary:focus-visible { color: var(--color-ink); border-color: var(--color-gold); }
+  .btn-primary:focus-visible { background: var(--color-sage); box-shadow: 0 16px 28px -14px rgb(70 96 59 / 0.8); }
 
   .btn-ghost {
-    background: transparent;
-    color: var(--color-ink);
-    --btn-fill: var(--color-ink);
+    background: var(--color-white);
+    color: var(--color-sage-dark);
+    box-shadow: inset 0 0 0 2px rgb(92 117 80 / 0.3);
   }
   .btn-ghost:hover,
-  .btn-ghost:focus-visible { color: var(--color-paper); }
+  .btn-ghost:focus-visible { background: var(--color-leaf); box-shadow: inset 0 0 0 2px rgb(92 117 80 / 0.45); }
 
   .btn-light {
-    background: var(--color-paper);
-    color: var(--color-ink);
-    border-color: var(--color-paper);
-    --btn-fill: var(--color-mango);
+    background: var(--color-white);
+    color: var(--color-sage-dark);
+    box-shadow: 0 10px 24px -14px rgb(62 85 53 / 0.6);
   }
+  .btn-light:hover,
+  .btn-light:focus-visible { background: var(--color-peach-light); }
 
-  .btn-sm { min-height: 2.6rem; padding: 0.5rem 1rem; font-size: 0.95rem; }
+  .btn-warm {
+    background: var(--color-terracotta);
+    color: var(--color-white);
+    box-shadow: 0 10px 22px -12px rgb(155 77 44 / 0.7);
+  }
+  .btn-warm:hover,
+  .btn-warm:focus-visible { background: var(--color-terracotta-dark); }
 
-  /* Link com sublinhado que "escorre" */
+  .btn-sm { min-height: 2.75rem; padding: 0.5rem 1.15rem; font-size: 0.95rem; }
+
   .link {
-    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
-    padding-bottom: 2px;
-    transition: background-size 0.45s var(--ease-out-quint);
+    color: var(--color-sage-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: rgb(199 113 74 / 0.5);
   }
-  .link:hover { background-size: 0 1.5px; background-position: 100% 100%; }
+  .link:hover { text-decoration-color: var(--color-terracotta); }
 
-  /* Cartão de papel */
+  /* Cartão macio */
   .sheet {
     background: var(--color-white);
-    border: 1px solid var(--color-line);
-    border-radius: 22px;
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 18px 40px -28px rgb(31 43 29 / 0.35);
+    border-radius: 28px;
+    box-shadow: 0 2px 0 rgb(255 255 255 / 0.9) inset, 0 20px 44px -30px rgb(110 80 50 / 0.45), 0 0 0 1px rgb(92 117 80 / 0.08);
   }
 
   /* Texto corrido */
   .prose-iap p {
     margin-bottom: 1rem;
-    font-size: 1.125rem;
-    line-height: 1.75;
+    font-size: 1.15rem;
+    line-height: 1.8;
   }
   .prose-iap p:last-child { margin-bottom: 0; }
 
@@ -227,28 +237,28 @@
   .field-label {
     display: block;
     margin-bottom: 0.4rem;
-    font-weight: 650;
+    font-weight: 750;
     color: var(--color-ink);
   }
   .field {
     width: 100%;
-    border-radius: 12px;
-    border: 1.5px solid rgb(31 43 29 / 0.22);
+    border-radius: 16px;
+    border: 2px solid rgb(92 117 80 / 0.22);
     background: var(--color-white);
-    padding: 0.8rem 1rem;
-    font-size: 1rem;
+    padding: 0.85rem 1.1rem;
+    font-size: 1.05rem;
     color: var(--color-ink);
     transition: border-color 0.2s, box-shadow 0.2s;
   }
-  .field::placeholder { color: rgb(75 85 69 / 0.75); }
+  .field::placeholder { color: rgb(91 101 83 / 0.7); }
   .field:focus {
     outline: none;
-    border-color: var(--color-sage-dark);
-    box-shadow: 0 0 0 4px rgb(92 117 80 / 0.18);
+    border-color: var(--color-sage);
+    box-shadow: 0 0 0 5px rgb(92 117 80 / 0.15);
   }
   .field[aria-invalid='true'] { border-color: #b42318; }
 
-  /* Faixa de texto em movimento */
+  /* Faixa de palavras */
   .marquee-track { animation: var(--animate-marquee); }
   .marquee:hover .marquee-track { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) {
