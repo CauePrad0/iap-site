@@ -1,22 +1,58 @@
 @import 'tailwindcss';
 
-/* Paleta e tipografia da identidade visual (usadas como classes: bg-cream, text-sage etc.) */
+/* =====================================================================
+   IDENTIDADE "COLO DE VÓ"
+   Acolhedora, de confiança e cheia de cuidado: como a casa da vovó Ana.
+   - formas arredondadas e macias (nada de cantos duros ou linhas pretas)
+   - cores quentes: creme, pêssego, sálvia, dourado e terracota
+   - títulos numa serifa cheinha e macia, texto redondo e fácil de ler
+   - toques de letra à mão, como um bilhete deixado na geladeira
+   ===================================================================== */
 @theme {
-  --color-cream: #f8f5ec;
-  --color-cream-dark: #efe9da;
-  --color-paper: #fffdf8;
+  /* Fundos */
+  --color-paper: #fbf6ec;
+  --color-cream: #f8f1e3;
+  --color-white: #fffdf9;
+  --color-peach: #f8dfcb;
+  --color-peach-light: #fcefe3;
+  --color-blush: #f2c9b8;
+  --color-leaf: #e4ebd8;
+
+  /* Texto: um verde-escuro quente, mais suave que o preto */
+  --color-ink: #33402e;
+  --color-ink-soft: #5b6553;
+  --color-line: rgb(92 117 80 / 0.18);
+
+  /* Cores da casa */
+  --color-forest: #3e5535;
   --color-sage: #5c7550;
   --color-sage-dark: #46603b;
   --color-sage-light: #a9bb9c;
   --color-gold: #d2ab6b;
+  --color-gold-light: #f3e3c2;
   --color-gold-dark: #7d5f27;
-  --color-blush: #f2c9b8;
-  --color-peach: #f6dcc9;
-  --color-ink: #2c3829;
-  --color-ink-soft: #46523f;
+  --color-terracotta: #c7714a;
+  --color-terracotta-dark: #9b4d2c;
+  /* nomes antigos, mantidos por compatibilidade */
+  --color-mango: #c7714a;
+  --color-mango-dark: #9b4d2c;
 
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 55s) linear infinite;
+  @keyframes marquee {
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  --animate-float: float 7s ease-in-out infinite;
+  @keyframes float {
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
 }
 
 @layer base {
@@ -25,210 +61,209 @@
     font-size: 106.25%;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    --glass-light: 160deg; /* direção da luz; o JS acompanha o ponteiro */
+    background: var(--color-paper);
   }
   body {
-    @apply bg-cream font-sans text-ink antialiased;
-    line-height: 1.65;
+    @apply bg-paper font-sans text-ink antialiased;
+    line-height: 1.7;
   }
   h1, h2, h3 {
-    @apply font-serif text-sage-dark;
-    line-height: 1.15;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 680;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--color-forest);
+    /* Fraunces bem macia (SOFT) e sem as irregularidades: cheinha e amigável */
+    font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 48;
+    text-wrap: balance;
   }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-peach); color: var(--color-ink); }
+
   /* Foco sempre bem visível para quem navega pelo teclado */
   :focus-visible {
-    outline: 3px solid var(--color-gold-dark);
+    outline: 3px solid var(--color-terracotta);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 10px;
   }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 }
 
-/* =====================================================================
-   VIDRO LÍQUIDO
-   Camadas (de trás para frente):
-   1. backdrop-filter: refração SVG (Chromium) ou blur fosco (demais)
-   2. preenchimento translúcido da variante
-   3. sombras internas: reflexo no topo + sombreado nas bordas
-   4. ::before – aro especular (borda luminosa que segue a luz)
-   5. ::after  – reflexo superior + brilho sob o ponteiro
-   ===================================================================== */
-@property --g-hover {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
+/* Textura de papel bem leve (estática: não pesa) */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0 0.18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-contrast: more) {
+  .grain::after { display: none; }
 }
 
 @layer components {
-.glass {
-  --g-fill: rgb(255 253 248 / 0.6);
-  --g-blur: 16px;
-  --g-rim: 1.25px;
-  position: relative;
-  isolation: isolate;
-  background: var(--g-fill);
-  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(170%);
-  backdrop-filter: blur(var(--g-blur)) saturate(170%);
-  box-shadow:
-    /* sombra projetada (duas camadas, a de longe mais macia) */
-    0 22px 34px -18px rgb(38 50 32 / 0.22),
-    0 36px 60px -30px rgb(38 50 32 / 0.16),
-    /* reflexo do topo */
-    inset 0 1.5px 1px -0.5px rgb(255 255 255 / 0.95),
-    /* sombreado interno em faixas (profundidade do bisel) */
-    inset 0 -10px 18px -14px rgb(30 42 26 / 0.22),
-    inset 0 12px 22px -16px rgb(255 255 255 / 0.65),
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.5);
-  transition: --g-hover 0.3s;
-}
-
-/* Aro especular: borda clara do lado da luz, levemente azulada do outro (dispersão) */
-.glass::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: var(--g-rim);
-  background: linear-gradient(
-    var(--glass-light),
-    rgb(255 255 255 / 0.95) 0%,
-    rgb(255 250 240 / 0.45) 22%,
-    rgb(255 255 255 / 0.08) 48%,
-    rgb(200 225 255 / 0.35) 78%,
-    rgb(255 255 255 / 0.75) 100%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  pointer-events: none;
-  z-index: -1; /* atrás do conteúdo, acima do fundo (isolation: isolate) */
-}
-
-/* Reflexo superior (curvatura) + cáustica + brilho que segue o ponteiro */
-.glass::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background:
-    radial-gradient(140% 70% at 50% -18%, rgb(255 255 255 / 0.42), transparent 58%),
-    radial-gradient(90% 60% at 50% 115%, rgb(255 236 219 / 0.22), transparent 60%),
-    radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / var(--g-hover, 0)), transparent 70%);
-  pointer-events: none;
-  z-index: -1;
-}
-.glass:hover {
-  --g-hover: 0.28;
-}
-
-
-/* ---------- Variantes ---------- */
-.glass-panel {
-  --g-fill: rgb(255 253 248 / 0.66);
-  --g-blur: 18px;
-}
-.glass-bar {
-  --g-fill: rgb(255 253 248 / 0.7);
-  --g-blur: 14px;
-}
-.glass-clear {
-  --g-fill: rgb(255 255 255 / 0.5);
-  --g-blur: 6px;
-  color: var(--color-sage-dark);
-}
-.glass-tinted {
-  --g-fill: linear-gradient(180deg, rgb(92 117 80 / 0.9), rgb(62 86 52 / 0.94));
-  --g-blur: 8px;
-  color: #fff;
-  text-shadow: 0 1px 1px rgb(0 0 0 / 0.18);
-}
-.glass-gold {
-  --g-fill: linear-gradient(180deg, rgb(226 190 128 / 0.92), rgb(204 162 94 / 0.95));
-  --g-blur: 8px;
-  color: var(--color-ink);
-}
-.glass-frost {
-  /* pílula fosca branca (#f9fafc → #e2e4e9), como o "knob" em repouso */
-  --g-fill: linear-gradient(180deg, rgb(249 250 252 / 0.97), rgb(226 228 233 / 0.95));
-  --g-blur: 10px;
-  box-shadow:
-    0 6px 14px -6px rgb(38 50 32 / 0.28),
-    inset 0 1px 1px rgb(255 255 255 / 1),
-    inset 0 -2px 4px -2px rgb(30 42 26 / 0.18);
-}
-
-/* Com refração ativa, o inline style troca o backdrop-filter pelo filtro SVG.
-   O preenchimento fica um pouco mais transparente para a lente aparecer. */
-.glass[data-refract].glass-panel { --g-fill: rgb(255 253 248 / 0.58); }
-.glass[data-refract].glass-bar { --g-fill: rgb(255 253 248 / 0.62); }
-.glass[data-refract].glass-clear { --g-fill: rgb(255 255 255 / 0.55); }
-
-/* ---------- Interação: "gota líquida" ----------
-   Hover: incha com leve "overshoot" (mola). Clique: achata e estica.
-   Pull: acompanha o ponteiro alguns pixels e volta com mola. */
-.glass-interactive {
-  cursor: pointer;
-  translate: var(--pull-x, 0px) var(--pull-y, 0px);
-  transition:
-    scale 0.55s cubic-bezier(0.3, 1.9, 0.5, 1),
-    translate 0.5s cubic-bezier(0.3, 1.7, 0.5, 1),
-    box-shadow 0.3s ease,
-    --g-hover 0.3s;
-}
-.glass-interactive:hover {
-  scale: 1.04 1.03;
-}
-.glass-interactive:active {
-  scale: 1.03 0.93;
-  transition-duration: 0.12s;
-  transition-timing-function: ease-out;
-}
-.glass-interactive:active::after {
-  --g-hover: 0.4;
-}
-
-/* ---------- Acessibilidade ---------- */
-@media (prefers-reduced-transparency: reduce) {
-  .glass {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
+  /* Etiqueta amigável acima dos títulos */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-peach-light);
+    padding: 0.35rem 0.95rem 0.35rem 0.75rem;
+    font-size: 0.92rem;
+    font-weight: 750;
+    color: var(--color-terracotta-dark);
   }
-  .glass-panel, .glass-bar, .glass-clear { --g-fill: var(--color-paper); }
-}
-@media (prefers-contrast: more) {
-  .glass-panel, .glass-bar { --g-fill: rgb(255 253 248 / 0.94); }
-  .glass-clear { --g-fill: rgb(255 255 255 / 0.9); }
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-panel, .glass-bar, .glass-clear { --g-fill: rgb(255 253 248 / 0.92); }
-}
+  .tag svg { color: var(--color-terracotta); }
 
-}
-
-/* Componentes reutilizáveis (Tailwind v4: @utility permite usar com @apply e variantes) */
-@utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold
-    disabled:cursor-not-allowed disabled:opacity-60;
-}
-@utility page-title {
-  @apply text-center text-4xl sm:text-5xl;
-}
-@utility prose-iap {
-  & p {
-    @apply mb-4 text-lg leading-relaxed text-ink;
+  /* Letra à mão (bilhetes, legendas, destaques) */
+  .hand {
+    font-family: var(--font-hand);
+    font-weight: 600;
+    letter-spacing: 0;
   }
-}
-@utility field-label {
-  @apply mb-1 block font-bold text-ink;
-}
-/* Campo: "poço" de vidro rebaixado */
-@utility field {
-  @apply w-full rounded-2xl border-2 border-white/70 bg-white/80 px-4 py-3 text-base text-ink
-    placeholder:text-ink-soft/70 focus:border-sage focus:bg-white focus:outline-none;
-  box-shadow: inset 0 2px 5px rgb(30 42 26 / 0.12), 0 1px 0 rgb(255 255 255 / 0.8);
+
+  /* Títulos grandes */
+  .display {
+    font-size: clamp(2.6rem, 7.2vw, 5.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+  }
+  .h-section {
+    font-size: clamp(2rem, 4.6vw, 3.3rem);
+    line-height: 1.08;
+  }
+  /* *destaque* dos títulos = escrito à mão, em terracota */
+  .display em,
+  .h-section em {
+    font-family: var(--font-hand);
+    font-style: normal;
+    font-weight: 650;
+    font-size: 1.18em;
+    line-height: 0.9;
+    letter-spacing: 0;
+    color: var(--color-terracotta);
+  }
+
+  /* Botões: pílulas macias que "levantam" com carinho */
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.6rem;
+    font-weight: 800;
+    font-size: 1.02rem;
+    line-height: 1.2;
+    transition: translate 0.35s var(--ease-soft), box-shadow 0.35s ease, background-color 0.3s ease, color 0.3s ease;
+  }
+  .btn:hover,
+  .btn:focus-visible { translate: 0 -2px; }
+  .btn:active { translate: 0 1px; }
+  .btn:disabled { cursor: not-allowed; opacity: 0.6; translate: 0 0; }
+
+  .btn-primary {
+    background: var(--color-sage-dark);
+    color: var(--color-white);
+    box-shadow: 0 10px 22px -12px rgb(70 96 59 / 0.75);
+  }
+  .btn-primary:hover,
+  .btn-primary:focus-visible { background: var(--color-sage); box-shadow: 0 16px 28px -14px rgb(70 96 59 / 0.8); }
+
+  .btn-ghost {
+    background: var(--color-white);
+    color: var(--color-sage-dark);
+    box-shadow: inset 0 0 0 2px rgb(92 117 80 / 0.3);
+  }
+  .btn-ghost:hover,
+  .btn-ghost:focus-visible { background: var(--color-leaf); box-shadow: inset 0 0 0 2px rgb(92 117 80 / 0.45); }
+
+  .btn-light {
+    background: var(--color-white);
+    color: var(--color-sage-dark);
+    box-shadow: 0 10px 24px -14px rgb(62 85 53 / 0.6);
+  }
+  .btn-light:hover,
+  .btn-light:focus-visible { background: var(--color-peach-light); }
+
+  .btn-warm {
+    background: var(--color-terracotta);
+    color: var(--color-white);
+    box-shadow: 0 10px 22px -12px rgb(155 77 44 / 0.7);
+  }
+  .btn-warm:hover,
+  .btn-warm:focus-visible { background: var(--color-terracotta-dark); }
+
+  .btn-sm { min-height: 2.75rem; padding: 0.5rem 1.15rem; font-size: 0.95rem; }
+
+  .link {
+    color: var(--color-sage-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: rgb(199 113 74 / 0.5);
+  }
+  .link:hover { text-decoration-color: var(--color-terracotta); }
+
+  /* Cartão macio */
+  .sheet {
+    background: var(--color-white);
+    border-radius: 28px;
+    box-shadow: 0 2px 0 rgb(255 255 255 / 0.9) inset, 0 20px 44px -30px rgb(110 80 50 / 0.45), 0 0 0 1px rgb(92 117 80 / 0.08);
+  }
+
+  /* Texto corrido */
+  .prose-iap p {
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+    line-height: 1.8;
+  }
+  .prose-iap p:last-child { margin-bottom: 0; }
+
+  /* Formulários */
+  .field-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 750;
+    color: var(--color-ink);
+  }
+  .field {
+    width: 100%;
+    border-radius: 16px;
+    border: 2px solid rgb(92 117 80 / 0.22);
+    background: var(--color-white);
+    padding: 0.85rem 1.1rem;
+    font-size: 1.05rem;
+    color: var(--color-ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field::placeholder { color: rgb(91 101 83 / 0.7); }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-sage);
+    box-shadow: 0 0 0 5px rgb(92 117 80 / 0.15);
+  }
+  .field[aria-invalid='true'] { border-color: #b42318; }
+
+  /* Faixa de palavras */
+  .marquee-track { animation: var(--animate-marquee); }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+  }
 }
 
 /* Texto apenas para leitores de tela (honeypot e rótulos auxiliares) */
