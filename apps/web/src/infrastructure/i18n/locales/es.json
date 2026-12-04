@@ -1,5 +1,9 @@
 {
   "siteName": "Institución Ana Prado",
+  "brand": {
+    "kicker": "Institución",
+    "name": "Ana Prado"
+  },
   "meta": {
     "description": "Institución Ana Prado (IAP): obra social en Pau Amarelo (Pernambuco, Brasil) creada en homenaje a la abuela Ana Prado. Conozca nuestra historia, nuestras obras y cómo ayudar."
   },
@@ -30,7 +34,9 @@
     "tagline": "En memoria de la abuela Ana Prado (1951–2023)",
     "enter": "Entrar",
     "photoAlt": "Foto de la abuela Ana Prado sonriendo",
-    "illustrationAlt": "Foto del terreno de la Institución Ana Prado: un gran árbol de mango, el parque infantil de colores, el césped y el edificio blanco"
+    "illustrationAlt": "Foto del terreno de la Institución Ana Prado: un gran árbol de mango, el parque infantil de colores, el césped y el edificio blanco",
+    "place": "Pau Amarelo · Pernambuco, Brasil",
+    "stamp": "En memoria de la abuela Ana • 1951–2023 • "
   },
   "home": {
     "title": "Bienvenido(a) a la Institución Ana Prado",
@@ -50,7 +56,19 @@
         "title": "Contribuir",
         "text": "Contribuya con Pix, Zelle o con artículos y servicios."
       }
-    }
+    },
+    "heroTitle": "Cuidar de las personas como *ella lo hacía.*",
+    "photoCaption": "El patio de la Institución, en Pau Amarelo.",
+    "marquee": [
+      "Pau Amarelo",
+      "Cuidado",
+      "Comunidad",
+      "Memoria",
+      "Contribuir",
+      "Familia"
+    ],
+    "ctaTitle": "Sé parte de *esta historia.*",
+    "ctaText": "Toda contribución, de cualquier tamaño, llega a las familias de Pau Amarelo."
   },
   "history": {
     "title": "Nuestra Historia"
@@ -144,7 +162,8 @@
     "memory": "Con cariño, en memoria de la abuela Ana Prado (1951–2023).",
     "contact": "Contacto",
     "followUs": "Síganos",
-    "rights": "© {{year}} Institución Ana Prado"
+    "rights": "© {{year}} Institución Ana Prado",
+    "backToTop": "Volver arriba"
   },
   "admin": {
     "title": "Administración de testimonios",

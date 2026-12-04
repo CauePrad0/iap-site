@@ -1,22 +1,41 @@
 @import 'tailwindcss';
 
-/* Paleta e tipografia da identidade visual (usadas como classes: bg-cream, text-sage etc.) */
+/* =====================================================================
+   IDENTIDADE "QUINTAL"
+   O site nasce do quintal da Instituição: a mangueira, o gramado, o muro
+   branco e a luz do fim da tarde em Pau Amarelo. Papel com textura,
+   tipografia editorial com personalidade e uma cor de manga de acento.
+   ===================================================================== */
 @theme {
+  /* Papel e tinta */
+  --color-paper: #f4efe3;
+  --color-paper-2: #ebe3d1;
   --color-cream: #f8f5ec;
-  --color-cream-dark: #efe9da;
-  --color-paper: #fffdf8;
+  --color-white: #fffdf7;
+  --color-ink: #1f2b1d;
+  --color-ink-soft: #4b5545;
+  --color-line: rgb(31 43 29 / 0.16);
+
+  /* Cores da casa */
+  --color-forest: #1f2b1d;
   --color-sage: #5c7550;
   --color-sage-dark: #46603b;
   --color-sage-light: #a9bb9c;
   --color-gold: #d2ab6b;
   --color-gold-dark: #7d5f27;
-  --color-blush: #f2c9b8;
-  --color-peach: #f6dcc9;
-  --color-ink: #2c3829;
-  --color-ink-soft: #46523f;
+  --color-mango: #e3893a;
+  --color-mango-dark: #9a4f12;
 
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 38s) linear infinite;
+  @keyframes marquee {
+    to { transform: translate3d(-50%, 0, 0); }
+  }
 }
 
 @layer base {
@@ -25,210 +44,216 @@
     font-size: 106.25%;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    --glass-light: 160deg; /* direção da luz; o JS acompanha o ponteiro */
+    background: var(--color-paper);
   }
   body {
-    @apply bg-cream font-sans text-ink antialiased;
+    @apply bg-paper font-sans text-ink antialiased;
     line-height: 1.65;
+    font-feature-settings: 'ss01', 'kern';
   }
   h1, h2, h3 {
-    @apply font-serif text-sage-dark;
-    line-height: 1.15;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 560;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    /* Fraunces "macia" e com leves irregularidades (WONK): nada de serifa genérica */
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    text-wrap: balance;
   }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+
   /* Foco sempre bem visível para quem navega pelo teclado */
   :focus-visible {
-    outline: 3px solid var(--color-gold-dark);
+    outline: 3px solid var(--color-mango-dark);
     outline-offset: 3px;
     border-radius: 6px;
   }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 }
 
-/* =====================================================================
-   VIDRO LÍQUIDO
-   Camadas (de trás para frente):
-   1. backdrop-filter: refração SVG (Chromium) ou blur fosco (demais)
-   2. preenchimento translúcido da variante
-   3. sombras internas: reflexo no topo + sombreado nas bordas
-   4. ::before – aro especular (borda luminosa que segue a luz)
-   5. ::after  – reflexo superior + brilho sob o ponteiro
-   ===================================================================== */
-@property --g-hover {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
-}
-
-@layer components {
-.glass {
-  --g-fill: rgb(255 253 248 / 0.6);
-  --g-blur: 16px;
-  --g-rim: 1.25px;
-  position: relative;
-  isolation: isolate;
-  background: var(--g-fill);
-  -webkit-backdrop-filter: blur(var(--g-blur)) saturate(170%);
-  backdrop-filter: blur(var(--g-blur)) saturate(170%);
-  box-shadow:
-    /* sombra projetada (duas camadas, a de longe mais macia) */
-    0 22px 34px -18px rgb(38 50 32 / 0.22),
-    0 36px 60px -30px rgb(38 50 32 / 0.16),
-    /* reflexo do topo */
-    inset 0 1.5px 1px -0.5px rgb(255 255 255 / 0.95),
-    /* sombreado interno em faixas (profundidade do bisel) */
-    inset 0 -10px 18px -14px rgb(30 42 26 / 0.22),
-    inset 0 12px 22px -16px rgb(255 255 255 / 0.65),
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.5);
-  transition: --g-hover 0.3s;
-}
-
-/* Aro especular: borda clara do lado da luz, levemente azulada do outro (dispersão) */
-.glass::before {
+/* ---------------------------------------------------------------------
+   Textura de papel (grão) sobre o site inteiro.
+   SVG de ruído estático: custo zero por quadro (não anima).
+   --------------------------------------------------------------------- */
+.grain::after {
   content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: var(--g-rim);
-  background: linear-gradient(
-    var(--glass-light),
-    rgb(255 255 255 / 0.95) 0%,
-    rgb(255 250 240 / 0.45) 22%,
-    rgb(255 255 255 / 0.08) 48%,
-    rgb(200 225 255 / 0.35) 78%,
-    rgb(255 255 255 / 0.75) 100%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  position: fixed;
+  inset: -50%;
+  z-index: 70;
   pointer-events: none;
-  z-index: -1; /* atrás do conteúdo, acima do fundo (isolation: isolate) */
-}
-
-/* Reflexo superior (curvatura) + cáustica + brilho que segue o ponteiro */
-.glass::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background:
-    radial-gradient(140% 70% at 50% -18%, rgb(255 255 255 / 0.42), transparent 58%),
-    radial-gradient(90% 60% at 50% 115%, rgb(255 236 219 / 0.22), transparent 60%),
-    radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / var(--g-hover, 0)), transparent 70%);
-  pointer-events: none;
-  z-index: -1;
-}
-.glass:hover {
-  --g-hover: 0.28;
-}
-
-
-/* ---------- Variantes ---------- */
-.glass-panel {
-  --g-fill: rgb(255 253 248 / 0.66);
-  --g-blur: 18px;
-}
-.glass-bar {
-  --g-fill: rgb(255 253 248 / 0.7);
-  --g-blur: 14px;
-}
-.glass-clear {
-  --g-fill: rgb(255 255 255 / 0.5);
-  --g-blur: 6px;
-  color: var(--color-sage-dark);
-}
-.glass-tinted {
-  --g-fill: linear-gradient(180deg, rgb(92 117 80 / 0.9), rgb(62 86 52 / 0.94));
-  --g-blur: 8px;
-  color: #fff;
-  text-shadow: 0 1px 1px rgb(0 0 0 / 0.18);
-}
-.glass-gold {
-  --g-fill: linear-gradient(180deg, rgb(226 190 128 / 0.92), rgb(204 162 94 / 0.95));
-  --g-blur: 8px;
-  color: var(--color-ink);
-}
-.glass-frost {
-  /* pílula fosca branca (#f9fafc → #e2e4e9), como o "knob" em repouso */
-  --g-fill: linear-gradient(180deg, rgb(249 250 252 / 0.97), rgb(226 228 233 / 0.95));
-  --g-blur: 10px;
-  box-shadow:
-    0 6px 14px -6px rgb(38 50 32 / 0.28),
-    inset 0 1px 1px rgb(255 255 255 / 1),
-    inset 0 -2px 4px -2px rgb(30 42 26 / 0.18);
-}
-
-/* Com refração ativa, o inline style troca o backdrop-filter pelo filtro SVG.
-   O preenchimento fica um pouco mais transparente para a lente aparecer. */
-.glass[data-refract].glass-panel { --g-fill: rgb(255 253 248 / 0.58); }
-.glass[data-refract].glass-bar { --g-fill: rgb(255 253 248 / 0.62); }
-.glass[data-refract].glass-clear { --g-fill: rgb(255 255 255 / 0.55); }
-
-/* ---------- Interação: "gota líquida" ----------
-   Hover: incha com leve "overshoot" (mola). Clique: achata e estica.
-   Pull: acompanha o ponteiro alguns pixels e volta com mola. */
-.glass-interactive {
-  cursor: pointer;
-  translate: var(--pull-x, 0px) var(--pull-y, 0px);
-  transition:
-    scale 0.55s cubic-bezier(0.3, 1.9, 0.5, 1),
-    translate 0.5s cubic-bezier(0.3, 1.7, 0.5, 1),
-    box-shadow 0.3s ease,
-    --g-hover 0.3s;
-}
-.glass-interactive:hover {
-  scale: 1.04 1.03;
-}
-.glass-interactive:active {
-  scale: 1.03 0.93;
-  transition-duration: 0.12s;
-  transition-timing-function: ease-out;
-}
-.glass-interactive:active::after {
-  --g-hover: 0.4;
-}
-
-/* ---------- Acessibilidade ---------- */
-@media (prefers-reduced-transparency: reduce) {
-  .glass {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-  .glass-panel, .glass-bar, .glass-clear { --g-fill: var(--color-paper); }
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.16 0 0 0 0 0.11 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 @media (prefers-contrast: more) {
-  .glass-panel, .glass-bar { --g-fill: rgb(255 253 248 / 0.94); }
-  .glass-clear { --g-fill: rgb(255 255 255 / 0.9); }
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-panel, .glass-bar, .glass-clear { --g-fill: rgb(255 253 248 / 0.92); }
+  .grain::after { display: none; }
 }
 
-}
-
-/* Componentes reutilizáveis (Tailwind v4: @utility permite usar com @apply e variantes) */
-@utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold
-    disabled:cursor-not-allowed disabled:opacity-60;
-}
-@utility page-title {
-  @apply text-center text-4xl sm:text-5xl;
-}
-@utility prose-iap {
-  & p {
-    @apply mb-4 text-lg leading-relaxed text-ink;
+/* ---------------------------------------------------------------------
+   Componentes
+   --------------------------------------------------------------------- */
+@layer components {
+  /* Rótulo editorial: "01 — Nossa História" */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
   }
-}
-@utility field-label {
-  @apply mb-1 block font-bold text-ink;
-}
-/* Campo: "poço" de vidro rebaixado */
-@utility field {
-  @apply w-full rounded-2xl border-2 border-white/70 bg-white/80 px-4 py-3 text-base text-ink
-    placeholder:text-ink-soft/70 focus:border-sage focus:bg-white focus:outline-none;
-  box-shadow: inset 0 2px 5px rgb(30 42 26 / 0.12), 0 1px 0 rgb(255 255 255 / 0.8);
+  .eyebrow::before {
+    content: '';
+    width: 2.25rem;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  /* Títulos de exibição */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 520;
+    font-size: clamp(2.9rem, 9.5vw, 8.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  }
+  .display em,
+  .h-section em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-sage-dark);
+  }
+  .h-section {
+    font-size: clamp(2.1rem, 5.2vw, 4rem);
+    line-height: 0.98;
+  }
+
+  /* Botões: retângulo de cantos suaves com "preenchimento" que sobe no hover */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 14px;
+    border: 1.5px solid var(--color-ink);
+    padding: 0.8rem 1.5rem;
+    font-weight: 650;
+    font-size: 1rem;
+    line-height: 1.2;
+    transition: color 0.45s var(--ease-out-quint), border-color 0.45s var(--ease-out-quint), translate 0.3s var(--ease-out-quint);
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-fill, var(--color-gold));
+    transform: translateY(101%);
+    border-radius: inherit;
+    transition: transform 0.5s var(--ease-out-quint);
+  }
+  .btn:hover::before,
+  .btn:focus-visible::before { transform: translateY(0); }
+  .btn:active { translate: 0 1px; }
+  .btn:disabled { cursor: not-allowed; opacity: 0.6; }
+  .btn:disabled::before { transform: translateY(101%); }
+
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    --btn-fill: var(--color-gold);
+  }
+  .btn-primary:hover,
+  .btn-primary:focus-visible { color: var(--color-ink); border-color: var(--color-gold); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    --btn-fill: var(--color-ink);
+  }
+  .btn-ghost:hover,
+  .btn-ghost:focus-visible { color: var(--color-paper); }
+
+  .btn-light {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border-color: var(--color-paper);
+    --btn-fill: var(--color-mango);
+  }
+
+  .btn-sm { min-height: 2.6rem; padding: 0.5rem 1rem; font-size: 0.95rem; }
+
+  /* Link com sublinhado que "escorre" */
+  .link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.45s var(--ease-out-quint);
+  }
+  .link:hover { background-size: 0 1.5px; background-position: 100% 100%; }
+
+  /* Cartão de papel */
+  .sheet {
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: 22px;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 18px 40px -28px rgb(31 43 29 / 0.35);
+  }
+
+  /* Texto corrido */
+  .prose-iap p {
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+  .prose-iap p:last-child { margin-bottom: 0; }
+
+  /* Formulários */
+  .field-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 650;
+    color: var(--color-ink);
+  }
+  .field {
+    width: 100%;
+    border-radius: 12px;
+    border: 1.5px solid rgb(31 43 29 / 0.22);
+    background: var(--color-white);
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field::placeholder { color: rgb(75 85 69 / 0.75); }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-sage-dark);
+    box-shadow: 0 0 0 4px rgb(92 117 80 / 0.18);
+  }
+  .field[aria-invalid='true'] { border-color: #b42318; }
+
+  /* Faixa de texto em movimento */
+  .marquee-track { animation: var(--animate-marquee); }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+  }
 }
 
 /* Texto apenas para leitores de tela (honeypot e rótulos auxiliares) */

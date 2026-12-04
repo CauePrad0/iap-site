@@ -24,7 +24,7 @@ apps/web/               Frontend React + TypeScript + Vite + Tailwind
   src/domain/             Tipos e portas (TestimonialGateway, AdminGateway)
   src/application/        Casos de uso (conteúdo, envio/moderação de depoimentos)
   src/infrastructure/     Cliente HTTP da API, i18n (traduções)
-  src/presentation/       Páginas, componentes, vidro líquido (glass/), estilos
+  src/presentation/       Páginas, componentes, ícones animados, movimento, efeitos, estilos
   src/config/site.ts      ← configuração editável
   src/content/            ← textos e obras editáveis
 ```
@@ -32,14 +32,15 @@ apps/web/               Frontend React + TypeScript + Vite + Tailwind
 As dependências apontam sempre para dentro: `presentation → application → domain` e `infrastructure → domain`.
 Trocar o banco (memória ↔ Postgres) ou o transporte (HTTP) não muda nenhum caso de uso.
 
-### Visual: vidro líquido
-Inspirado em https://liquidglass.onemorethink.dev (que usa um shader WebGL). Aqui o efeito é recriado com CSS + filtro SVG, sem WebGL, leve e acessível:
-- **Refração real** nas bordas (mapa de deslocamento gerado para o tamanho e o raio de cada elemento) com **dispersão cromática** — Chrome, Edge e Android.
-- Safari, Firefox e iPhone recebem um vidro **fosco** (blur + brilho), sem refração.
-- Aro especular que acompanha a direção do ponteiro, reflexo superior, sombreado interno e sombra projetada.
-- Botões "líquidos": incham com efeito de mola, achatam ao clicar e seguem levemente o ponteiro.
-- Respeita "reduzir movimento", "reduzir transparência" e "aumentar contraste" do sistema.
-- Componente: `apps/web/src/presentation/glass/Glass.tsx` (`<Glass variant="panel|bar|clear|tinted|gold|frost">`).
+### Visual: identidade "Quintal"
+O site nasce do quintal da Instituição (a mangueira, o gramado, o muro branco, a luz do fim de tarde em Pau Amarelo):
+- **Tipografia**: Fraunces (títulos, com os eixos SOFT/WONK, que dão um desenho macio e irregular) + Instrument Sans (texto). Fontes servidas pelo próprio site.
+- **Cores**: papel `#F4EFE3`, verde-mata `#1F2B1D`, sálvia `#5C7550`, dourado `#D2AB6B` e manga `#E3893A` (acento).
+- **Textura de papel** (grão) sobre todo o site e **gradiente animado com grão** (`effects/Grainient.tsx`, WebGL) nas chamadas e no rodapé.
+- **Movimento** com [motion](https://motion.dev): títulos que entram palavra por palavra, conteúdo que aparece ao rolar, números que contam, foto com parallax, faixa de palavras, linha do tempo que se desenha, transição entre páginas e barra de progresso de leitura (`presentation/motion/`).
+- **Ícones animados** no estilo dos *animated state icons* do 21st.dev (`presentation/icons/`): menu ↔ fechar, copiar ↔ copiado, setas, coração etc.
+- Desempenho: só `transform`/`opacity` são animados; o gradiente roda em meia resolução e pausa fora da tela.
+- Acessibilidade: respeita "reduzir movimento" (tudo para) e "aumentar contraste" (sem grão); leitores de tela recebem os títulos inteiros.
 
 ---
 

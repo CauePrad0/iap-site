@@ -1,5 +1,9 @@
 {
   "siteName": "Instituição Ana Prado",
+  "brand": {
+    "kicker": "Instituição",
+    "name": "Ana Prado"
+  },
   "meta": {
     "description": "Instituição Ana Prado (IAP): obra social em Pau Amarelo (PE) criada em homenagem à vovó Ana Prado. Conheça nossa história, nossas obras e saiba como ajudar."
   },
@@ -30,7 +34,9 @@
     "tagline": "Em memória de vovó Ana Prado (1951–2023)",
     "enter": "Entrar",
     "photoAlt": "Foto de vovó Ana Prado sorrindo",
-    "illustrationAlt": "Foto do terreno da Instituição Ana Prado: uma grande mangueira, o parquinho colorido, o gramado e o prédio branco"
+    "illustrationAlt": "Foto do terreno da Instituição Ana Prado: uma grande mangueira, o parquinho colorido, o gramado e o prédio branco",
+    "place": "Pau Amarelo · Pernambuco",
+    "stamp": "Em memória de vovó Ana • 1951–2023 • "
   },
   "home": {
     "title": "Bem-vindo(a) à Instituição Ana Prado",
@@ -50,7 +56,19 @@
         "title": "Contribuir",
         "text": "Contribua com Pix, Zelle ou com itens e serviços."
       }
-    }
+    },
+    "heroTitle": "Cuidar das pessoas como *ela cuidava.*",
+    "photoCaption": "O quintal da Instituição, em Pau Amarelo.",
+    "marquee": [
+      "Pau Amarelo",
+      "Cuidado",
+      "Comunidade",
+      "Memória",
+      "Contribuir",
+      "Família"
+    ],
+    "ctaTitle": "Faça parte *desta história.*",
+    "ctaText": "Toda contribuição, de qualquer tamanho, chega às famílias de Pau Amarelo."
   },
   "history": {
     "title": "Nossa História"
@@ -144,7 +162,8 @@
     "memory": "Com carinho, em memória de vovó Ana Prado (1951–2023).",
     "contact": "Contato",
     "followUs": "Siga-nos",
-    "rights": "© {{year}} Instituição Ana Prado"
+    "rights": "© {{year}} Instituição Ana Prado",
+    "backToTop": "Voltar ao topo"
   },
   "admin": {
     "title": "Administração de depoimentos",

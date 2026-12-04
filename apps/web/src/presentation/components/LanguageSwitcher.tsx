@@ -1,24 +1,18 @@
 import { useTranslation } from 'react-i18next';
+import { motion } from 'motion/react';
 import { LANGS } from '@iap/shared';
 import { useLang } from '../hooks/useContent';
-import { Glass } from '../glass/Glass';
 
 /**
  * Seletor PT / ES / EN — sempre visível (também no celular).
- * Um "knob" de vidro fosco desliza até o idioma escolhido, com efeito de mola.
+ * Uma etiqueta escura desliza até o idioma escolhido.
  */
 export default function LanguageSwitcher() {
   const { t, i18n } = useTranslation();
   const current = useLang();
-  const index = LANGS.indexOf(current);
 
   return (
-    <Glass variant="clear" role="group" aria-label={t('a11y.language')} className="relative flex rounded-full p-1">
-      <span
-        aria-hidden="true"
-        className="glass glass-frost pointer-events-none absolute top-1 bottom-1 left-1 w-10 rounded-full transition-transform duration-500 ease-[cubic-bezier(0.3,1.6,0.5,1)]"
-        style={{ transform: `translateX(${index * 2.5}rem)` }}
-      />
+    <div role="group" aria-label={t('a11y.language')} className="flex rounded-xl p-1 ring-1 ring-ink/15">
       {LANGS.map((lng) => {
         const active = lng === current;
         return (
@@ -30,14 +24,22 @@ export default function LanguageSwitcher() {
             aria-label={t(`languages.${lng}`)}
             title={t(`languages.${lng}`)}
             onClick={() => i18n.changeLanguage(lng)}
-            className={`relative z-10 min-h-10 w-10 rounded-full text-sm font-bold uppercase tracking-wide transition-colors ${
-              active ? 'text-sage-dark' : 'text-ink-soft hover:text-sage-dark'
+            className={`relative min-h-10 w-10 rounded-lg text-[0.8rem] font-semibold uppercase tracking-wider transition-colors duration-300 ${
+              active ? 'text-paper' : 'text-ink-soft hover:text-ink'
             }`}
           >
-            {lng}
+            {active && (
+              <motion.span
+                layoutId="lang-pill"
+                aria-hidden="true"
+                className="absolute inset-0 rounded-lg bg-ink"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+              />
+            )}
+            <span className="relative">{lng}</span>
           </button>
         );
       })}
-    </Glass>
+    </div>
   );
 }

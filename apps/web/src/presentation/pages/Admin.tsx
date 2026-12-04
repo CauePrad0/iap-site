@@ -6,7 +6,6 @@ import { formatDate } from '../utils/format';
 import { useLang } from '../hooks/useContent';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useDependencies } from '../providers/DependenciesProvider';
-import { Glass } from '../glass/Glass';
 
 const TABS: TestimonialStatus[] = ['pending', 'approved', 'rejected'];
 
@@ -34,10 +33,10 @@ export default function Admin() {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       {/* Página de administração não deve ser indexada */}
       <meta name="robots" content="noindex" />
-      <Glass variant="panel" className="rounded-[32px] px-6 py-6">
-        <h1 className="text-4xl">{t('admin.title')}</h1>
+      <div className="sheet px-6 py-6">
+        <h1 className="font-display text-4xl tracking-tight">{t('admin.title')}</h1>
         {demo && (
-          <p role="note" className="mt-4 rounded-2xl border-2 border-gold bg-peach/80 px-4 py-3 font-bold text-ink">
+          <p role="note" className="mt-4 rounded-xl border-l-4 border-mango bg-mango/15 px-4 py-3 font-semibold text-ink">
             ⚠️ {t('admin.devWarning')}
           </p>
         )}
@@ -46,22 +45,19 @@ export default function Admin() {
         {user && (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-ink-soft">{t('admin.signedInAs', { email: user.email })}</p>
-            <Glass
-              as="button"
+            <button
               type="button"
-              variant="clear"
-              interactive
-              className="btn min-h-10 py-2"
+              className="btn btn-ghost btn-sm"
               onClick={async () => {
                 await moderation.signOut();
                 setUser(null);
               }}
             >
               {t('admin.signOut')}
-            </Glass>
+            </button>
           </div>
         )}
-      </Glass>
+      </div>
 
       {user === null && <LoginForm onDone={setUser} />}
       {user && <Moderation />}
@@ -97,8 +93,8 @@ function LoginForm({ onDone }: { onDone: (u: AdminUser) => void }) {
   }
 
   return (
-    <Glass as="form" variant="panel" onSubmit={submit} className="mx-auto mt-8 max-w-md space-y-4 rounded-[32px] px-6 py-8">
-      <h2 className="text-3xl">{t('admin.loginTitle')}</h2>
+    <form onSubmit={submit} className="sheet mx-auto mt-8 max-w-md space-y-4 px-6 py-8">
+      <h2 className="font-display text-3xl tracking-tight">{t('admin.loginTitle')}</h2>
       {error && (
         <p role="alert" className="font-bold text-red-800">
           {error}
@@ -124,10 +120,10 @@ function LoginForm({ onDone }: { onDone: (u: AdminUser) => void }) {
           className="field"
         />
       </div>
-      <Glass as="button" type="submit" variant="tinted" interactive disabled={busy} className="btn w-full">
+      <button type="submit" disabled={busy} className="btn btn-primary w-full">
         {busy ? t('admin.signingIn') : t('admin.signIn')}
-      </Glass>
-    </Glass>
+      </button>
+    </form>
   );
 }
 
@@ -166,7 +162,7 @@ function Moderation() {
 
   return (
     <section className="mt-8">
-      <Glass variant="bar" role="tablist" aria-label={t('admin.title')} className="flex w-fit flex-wrap gap-1 rounded-full p-1.5">
+      <div role="tablist" aria-label={t('admin.title')} className="flex w-fit flex-wrap gap-1 rounded-xl p-1 ring-1 ring-ink/15">
         {TABS.map((s) => (
           <button
             key={s}
@@ -174,36 +170,36 @@ function Moderation() {
             type="button"
             aria-selected={tab === s}
             onClick={() => setTab(s)}
-            className={`btn min-h-10 py-2 ${tab === s ? 'glass glass-tinted' : 'text-sage-dark hover:bg-white/50'}`}
+            className={`btn btn-sm border-transparent ${tab === s ? 'bg-ink text-paper' : 'text-ink hover:bg-ink/5'}`}
           >
             {t(`admin.tabs.${s}`)}
           </button>
         ))}
-        <button type="button" onClick={load} className="btn min-h-10 py-2 text-sage-dark underline">
+        <button type="button" onClick={load} className="btn btn-sm border-transparent text-ink underline">
           {t('admin.refresh')}
         </button>
-      </Glass>
+      </div>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-2xl bg-white/85 px-4 py-2 font-bold text-red-800">
+        <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-2 font-semibold text-red-800">
           {error}
         </p>
       )}
 
       <div role="tabpanel" className="mt-6" aria-busy={items === null}>
         {items === null ? (
-          <p className="rounded-2xl bg-white/75 px-4 py-2 text-ink-soft">…</p>
+          <p className="rounded-xl bg-white px-4 py-2 text-ink-soft">…</p>
         ) : items.length === 0 ? (
-          <p className="rounded-2xl bg-white/75 px-4 py-2 text-ink-soft">{t('admin.empty')}</p>
+          <p className="rounded-xl bg-white px-4 py-2 text-ink-soft">{t('admin.empty')}</p>
         ) : (
           <ul className="space-y-4">
             {items.map((it) => (
               <li key={it.id}>
-                <Glass variant="panel" className="rounded-3xl px-5 py-5">
+                <div className="sheet px-5 py-5">
                   <p className="text-sm text-ink-soft">
                     {t('admin.receivedAt', { date: formatDate(it.createdAt, lang) })} · {it.language.toUpperCase()}
                   </p>
-                  <p className="mt-1 font-bold text-sage-dark">
+                  <p className="mt-1 font-semibold text-ink">
                     {it.name}
                     {it.relation && <span className="font-normal text-ink-soft"> — {it.relation}</span>}
                   </p>
@@ -212,24 +208,24 @@ function Moderation() {
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {it.status !== 'approved' && (
-                      <Glass as="button" type="button" variant="tinted" interactive className="btn min-h-10 py-2" onClick={() => act(() => moderation.approve(it.id))}>
+                      <button type="button" className="btn btn-primary btn-sm" onClick={() => act(() => moderation.approve(it.id))}>
                         {t('admin.approve')}
-                      </Glass>
+                      </button>
                     )}
                     {it.status !== 'rejected' && (
-                      <Glass as="button" type="button" variant="clear" interactive className="btn min-h-10 py-2" onClick={() => act(() => moderation.reject(it.id))}>
+                      <button type="button" className="btn btn-ghost btn-sm" onClick={() => act(() => moderation.reject(it.id))}>
                         {t('admin.reject')}
-                      </Glass>
+                      </button>
                     )}
                     <button
                       type="button"
-                      className="btn min-h-10 border-2 border-red-700 bg-white/90 py-2 text-red-800 hover:bg-red-50"
+                      className="btn btn-sm border-red-700 bg-white text-red-800 hover:bg-red-50"
                       onClick={() => window.confirm(t('admin.confirmDelete')) && act(() => moderation.remove(it.id))}
                     >
                       {t('admin.delete')}
                     </button>
                   </div>
-                </Glass>
+                </div>
               </li>
             ))}
           </ul>

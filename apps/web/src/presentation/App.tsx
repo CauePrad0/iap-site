@@ -16,7 +16,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<Layout showFooter={false} />}>
+        <Route element={<Layout showFooter={false} overlayHeader />}>
           <Route path="/" element={<Cover />} />
         </Route>
         <Route element={<Layout />}>
