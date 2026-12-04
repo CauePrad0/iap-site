@@ -105,15 +105,18 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
                   </NavLink>
                 </li>
               ))}
+              <li aria-hidden="true" className="mx-1 h-6 w-px bg-line" />
+              <li>
+                <LanguageSwitcher variant="compact" />
+              </li>
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher />
+          <div className="flex items-center gap-2 lg:hidden">
             <button
               ref={buttonRef}
               type="button"
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-forest shadow-[0_6px_16px_-10px_rgb(110_80_50/0.6)] transition-colors hover:bg-peach-light lg:hidden"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-forest shadow-[0_6px_16px_-10px_rgb(110_80_50/0.6)] transition-colors hover:bg-peach-light"
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? t('a11y.closeMenu') : t('a11y.openMenu')}
@@ -131,7 +134,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
           <motion.nav
             id="menu-mobile"
             aria-label={t('a11y.mainNav')}
-            className="fixed inset-0 z-[55] flex flex-col bg-cream px-5 pb-10 pt-28 lg:hidden"
+            className="fixed inset-0 z-[55] flex flex-col overflow-y-auto bg-cream px-5 pb-10 pt-28 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { duration: 0.35 } }}
             exit={{ opacity: 0, transition: { duration: 0.25 } }}
@@ -157,8 +160,11 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
                 </motion.li>
               ))}
             </motion.ul>
+            <motion.div className="mt-8" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.35, duration: 0.5 } }}>
+              <LanguageSwitcher />
+            </motion.div>
             <motion.p
-              className="hand mt-auto text-center text-2xl text-terracotta"
+              className="hand mt-auto pt-8 text-center text-2xl text-terracotta"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1, transition: { delay: 0.45 } }}
             >

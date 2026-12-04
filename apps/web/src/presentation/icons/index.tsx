@@ -82,6 +82,18 @@ export function CheckIcon(p: P) {
 /* Reagem ao hover do pai                                              */
 /* ------------------------------------------------------------------ */
 
+/** Globo (idiomas) que gira um pouquinho no hover */
+export function GlobeIcon(p: P) {
+  return (
+    <Svg {...p}>
+      <circle cx="12" cy="12" r="8.5" />
+      <motion.g variants={{ rest: { x: 0 }, hover: { x: [0, 2.5, 0], transition: { duration: 0.6 } } }}>
+        <path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5s1.2-6.1 3.6-8.5z" />
+      </motion.g>
+    </Svg>
+  );
+}
+
 /** Seta que "passa" e volta pelo outro lado */
 export function ArrowIcon(p: P) {
   return (
