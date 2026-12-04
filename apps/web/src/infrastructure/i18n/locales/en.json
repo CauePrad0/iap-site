@@ -31,12 +31,12 @@
   },
   "cover": {
     "welcome": "Welcome",
-    "tagline": "In loving memory of Grandma Ana Prado (1951–2023)",
+    "tagline": "In loving memory of Grandma Ana Prado (1951–2025)",
     "enter": "Enter",
     "photoAlt": "Photo of Grandma Ana Prado smiling",
     "illustrationAlt": "Photo of the Ana Prado Institution grounds: a large mango tree, the colorful playground, the lawn and the white building",
     "place": "Pau Amarelo · Pernambuco, Brazil",
-    "stamp": "In memory of Grandma Ana • 1951–2023 • "
+    "stamp": "In memory of Grandma Ana • 1951–2025 • "
   },
   "home": {
     "title": "Welcome to the Ana Prado Institution",
@@ -159,7 +159,7 @@
     }
   },
   "footer": {
-    "memory": "With love, in memory of Grandma Ana Prado (1951–2023).",
+    "memory": "With love, in memory of Grandma Ana Prado (1951–2025).",
     "contact": "Contact",
     "followUs": "Follow us",
     "rights": "© {{year}} Ana Prado Institution",

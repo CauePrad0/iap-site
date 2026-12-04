@@ -1,6 +1,6 @@
 # Instituição Ana Prado — site
 
-Site da **Instituição Ana Prado (IAP)**, obra social de Pau Amarelo (PE), em homenagem à vovó Ana Prado (1951–2023).
+Site da **Instituição Ana Prado (IAP)**, obra social de Pau Amarelo (PE), em homenagem à vovó Ana Prado (1951–2025).
 Idiomas: português (padrão), espanhol e inglês.
 
 > Termos da casa, em todos os idiomas: sempre **Instituição** e sempre **contribuir / contribuição**.

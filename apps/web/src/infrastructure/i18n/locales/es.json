@@ -31,12 +31,12 @@
   },
   "cover": {
     "welcome": "Bienvenido(a)",
-    "tagline": "En memoria de la abuela Ana Prado (1951–2023)",
+    "tagline": "En memoria de la abuela Ana Prado (1951–2025)",
     "enter": "Entrar",
     "photoAlt": "Foto de la abuela Ana Prado sonriendo",
     "illustrationAlt": "Foto del terreno de la Institución Ana Prado: un gran árbol de mango, el parque infantil de colores, el césped y el edificio blanco",
     "place": "Pau Amarelo · Pernambuco, Brasil",
-    "stamp": "En memoria de la abuela Ana • 1951–2023 • "
+    "stamp": "En memoria de la abuela Ana • 1951–2025 • "
   },
   "home": {
     "title": "Bienvenido(a) a la Institución Ana Prado",
@@ -159,7 +159,7 @@
     }
   },
   "footer": {
-    "memory": "Con cariño, en memoria de la abuela Ana Prado (1951–2023).",
+    "memory": "Con cariño, en memoria de la abuela Ana Prado (1951–2025).",
     "contact": "Contacto",
     "followUs": "Síganos",
     "rights": "© {{year}} Institución Ana Prado",
