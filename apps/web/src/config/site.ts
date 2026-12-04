@@ -51,18 +51,18 @@ export const site = {
   ] satisfies Stat[],
 
   pix: {
-    key: '[PREENCHER-chave-pix]',
+    key: '05.564.028/0001-75',
     /** Tipo da chave: CNPJ, CPF, e-mail, telefone ou aleatória */
     keyType: { pt: 'CNPJ', es: 'CNPJ', en: 'CNPJ (Brazilian tax ID)' } as Localized,
-    holder: 'Instituição Ana Prado',
-    bank: '[PREENCHER banco]',
+    holder: 'Instituição Família de Deus',
+    bank: 'Banco do Brasil',
     qrImage: '/images/qrcode-pix.png',
   },
 
   zelle: {
     recipient: '[PREENCHER nome do titular]',
     /** E-mail ou telefone cadastrado no Zelle */
-    contact: '[PREENCHER e-mail ou telefone Zelle]',
+    contact: 'contributions@iaprado.org',
     bank: '[PREENCHER banco nos EUA]',
     note: {
       pt: 'No campo de mensagem, escreva "Contribuição IAP".',

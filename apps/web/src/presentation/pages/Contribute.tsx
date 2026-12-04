@@ -38,7 +38,7 @@ export default function Contribute() {
               <p className="mt-1 break-all rounded-2xl border-2 border-dashed border-gold bg-white/80 px-4 py-3 font-mono text-xl font-bold text-sage-dark sm:text-2xl">
                 {site.pix.key}
               </p>
-              <CopyButton text={site.pix.key} />
+              <CopyButton text={pixKeyToCopy(site.pix.key)} />
               <dl className="mt-5 space-y-1">
                 <Row label={t('contribute.pix.keyType')} value={site.pix.keyType[lang]} />
                 <Row label={t('contribute.pix.holder')} value={site.pix.holder} />
@@ -95,6 +95,14 @@ export default function Contribute() {
       </Glass>
     </div>
   );
+}
+
+/**
+ * CNPJ/CPF são copiados só com os números (05564028000175): é o formato que
+ * todos os apps de banco aceitam. Na tela a chave continua com a pontuação.
+ */
+function pixKeyToCopy(key: string) {
+  return /^[\d./-]+$/.test(key) ? key.replace(/\D/g, '') : key;
 }
 
 function Row({ label, value, big = false }: { label: string; value: string; big?: boolean }) {
