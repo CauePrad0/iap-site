@@ -70,18 +70,20 @@
     "ctaText": "Every contribution, of any size, reaches families in Pau Amarelo.",
     "values": {
       "title": "What *moves us*",
+      "verse": "“Serve one another humbly in love.”",
+      "verseRef": "Galatians 5:13",
       "items": [
         {
-          "title": "Welcome",
-          "text": "Receiving every person with warmth, the way she welcomed everyone into her home."
+          "title": "Faith in God",
+          "text": "Everything begins with God. He sustains this work and calls us to serve."
         },
         {
-          "title": "Food on the table",
-          "text": "Helping families in Pau Amarelo have the basics to live with dignity."
+          "title": "Love for others",
+          "text": "Welcoming every person with the love of Christ, the way Ana Prado welcomed everyone into her home."
         },
         {
-          "title": "Living memory",
-          "text": "Keeping Ana Prado's example alive in every act of care."
+          "title": "Serving with our hands",
+          "text": "Bringing food and care to families in Pau Amarelo, as Jesus taught us."
         }
       ]
     }

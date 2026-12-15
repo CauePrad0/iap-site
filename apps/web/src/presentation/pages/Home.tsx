@@ -12,10 +12,11 @@ import { Blob, HeartDoodle, LeafDoodle, Squiggle } from '../components/Doodles';
 
 const MotionLink = motion.create(Link);
 
+/** Ícones dos valores, na ordem dos textos: fé em Deus, amor ao próximo, servir */
 const VALUES = [
+  { Icon: BookIcon, bubble: 'bg-gold-light' },
   { Icon: HandsIcon, bubble: 'bg-peach' },
-  { Icon: BasketIcon, bubble: 'bg-gold-light' },
-  { Icon: BookIcon, bubble: 'bg-leaf' },
+  { Icon: BasketIcon, bubble: 'bg-leaf' },
 ] as const;
 
 const PATHS = [
@@ -68,11 +69,15 @@ export default function Home() {
         className="hand mx-2 mt-12 rounded-full bg-peach-light py-3 text-[2.2rem] text-forest sm:mx-4 sm:text-5xl"
       />
 
-      {/* 3. O que nos move (os números voltam aqui quando estiverem prontos: site.impactNumbers + <Stats />) */}
+      {/* 3. O que nos move: valores com base em Deus (os números voltam aqui quando estiverem prontos: site.impactNumbers + <Stats />) */}
       <section aria-labelledby="values-title" className="mx-auto mt-20 max-w-6xl px-4 sm:px-8">
         <div className="rounded-[36px] bg-white px-6 py-12 shadow-[0_24px_50px_-36px_rgb(110_80_50/0.6)] sm:px-12">
           <SplitTitle as="h2" id="values-title" onView text={t('home.values.title')} className="h-section" />
           <Squiggle className="mt-2 h-4 w-40 text-gold" />
+          <Reveal as="p" className="mt-6 max-w-2xl">
+            <span className="hand block text-[2rem] leading-tight text-terracotta sm:text-[2.4rem]">{t('home.values.verse')}</span>
+            <span className="mt-1 block font-semibold text-ink-soft">{t('home.values.verseRef')}</span>
+          </Reveal>
           <ul className="mt-10 grid gap-8 md:grid-cols-3">
             {(t('home.values.items', { returnObjects: true }) as { title: string; text: string }[]).map((v, i) => {
               const { Icon, bubble } = VALUES[i % VALUES.length]!;

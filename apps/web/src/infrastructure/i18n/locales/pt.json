@@ -70,18 +70,20 @@
     "ctaText": "Toda contribuição, de qualquer tamanho, chega às famílias de Pau Amarelo.",
     "values": {
       "title": "O que *nos move*",
+      "verse": "“Sirvam uns aos outros mediante o amor.”",
+      "verseRef": "Gálatas 5:13",
       "items": [
         {
-          "title": "Acolher",
-          "text": "Receber cada pessoa com carinho, do jeito que ela recebia todo mundo em casa."
+          "title": "Fé em Deus",
+          "text": "Tudo começa em Deus. É Ele quem sustenta esta obra e nos chama a servir."
         },
         {
-          "title": "Comida na mesa",
-          "text": "Ajudar as famílias de Pau Amarelo a ter o básico para viver com dignidade."
+          "title": "Amor ao próximo",
+          "text": "Acolher cada pessoa com o amor de Cristo, do jeito que Ana Prado recebia todos em casa."
         },
         {
-          "title": "Memória viva",
-          "text": "Manter o exemplo de Ana Prado presente em cada gesto de cuidado."
+          "title": "Servir com as mãos",
+          "text": "Levar comida e cuidado às famílias de Pau Amarelo, como Jesus nos ensinou."
         }
       ]
     }
