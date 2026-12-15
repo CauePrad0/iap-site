@@ -1,6 +1,6 @@
 # Instituição Ana Prado — site
 
-Site da **Instituição Ana Prado (IAP)**, obra social de Pau Amarelo (PE), em homenagem à vovó Ana Prado (1951–2023).
+Site da **Instituição Ana Prado (IAP)**, obra social de Pau Amarelo (PE), em homenagem à vovó Ana Prado (1951–2025).
 Idiomas: português (padrão), espanhol e inglês.
 
 > Termos da casa, em todos os idiomas: sempre **Instituição** e sempre **contribuir / contribuição**.
@@ -24,7 +24,7 @@ apps/web/               Frontend React + TypeScript + Vite + Tailwind
   src/domain/             Tipos e portas (TestimonialGateway, AdminGateway)
   src/application/        Casos de uso (conteúdo, envio/moderação de depoimentos)
   src/infrastructure/     Cliente HTTP da API, i18n (traduções)
-  src/presentation/       Páginas, componentes, vidro líquido (glass/), estilos
+  src/presentation/       Páginas, componentes, ícones animados, movimento, efeitos, estilos
   src/config/site.ts      ← configuração editável
   src/content/            ← textos e obras editáveis
 ```
@@ -32,14 +32,16 @@ apps/web/               Frontend React + TypeScript + Vite + Tailwind
 As dependências apontam sempre para dentro: `presentation → application → domain` e `infrastructure → domain`.
 Trocar o banco (memória ↔ Postgres) ou o transporte (HTTP) não muda nenhum caso de uso.
 
-### Visual: vidro líquido
-Inspirado em https://liquidglass.onemorethink.dev (que usa um shader WebGL). Aqui o efeito é recriado com CSS + filtro SVG, sem WebGL, leve e acessível:
-- **Refração real** nas bordas (mapa de deslocamento gerado para o tamanho e o raio de cada elemento) com **dispersão cromática** — Chrome, Edge e Android.
-- Safari, Firefox e iPhone recebem um vidro **fosco** (blur + brilho), sem refração.
-- Aro especular que acompanha a direção do ponteiro, reflexo superior, sombreado interno e sombra projetada.
-- Botões "líquidos": incham com efeito de mola, achatam ao clicar e seguem levemente o ponteiro.
-- Respeita "reduzir movimento", "reduzir transparência" e "aumentar contraste" do sistema.
-- Componente: `apps/web/src/presentation/glass/Glass.tsx` (`<Glass variant="panel|bar|clear|tinted|gold|frost">`).
+### Visual: identidade "Colo de vó"
+Acolhedora, de confiança e cheia de cuidado, como a casa da vovó Ana:
+- **Tipografia**: Fraunces bem macia nos títulos, Nunito (redonda e fácil de ler) no texto e Caveat, uma letra à mão, nos destaques, como um bilhete dela.
+- **Cores**: creme `#FBF6EC`, pêssego `#F8DFCB`, sálvia `#5C7550`, verde-folha `#3E5535`, dourado `#D2AB6B` e terracota `#C7714A`.
+- **Formas**: tudo arredondado (botões em pílula, cartões macios, foto numa moldura orgânica), rabiscos feitos à mão (coração, folhinha, sublinhado) que se desenham ao aparecer.
+- **Gradiente animado com grão** (`effects/Grainient.tsx`, WebGL) em tons de sol e de folha, nas chamadas e no rodapé.
+- **Movimento calmo** com [motion](https://motion.dev): títulos que surgem palavra por palavra, conteúdo que aparece ao rolar, números que contam, transição suave entre páginas (`presentation/motion/`).
+- **Ícones animados** no estilo dos *animated state icons* do 21st.dev (`presentation/icons/`).
+- Desempenho: só `transform`/`opacity` são animados; o gradiente roda em meia resolução e pausa fora da tela.
+- Acessibilidade: respeita "reduzir movimento" e "aumentar contraste"; leitores de tela recebem os títulos inteiros.
 
 ---
 

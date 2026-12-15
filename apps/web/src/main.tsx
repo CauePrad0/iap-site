@@ -4,12 +4,10 @@
  */
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/cormorant-garamond/600-italic.css';
-import '@fontsource/cormorant-garamond/700.css';
-import '@fontsource/lato/400.css';
-import '@fontsource/lato/700.css';
+// Fraunces "macia" (títulos) + Nunito (texto, redonda e fácil de ler) + Caveat (bilhetes à mão)
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/nunito/index.css';
+import '@fontsource-variable/caveat/index.css';
 import './infrastructure/i18n';
 import './presentation/styles/index.css';
 import { ListApprovedTestimonials, ModerationService, SubmitTestimonial } from './application/testimonials';
