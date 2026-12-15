@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { AuthenticateAdmin } from '../src/application/use-cases/AuthenticateAdmin';
+import { ChangeAdminPassword } from '../src/application/use-cases/ChangeAdminPassword';
 import { DeleteTestimonial } from '../src/application/use-cases/DeleteTestimonial';
 import { EnsureAdmin } from '../src/application/use-cases/EnsureAdmin';
 import { ListPublicTestimonials } from '../src/application/use-cases/ListPublicTestimonials';
@@ -22,6 +23,7 @@ async function setup({ rateLimit = false } = {}) {
   const hasher = new ScryptPasswordHasher(1024);
   const tokens = new HmacTokenService('test-secret', 3600);
   await new EnsureAdmin(admins, hasher).execute('admin@iap.test', 'senha-segura');
+  await new EnsureAdmin(admins, hasher).execute('convidada@iap.test', 'provisoria-123', { temporary: true });
   const app = createApp({
     useCases: {
       submitTestimonial: new SubmitTestimonial(testimonials, uuidGenerator, systemClock),
@@ -30,11 +32,12 @@ async function setup({ rateLimit = false } = {}) {
       moderateTestimonial: new ModerateTestimonial(testimonials, systemClock),
       deleteTestimonial: new DeleteTestimonial(testimonials),
       authenticateAdmin: new AuthenticateAdmin(admins, hasher, tokens),
+      changeAdminPassword: new ChangeAdminPassword(admins, hasher, tokens),
     },
     tokens,
     options: { secureCookies: false, sessionHours: 1, trustProxy: 0, disableRateLimit: !rateLimit },
   });
-  return { app, testimonials };
+  return { app, testimonials, admins };
 }
 
 async function login(app: Awaited<ReturnType<typeof setup>>['app']) {
@@ -126,5 +129,64 @@ describe('API de administração', () => {
     const { app } = await setup();
     const res = await request(app).delete('/api/admin/session').expect(204);
     expect(String(res.headers['set-cookie'])).toMatch(/iap_session=;/);
+  });
+});
+
+describe('Convites: senha provisória no primeiro acesso', () => {
+  const cookieOf = (res: request.Response) => res.headers['set-cookie'] as unknown as string[];
+
+  it('quem entra com a senha provisória precisa criar a própria senha antes de moderar', async () => {
+    const { app } = await setup();
+    const login = await request(app).post('/api/admin/session').send({ email: 'convidada@iap.test', password: 'provisoria-123' });
+    expect(login.status).toBe(200);
+    expect(login.body.admin).toEqual({ email: 'convidada@iap.test', mustChangePassword: true });
+    const cookie = cookieOf(login);
+
+    expect((await request(app).get('/api/admin/session').set('Cookie', cookie)).body.admin.mustChangePassword).toBe(true);
+    const blocked = await request(app).get('/api/admin/testimonials').set('Cookie', cookie);
+    expect(blocked.status).toBe(403);
+    expect(blocked.body.error.code).toBe('password_change_required');
+
+    const changed = await request(app)
+      .post('/api/admin/password')
+      .set('Cookie', cookie)
+      .send({ currentPassword: 'provisoria-123', newPassword: 'minha-senha-nova' });
+    expect(changed.status).toBe(200);
+    expect(changed.body.admin.mustChangePassword).toBe(false);
+
+    const fresh = cookieOf(changed);
+    expect((await request(app).get('/api/admin/testimonials').set('Cookie', fresh)).status).toBe(200);
+
+    // A senha provisória deixa de funcionar; a nova funciona
+    expect((await request(app).post('/api/admin/session').send({ email: 'convidada@iap.test', password: 'provisoria-123' })).status).toBe(401);
+    const again = await request(app).post('/api/admin/session').send({ email: 'convidada@iap.test', password: 'minha-senha-nova' });
+    expect(again.status).toBe(200);
+    expect(again.body.admin.mustChangePassword).toBe(false);
+  });
+
+  it('recusa senha atual errada, senha curta e senha igual à provisória', async () => {
+    const { app } = await setup();
+    const login = await request(app).post('/api/admin/session').send({ email: 'convidada@iap.test', password: 'provisoria-123' });
+    const cookie = cookieOf(login);
+    const post = (body: object) => request(app).post('/api/admin/password').set('Cookie', cookie).send(body);
+
+    const wrong = await post({ currentPassword: 'errada', newPassword: 'minha-senha-nova' });
+    expect(wrong.status).toBe(422);
+    expect(wrong.body.error.fields).toEqual({ currentPassword: 'currentPasswordWrong' });
+
+    expect((await post({ currentPassword: 'provisoria-123', newPassword: 'curta' })).body.error.fields.newPassword).toBe('passwordTooShort');
+    expect((await post({ currentPassword: 'provisoria-123', newPassword: 'provisoria-123' })).body.error.fields.newPassword).toBe('passwordSameAsCurrent');
+  });
+
+  it('trocar senha exige login', async () => {
+    const { app } = await setup();
+    const res = await request(app).post('/api/admin/password').send({ currentPassword: 'a', newPassword: 'b'.repeat(12) });
+    expect(res.status).toBe(401);
+  });
+
+  it('administrador normal entra sem troca obrigatória', async () => {
+    const { app } = await setup();
+    const res = await request(app).post('/api/admin/session').send({ email: 'admin@iap.test', password: 'senha-segura' });
+    expect(res.body.admin).toEqual({ email: 'admin@iap.test', mustChangePassword: false });
   });
 });

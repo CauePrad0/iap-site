@@ -24,6 +24,9 @@ export class HttpAdminGateway implements AdminGateway {
   async signIn(email: string, password: string) {
     return (await api<{ admin: Admin }>('/admin/session', { method: 'POST', body: { email, password } })).admin;
   }
+  async changePassword(currentPassword: string, newPassword: string) {
+    return (await api<{ admin: Admin }>('/admin/password', { method: 'POST', body: { currentPassword, newPassword } })).admin;
+  }
   async signOut() {
     await api('/admin/session', { method: 'DELETE' });
   }

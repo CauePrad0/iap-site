@@ -14,6 +14,7 @@ export interface AdminGateway {
   currentAdmin(): Promise<Admin | null>;
   signIn(email: string, password: string): Promise<Admin>;
   signOut(): Promise<void>;
+  changePassword(currentPassword: string, newPassword: string): Promise<Admin>;
   list(status: TestimonialStatus): Promise<Testimonial[]>;
   moderate(id: string, status: 'approved' | 'rejected'): Promise<void>;
   remove(id: string): Promise<void>;

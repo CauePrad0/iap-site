@@ -27,6 +27,13 @@ export class InvalidCredentialsError extends DomainError {
   }
 }
 
+/** Entrou com a senha provisória: só pode trocar a senha (ou sair) */
+export class PasswordChangeRequiredError extends DomainError {
+  constructor() {
+    super('password_change_required', 'Crie sua senha antes de continuar');
+  }
+}
+
 export class UnauthorizedError extends DomainError {
   constructor() {
     super('unauthorized', 'Login necessário');

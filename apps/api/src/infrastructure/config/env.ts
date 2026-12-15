@@ -34,6 +34,16 @@ export const env = {
   sessionHours: Number(process.env.SESSION_HOURS || 8),
   adminEmail: process.env.ADMIN_EMAIL || (isProduction ? '' : 'admin@iap.local'),
   adminPassword: process.env.ADMIN_PASSWORD || (isProduction ? '' : 'admin12345'),
+  /**
+   * Administradores convidados (separados por vírgula). São criados ao iniciar a
+   * API, se ainda não existirem, com a senha provisória ADMIN_INVITE_PASSWORD,
+   * e precisam criar a própria senha no primeiro acesso.
+   */
+  adminInvites: (process.env.ADMIN_INVITES || '')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean),
+  adminInvitePassword: process.env.ADMIN_INVITE_PASSWORD || '',
   /** Pasta do site compilado (apps/web/dist). Em produção a API também serve o site. */
   webDist: process.env.WEB_DIST || '',
   /** Quantos proxies confiáveis existem na frente (para pegar o IP real no limite de envios) */

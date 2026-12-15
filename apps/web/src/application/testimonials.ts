@@ -48,6 +48,7 @@ export class ModerationService {
   currentAdmin = () => this.gateway.currentAdmin();
   signIn = (email: string, password: string) => this.gateway.signIn(email, password);
   signOut = () => this.gateway.signOut();
+  changePassword = (currentPassword: string, newPassword: string) => this.gateway.changePassword(currentPassword, newPassword);
   list = (status: TestimonialStatus) => this.gateway.list(status);
   approve = (id: string) => this.gateway.moderate(id, 'approved');
   reject = (id: string) => this.gateway.moderate(id, 'rejected');

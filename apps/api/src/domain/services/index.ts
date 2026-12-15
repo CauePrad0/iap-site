@@ -8,6 +8,8 @@ export interface PasswordHasher {
 export interface SessionPayload {
   sub: string;
   email: string;
+  /** Sessão aberta com a senha provisória */
+  mcp?: boolean;
 }
 
 export interface TokenService {

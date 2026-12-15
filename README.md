@@ -135,6 +135,7 @@ Em `apps/web/src/content/works.json`, copie um bloco (há um modelo com `"hidden
 | GET | `/api/testimonials` | público (só aprovados) |
 | POST | `/api/testimonials` | público (vira pendente) |
 | POST / GET / DELETE | `/api/admin/session` | login / quem sou eu / sair |
+| POST | `/api/admin/password` `{ "currentPassword", "newPassword" }` | admin (troca a própria senha) |
 | GET | `/api/admin/testimonials?status=pending` | admin |
 | PATCH | `/api/admin/testimonials/:id` `{ "status": "approved" \| "rejected" }` | admin |
 | DELETE | `/api/admin/testimonials/:id` | admin |
@@ -154,6 +155,19 @@ As tabelas são criadas automaticamente pelas migrations de `apps/api/migrations
   docker compose exec api npm run create-admin --workspace @iap/api -- coordenacao@exemplo.org "uma-senha-forte"
   ```
 
+### Convidar administradores (senha provisória)
+A pessoa recebe uma senha provisória e, no primeiro acesso ao **/admin**, é obrigada a criar a própria senha (mínimo de 10 caracteres). Até trocar, a API não libera a moderação (responde `403 password_change_required`).
+- Pelo `.env` (criados ao iniciar a API, se ainda não existirem):
+  ```
+  ADMIN_INVITES=pessoa1@iaprado.org,pessoa2@iaprado.org
+  ADMIN_INVITE_PASSWORD=uma-senha-provisoria
+  ```
+- Ou pelo terminal (Postgres); quem já existe não é alterado:
+  ```bash
+  npm run create-admin -- --provisoria "uma-senha-provisoria" pessoa1@iaprado.org pessoa2@iaprado.org
+  ```
+Quem já criou a própria senha não é afetado se a senha provisória mudar depois. Envie a senha provisória para cada pessoa por um canal privado.
+
 ---
 
 ## 4. Deploy
@@ -167,6 +181,7 @@ DATABASE_URL=...            # ex.: Supabase (grátis)
 DATABASE_SSL=true
 SESSION_SECRET=...          # openssl rand -hex 32
 ADMIN_EMAIL=... / ADMIN_PASSWORD=...   # primeiro administrador
+ADMIN_INVITES=... / ADMIN_INVITE_PASSWORD=...   # convidados (opcional)
 SITE_URL=https://seu-dominio.org       # também como build arg
 ```
 

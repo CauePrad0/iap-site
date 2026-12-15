@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { PASSWORD_MIN } from '@iap/shared';
 import { useTranslation } from 'react-i18next';
 import { GatewayError } from '../../domain/ports';
 import type { Admin as AdminUser, Testimonial, TestimonialStatus } from '../../domain/types';
@@ -20,6 +21,7 @@ export default function Admin() {
   const [user, setUser] = useState<AdminUser | null | undefined>(undefined);
   const [apiDown, setApiDown] = useState(false);
   const [demo, setDemo] = useState(false);
+  const [justChanged, setJustChanged] = useState(false);
 
   useEffect(() => {
     moderation
@@ -60,7 +62,20 @@ export default function Admin() {
       </div>
 
       {user === null && <LoginForm onDone={setUser} />}
-      {user && <Moderation />}
+      {user?.mustChangePassword && (
+        <ChangePasswordForm
+          onDone={(u) => {
+            setUser(u);
+            setJustChanged(true);
+          }}
+        />
+      )}
+      {justChanged && user && !user.mustChangePassword && (
+        <p role="status" className="mt-6 rounded-2xl bg-leaf px-4 py-3 font-semibold text-forest">
+          {t('admin.passwordSaved')}
+        </p>
+      )}
+      {user && !user.mustChangePassword && <Moderation />}
     </div>
   );
 }
@@ -122,6 +137,92 @@ function LoginForm({ onDone }: { onDone: (u: AdminUser) => void }) {
       </div>
       <button type="submit" disabled={busy} className="btn btn-primary w-full">
         {busy ? t('admin.signingIn') : t('admin.signIn')}
+      </button>
+    </form>
+  );
+}
+
+/** Primeiro acesso: troca obrigatória da senha provisória */
+function ChangePasswordForm({ onDone }: { onDone: (u: AdminUser) => void }) {
+  const { t } = useTranslation();
+  const { moderation } = useDependencies();
+  const [current, setCurrent] = useState('');
+  const [next, setNext] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setError('');
+    if (next.length < PASSWORD_MIN) return setError(t('admin.passwordErrors.passwordTooShort', { min: PASSWORD_MIN }));
+    if (next !== confirm) return setError(t('admin.passwordErrors.mismatch'));
+    setBusy(true);
+    try {
+      onDone(await moderation.changePassword(current, next));
+    } catch (err) {
+      const code = err instanceof GatewayError ? Object.values(err.fields ?? {})[0] : undefined;
+      setError(
+        code
+          ? t(`admin.passwordErrors.${code}`, { min: PASSWORD_MIN, defaultValue: t('admin.actionError') })
+          : err instanceof GatewayError && err.kind === 'rate_limited'
+            ? t('testimonials.errors.tooSoon')
+            : t('admin.actionError'),
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form onSubmit={submit} className="sheet mx-auto mt-8 max-w-md space-y-4 px-6 py-8" aria-labelledby="pw-title">
+      <h2 id="pw-title" className="font-display text-3xl tracking-tight">
+        {t('admin.setPasswordTitle')}
+      </h2>
+      <p className="text-ink-soft">{t('admin.setPasswordIntro', { min: PASSWORD_MIN })}</p>
+      {error && (
+        <p role="alert" className="font-bold text-red-800">
+          {error}
+        </p>
+      )}
+      <div>
+        <label htmlFor="pw-current" className="field-label">
+          {t('admin.currentPassword')}
+        </label>
+        <input id="pw-current" type="password" autoComplete="current-password" required value={current} onChange={(e) => setCurrent(e.target.value)} className="field" />
+      </div>
+      <div>
+        <label htmlFor="pw-new" className="field-label">
+          {t('admin.newPassword')}
+        </label>
+        <input
+          id="pw-new"
+          type="password"
+          autoComplete="new-password"
+          required
+          minLength={PASSWORD_MIN}
+          value={next}
+          onChange={(e) => setNext(e.target.value)}
+          className="field"
+        />
+      </div>
+      <div>
+        <label htmlFor="pw-confirm" className="field-label">
+          {t('admin.confirmPassword')}
+        </label>
+        <input
+          id="pw-confirm"
+          type="password"
+          autoComplete="new-password"
+          required
+          minLength={PASSWORD_MIN}
+          value={confirm}
+          onChange={(e) => setConfirm(e.target.value)}
+          className="field"
+        />
+      </div>
+      <button type="submit" disabled={busy} className="btn btn-primary w-full">
+        {busy ? t('admin.savingPassword') : t('admin.savePassword')}
       </button>
     </form>
   );

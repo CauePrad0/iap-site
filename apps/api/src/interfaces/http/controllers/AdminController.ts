@@ -15,14 +15,24 @@ export class AdminController {
     };
   }
 
+  private setSession(res: Response, token: string) {
+    res.cookie(SESSION_COOKIE, token, { ...this.cookieOptions(), maxAge: this.deps.options.sessionHours * 3600_000 });
+  }
+
   login = async (req: Request, res: Response) => {
     const { token, admin } = await this.deps.useCases.authenticateAdmin.execute(req.body);
-    res.cookie(SESSION_COOKIE, token, { ...this.cookieOptions(), maxAge: this.deps.options.sessionHours * 3600_000 });
+    this.setSession(res, token);
     res.json({ admin });
   };
 
   me = (req: Request, res: Response) => {
-    res.json({ admin: { email: req.admin!.email } });
+    res.json({ admin: { email: req.admin!.email, mustChangePassword: !!req.admin!.mcp } });
+  };
+
+  changePassword = async (req: Request, res: Response) => {
+    const { token, admin } = await this.deps.useCases.changeAdminPassword.execute(req.admin!.sub, req.body);
+    this.setSession(res, token);
+    res.json({ admin });
   };
 
   logout = (_req: Request, res: Response) => {

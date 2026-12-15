@@ -1,6 +1,6 @@
 import type { ApiErrorBody } from '@iap/shared';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
-import { DomainError, InvalidCredentialsError, NotFoundError, UnauthorizedError, ValidationError } from '../../../domain/errors';
+import { DomainError, InvalidCredentialsError, NotFoundError, PasswordChangeRequiredError, UnauthorizedError, ValidationError } from '../../../domain/errors';
 import type { SessionPayload, TokenService } from '../../../domain/services';
 
 export const SESSION_COOKIE = 'iap_session';
@@ -32,6 +32,12 @@ export function requireAdmin(tokens: TokenService): RequestHandler {
     next();
   };
 }
+
+/** Bloqueia a moderação enquanto a pessoa ainda usa a senha provisória */
+export const requirePasswordChanged: RequestHandler = (req, _res, next) => {
+  if (req.admin?.mcp) return next(new PasswordChangeRequiredError());
+  next();
+};
 
 /**
  * Proteção simples contra CSRF: requisições que alteram dados precisam vir
@@ -83,6 +89,7 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
   if (err instanceof NotFoundError) return res.status(404).json(errorBody(err.code, err.message));
   if (err instanceof InvalidCredentialsError || err instanceof UnauthorizedError)
     return res.status(401).json(errorBody(err.code, err.message));
+  if (err instanceof PasswordChangeRequiredError) return res.status(403).json(errorBody(err.code, err.message));
   if (err instanceof DomainError) return res.status(400).json(errorBody(err.code, err.message));
   // Erros do leitor de JSON do Express (JSON inválido, corpo grande demais...)
   const status = (err as { status?: number })?.status;
