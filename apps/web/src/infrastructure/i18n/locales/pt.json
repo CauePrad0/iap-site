@@ -31,12 +31,11 @@
   },
   "cover": {
     "welcome": "Seja bem-vindo(a)",
-    "tagline": "Em memória de vovó Ana Prado (1951–2025)",
+    "tagline": "Em memória de Ana Prado (1951–2025)",
     "enter": "Entrar",
-    "photoAlt": "Foto de vovó Ana Prado sorrindo",
+    "photoAlt": "Foto de Ana Prado sorrindo",
     "illustrationAlt": "Foto do terreno da Instituição Ana Prado: uma grande mangueira, o parquinho colorido, o gramado e o prédio branco",
-    "place": "Pau Amarelo · Pernambuco",
-    "stamp": "Em memória de vovó Ana • 1951–2025 • "
+    "place": "Pau Amarelo · Pernambuco"
   },
   "home": {
     "title": "Bem-vindo(a) à Instituição Ana Prado",
@@ -68,7 +67,24 @@
       "Família"
     ],
     "ctaTitle": "Faça parte *desta história.*",
-    "ctaText": "Toda contribuição, de qualquer tamanho, chega às famílias de Pau Amarelo."
+    "ctaText": "Toda contribuição, de qualquer tamanho, chega às famílias de Pau Amarelo.",
+    "values": {
+      "title": "O que *nos move*",
+      "items": [
+        {
+          "title": "Acolher",
+          "text": "Receber cada pessoa com carinho, do jeito que ela recebia todo mundo em casa."
+        },
+        {
+          "title": "Comida na mesa",
+          "text": "Ajudar as famílias de Pau Amarelo a ter o básico para viver com dignidade."
+        },
+        {
+          "title": "Memória viva",
+          "text": "Manter o exemplo de Ana Prado presente em cada gesto de cuidado."
+        }
+      ]
+    }
   },
   "history": {
     "title": "Nossa História"
@@ -189,7 +205,22 @@
     "refresh": "Atualizar",
     "actionError": "A ação falhou. Tente novamente.",
     "devWarning": "Modo de desenvolvimento: os dados ficam em memória e somem quando o servidor reinicia. Login padrão: admin@iap.local / admin12345 (troque no .env).",
-    "apiError": "Não foi possível falar com o servidor. Verifique se a API está rodando (npm run dev ou docker compose up)."
+    "apiError": "Não foi possível falar com o servidor. Verifique se a API está rodando (npm run dev ou docker compose up).",
+    "setPasswordTitle": "Crie sua senha",
+    "setPasswordIntro": "Bem-vindo(a)! Você entrou com a senha provisória. Para continuar, crie uma senha só sua, com pelo menos {{min}} caracteres.",
+    "currentPassword": "Senha provisória",
+    "newPassword": "Nova senha",
+    "confirmPassword": "Repita a nova senha",
+    "savePassword": "Salvar minha senha",
+    "savingPassword": "Salvando…",
+    "passwordSaved": "Senha criada. Pronto, pode começar!",
+    "passwordErrors": {
+      "passwordTooShort": "A nova senha precisa ter pelo menos {{min}} caracteres.",
+      "passwordTooLong": "A nova senha é longa demais.",
+      "passwordSameAsCurrent": "A nova senha precisa ser diferente da provisória.",
+      "currentPasswordWrong": "A senha provisória está incorreta.",
+      "mismatch": "As duas senhas não são iguais."
+    }
   },
   "notFound": {
     "title": "Página não encontrada",

@@ -5,13 +5,18 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { site } from '../../config/site';
 import { useContent } from '../hooks/useContent';
 import { usePageMeta } from '../hooks/usePageMeta';
-import Stats from '../components/Stats';
 import Grainient from '../effects/Grainient';
-import { ArrowIcon, BasketIcon, HeartIcon, QuoteIcon } from '../icons';
+import { ArrowIcon, BasketIcon, BookIcon, HandsIcon, HeartIcon, QuoteIcon } from '../icons';
 import { Marquee, Reveal, SplitTitle, EASE } from '../motion';
 import { Blob, HeartDoodle, LeafDoodle, Squiggle } from '../components/Doodles';
 
 const MotionLink = motion.create(Link);
+
+const VALUES = [
+  { Icon: HandsIcon, bubble: 'bg-peach' },
+  { Icon: BasketIcon, bubble: 'bg-gold-light' },
+  { Icon: BookIcon, bubble: 'bg-leaf' },
+] as const;
 
 const PATHS = [
   { to: '/obras', key: 'works', Icon: BasketIcon, tint: 'bg-peach-light', bubble: 'bg-peach' },
@@ -63,10 +68,31 @@ export default function Home() {
         className="hand mx-2 mt-12 rounded-full bg-peach-light py-3 text-[2.2rem] text-forest sm:mx-4 sm:text-5xl"
       />
 
-      {/* 3. Números */}
-      <div className="mx-auto mt-20 max-w-6xl px-4 sm:px-8">
-        <Stats title={t('home.impactTitle')} stats={site.impactNumbers} />
-      </div>
+      {/* 3. O que nos move (os números voltam aqui quando estiverem prontos: site.impactNumbers + <Stats />) */}
+      <section aria-labelledby="values-title" className="mx-auto mt-20 max-w-6xl px-4 sm:px-8">
+        <div className="rounded-[36px] bg-white px-6 py-12 shadow-[0_24px_50px_-36px_rgb(110_80_50/0.6)] sm:px-12">
+          <SplitTitle as="h2" id="values-title" onView text={t('home.values.title')} className="h-section" />
+          <Squiggle className="mt-2 h-4 w-40 text-gold" />
+          <ul className="mt-10 grid gap-8 md:grid-cols-3">
+            {(t('home.values.items', { returnObjects: true }) as { title: string; text: string }[]).map((v, i) => {
+              const { Icon, bubble } = VALUES[i % VALUES.length]!;
+              return (
+                <Reveal as="li" key={v.title} delay={i * 0.1} className="flex gap-4 md:flex-col">
+                  <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-forest ${bubble}`}>
+                    <Icon size={28} />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-2xl font-bold text-forest" style={{ fontVariationSettings: "'SOFT' 100" }}>
+                      {v.title}
+                    </h3>
+                    <p className="mt-1 text-lg text-ink-soft">{v.text}</p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
 
       {/* 4. Caminhos: três cartões coloridos */}
       <section aria-labelledby="paths-title" className="mx-auto mt-24 max-w-6xl px-4 sm:px-8">

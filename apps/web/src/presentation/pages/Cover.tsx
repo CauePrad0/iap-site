@@ -12,7 +12,7 @@ const MotionLink = motion.create(Link);
 /**
  * Capa (/): a foto da Instituição em tela cheia (arquivo original, sem
  * recompressão) e um cartão de boas-vindas acolhedor, com a foto de
- * vovó Ana num selo que gira devagar.
+ * Ana Prado numa moldura redonda.
  */
 export default function Cover() {
   const { t } = useTranslation();
@@ -69,33 +69,23 @@ export default function Cover() {
   );
 }
 
-/** Selo: foto de vovó Ana com um texto circular girando devagar em volta */
+/** Foto de Ana Prado numa moldura redonda e parada */
 function Stamp() {
   const { t } = useTranslation();
   return (
     <motion.figure
-      className="absolute -top-16 right-4 h-32 w-32 sm:-right-14 sm:-top-14 sm:h-40 sm:w-40"
-      initial={{ opacity: 0, scale: 0.7, rotate: -25 }}
-      animate={{ opacity: 1, scale: 1, rotate: 0 }}
-      transition={{ type: 'spring', stiffness: 120, damping: 14, delay: 0.9 }}
+      className="absolute -top-16 right-4 h-32 w-32 sm:-right-12 sm:-top-14 sm:h-40 sm:w-40"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.8, delay: 0.8, ease: EASE }}
     >
       <div className="absolute inset-0 rounded-full bg-gold-light shadow-[0_16px_30px_-18px_rgb(110_80_50/0.7)]" />
-      <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 h-full w-full animate-[spin_40s_linear_infinite] text-terracotta-dark">
-        <defs>
-          <path id="stamp-circle" d="M50 50m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0" />
-        </defs>
-        <text fontSize="8.4" fontWeight="800" letterSpacing="1.2" fill="currentColor" style={{ textTransform: 'uppercase' }}>
-          <textPath href="#stamp-circle" textLength="250">
-            {t('cover.stamp')}
-          </textPath>
-        </text>
-      </svg>
       <img
         src={site.anaPhoto}
         alt={t('cover.photoAlt')}
-        width={120}
-        height={120}
-        className="absolute inset-[20%] h-[60%] w-[60%] rounded-full object-cover ring-[3px] ring-white"
+        width={160}
+        height={160}
+        className="absolute inset-[8%] h-[84%] w-[84%] rounded-full object-cover ring-4 ring-white"
       />
     </motion.figure>
   );
