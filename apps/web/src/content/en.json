@@ -1,28 +1,75 @@
 {
   "home": {
     "intro": [
-      "[PREENCHER] Short paragraph explaining what the Ana Prado Institution is: who we are, where we work (Pau Amarelo, PE, Brazil) and why we exist.",
-      "[PREENCHER] Optional second sentence."
+      "The Ana Prado Institution was born out of a story of faith, prayer and service to the community of Pau Amarelo, in Pernambuco, Brazil. Long before a formal organization existed, Ana Prado was already bringing mothers together to pray for their children.",
+      "Today we carry this mission forward with faith, accountability, dedication and love, serving families with the same simplicity she did."
     ]
   },
   "history": {
-    "intro": "[PREENCHER] Opening line of the story.",
+    "intro": "A story of faith, prayer and service to the community.",
     "sections": [
       {
-        "title": "[PREENCHER] Who Grandma Ana was",
+        "title": "It all began in prayer",
         "paragraphs": [
-          "[PREENCHER] Ana Prado (1951–2025)…",
-          "[PREENCHER] Each quoted item becomes a paragraph."
+          "Long before a formal organization existed, Ana Prado was already bringing mothers together to pray for their children.",
+          "Over time, this small group grew into a community defined by prayer, evangelism and social outreach."
         ],
-        "image": { "src": "/images/ana.jpg", "alt": "Grandma Ana Prado smiling", "caption": "[PREENCHER] Photo caption" }
+        "image": {
+          "src": "/images/ana.jpg",
+          "alt": "Ana Prado smiling",
+          "caption": "Ana Prado (1951–2025)"
+        }
       },
       {
-        "title": "[PREENCHER] How it all began",
-        "paragraphs": ["[PREENCHER] …"]
+        "title": "March 26, 2003",
+        "paragraphs": [
+          "The organization was formally established when an opportunity arose to join an adult literacy program that required a taxpayer identification number (CNPJ). It was registered as Instituição Família de Deus (Family of God Institution).",
+          "The expected public funding never arrived, but Ana did not let that stop the work: literacy classes continued, and the Institution went on to support many other social initiatives."
+        ]
       },
       {
-        "title": "[PREENCHER] The Ana Prado Institution today",
-        "paragraphs": ["[PREENCHER] …"]
+        "title": "Caring for women and families",
+        "paragraphs": [
+          "Over the years, the work reached many areas of the community. Sewing, painting and craft workshops, among other activities, gave women practical skills and ways to earn an income.",
+          "Craft fairs and baratilhos (charity sales) offered clothing, housewares and other items at nominal prices. Everything raised went to food baskets, hygiene products and other essentials."
+        ]
+      },
+      {
+        "title": "Welcoming those most in need",
+        "paragraphs": [
+          "The Institution cared for children while their parents worked, supported the elderly, widows and vulnerable families, and mobilized volunteers to help people who were sick, hospitalized, pregnant or facing hardship.",
+          "Community drives turned modest contributions into food, school supplies, clothing and hygiene kits for families in need."
+        ]
+      },
+      {
+        "title": "Friends from afar",
+        "paragraphs": [
+          "Another important chapter was the partnership with American volunteer teams, through Daniel Hickey. These groups led educational, recreational and spiritual activities, taught English and music, among other things, and brought contributions for the community.",
+          "These relationships created lasting bonds and life-changing opportunities for many people."
+        ]
+      },
+      {
+        "title": "Dona Ana's House",
+        "paragraphs": [
+          "The work gained a home of its own with a building in Pau Amarelo, received through a generous contribution from Strickland Construction. At first Ana did not want to accept it, but they insisted.",
+          "The story of this building became a testimony to Ana's trust in God's provision. Before the structure could go up, a foundation had to be built. When a sister told Ana the funds seemed insufficient, she urged everyone to keep praying and trusting God. The very next day, a family acquaintance came to her with a contribution, saying God had laid it on their heart. The amount was exactly what was missing.",
+          "With those funds, the foundation was laid and side rooms were built, later used for computer classes. The space began hosting courses, community activities and church gatherings. Even so, those who gathered there kept calling it “Dona Ana's House.”"
+        ]
+      },
+      {
+        "title": "The meat program",
+        "paragraphs": [
+          "One of the initiatives that has lasted through the years began when a restaurant owner offered meat that was still perfectly good to eat but would otherwise be thrown away because of the restaurants' routines.",
+          "Ana embraced the opportunity and organized the collection and distribution of this food to local families. Over time, the program grew to other businesses and came to include other foods, such as fish.",
+          "Every distribution has always been tied to prayer and evangelism: before receiving the food, everyone takes part in a short service with worship and a message."
+        ]
+      },
+      {
+        "title": "Simplicity: her greatest legacy",
+        "paragraphs": [
+          "Ana Prado's greatest legacy is not any single program, but the way she served. She was a woman of prayer, diligence, order and, above all, simplicity. She did not believe you needed much to do good: she used what was available, cared for every detail and did everything with dignity.",
+          "Ana taught us that simplicity isn't doing less; it's doing the very best with what we have. Inspired by this legacy of faith and simplicity, the Ana Prado Institution carries this mission forward, serving the community with faith, accountability, dedication and love."
+        ]
       }
     ]
   }

@@ -5,22 +5,46 @@
     "image": "",
     "hidden": false,
     "pt": {
-      "title": "Distribuição de carne",
-      "summary": "[PREENCHER] Resumo em uma ou duas frases.",
-      "details": ["[PREENCHER] Como funciona, quem é atendido, com que frequência."],
-      "facts": ["[PREENCHER] Quando: ex. todo último sábado do mês", "[PREENCHER] Onde: ex. sede em Pau Amarelo"]
+      "title": "Programa da carne",
+      "summary": "Carnes e peixes ainda próprios para consumo, que seriam descartados por restaurantes e outros estabelecimentos, chegam às famílias de Pau Amarelo.",
+      "details": [
+        "O programa começou quando um dono de restaurantes ofereceu carnes que seriam descartadas por causa da rotina dos estabelecimentos. Ana Prado organizou a coleta e a distribuição às famílias da comunidade.",
+        "Com o tempo, outros estabelecimentos se juntaram e o programa passou a incluir outros alimentos, como peixe.",
+        "Antes de cada entrega há um breve momento de culto, com louvores e uma mensagem."
+      ],
+      "facts": [
+        "Alimentos: carne e peixe",
+        "Onde: Pau Amarelo (PE)",
+        "Antes da entrega: louvor e uma mensagem"
+      ]
     },
     "es": {
-      "title": "Distribución de carne",
-      "summary": "[PREENCHER] Resumen en una o dos frases.",
-      "details": ["[PREENCHER] Cómo funciona, a quién se atiende, con qué frecuencia."],
-      "facts": ["[PREENCHER] Cuándo: …", "[PREENCHER] Dónde: …"]
+      "title": "Programa de la carne",
+      "summary": "Carne y pescado en buen estado, que restaurantes y otros negocios iban a descartar, llegan a las familias de Pau Amarelo.",
+      "details": [
+        "El programa comenzó cuando el dueño de unos restaurantes ofreció carne que iba a ser descartada por la rutina de los establecimientos. Ana Prado organizó la recolección y la distribución a las familias de la comunidad.",
+        "Con el tiempo se sumaron otros negocios y el programa incluyó otros alimentos, como pescado.",
+        "Antes de cada entrega hay un breve momento de culto, con alabanzas y un mensaje."
+      ],
+      "facts": [
+        "Alimentos: carne y pescado",
+        "Dónde: Pau Amarelo (PE, Brasil)",
+        "Antes de la entrega: alabanza y un mensaje"
+      ]
     },
     "en": {
-      "title": "Meat distribution",
-      "summary": "[PREENCHER] One- or two-sentence summary.",
-      "details": ["[PREENCHER] How it works, who it serves, how often."],
-      "facts": ["[PREENCHER] When: …", "[PREENCHER] Where: …"]
+      "title": "Meat program",
+      "summary": "Meat and fish that are still good to eat, which restaurants and other businesses would otherwise throw away, reach families in Pau Amarelo.",
+      "details": [
+        "The program began when a restaurant owner offered meat that would otherwise be discarded because of the restaurants' routines. Ana Prado organized its collection and distribution to local families.",
+        "Over time, other businesses joined and the program came to include other foods, such as fish.",
+        "Each distribution begins with a short service with worship and a message."
+      ],
+      "facts": [
+        "Food: meat and fish",
+        "Where: Pau Amarelo (PE, Brazil)",
+        "Before each distribution: worship and a message"
+      ]
     }
   },
   {
@@ -28,8 +52,23 @@
     "icon": "cookie",
     "image": "",
     "hidden": true,
-    "pt": { "title": "Modelo: Biscoitos", "summary": "Copie este bloco para criar uma nova obra e mude \"hidden\" para false.", "details": [], "facts": [] },
-    "es": { "title": "Modelo: Galletas", "summary": "", "details": [], "facts": [] },
-    "en": { "title": "Template: Cookies", "summary": "", "details": [], "facts": [] }
+    "pt": {
+      "title": "Modelo: Biscoitos",
+      "summary": "Copie este bloco para criar uma nova obra e mude \"hidden\" para false.",
+      "details": [],
+      "facts": []
+    },
+    "es": {
+      "title": "Modelo: Galletas",
+      "summary": "",
+      "details": [],
+      "facts": []
+    },
+    "en": {
+      "title": "Template: Cookies",
+      "summary": "",
+      "details": [],
+      "facts": []
+    }
   }
 ]

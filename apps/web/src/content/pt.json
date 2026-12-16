@@ -1,31 +1,74 @@
 {
   "home": {
     "intro": [
-      "[PREENCHER] Parágrafo curto explicando o que é a Instituição Ana Prado: quem somos, onde atuamos (Pau Amarelo, PE) e por que existimos.",
-      "[PREENCHER] Segunda frase opcional — por exemplo, como a Instituição continua o cuidado que vovó Ana tinha com as pessoas."
+      "A Instituição Ana Prado nasceu de uma história de fé, oração e serviço à comunidade de Pau Amarelo, em Pernambuco. Muito antes de existir uma instituição formal, Ana Prado já reunia mães para orar por seus filhos.",
+      "Hoje continuamos essa missão com fé, responsabilidade, dedicação e amor, servindo às famílias com a mesma simplicidade com que ela servia."
     ]
   },
   "history": {
-    "intro": "[PREENCHER] Frase de abertura da história, por exemplo: uma vida dedicada ao próximo.",
+    "intro": "Uma história de fé, oração e serviço à comunidade.",
     "sections": [
       {
-        "title": "[PREENCHER] Quem foi vovó Ana",
+        "title": "Tudo começou em oração",
         "paragraphs": [
-          "[PREENCHER] Ana Prado (1951–2025)… Conte aqui a origem, a família e o jeito de ser de vovó Ana.",
-          "[PREENCHER] Você pode escrever quantos parágrafos quiser: cada item entre aspas vira um parágrafo."
+          "Muito antes da existência de uma instituição formal, Ana Prado já reunia mães para orar por seus filhos.",
+          "Com o tempo, esse pequeno grupo cresceu e deu origem a uma comunidade marcada pela oração, pela evangelização e pela ação social."
         ],
-        "image": { "src": "/images/ana.jpg", "alt": "Vovó Ana Prado sorrindo", "caption": "[PREENCHER] Legenda da foto" }
+        "image": {
+          "src": "/images/ana.jpg",
+          "alt": "Ana Prado sorrindo",
+          "caption": "Ana Prado (1951–2025)"
+        }
       },
       {
-        "title": "[PREENCHER] Como tudo começou",
+        "title": "26 de março de 2003",
         "paragraphs": [
-          "[PREENCHER] A origem das ações sociais em Pau Amarelo…"
+          "A formalização veio quando surgiu a oportunidade de participar de um programa de alfabetização de adultos que exigia um CNPJ. O registro foi feito com o nome Instituição Família de Deus.",
+          "O recurso público esperado nunca chegou, mas Ana não deixou que isso impedisse o trabalho: a alfabetização continuou, e a Instituição passou a dar estrutura para muitas outras iniciativas sociais."
         ]
       },
       {
-        "title": "[PREENCHER] A Instituição Ana Prado hoje",
+        "title": "Cuidar das mulheres e das famílias",
         "paragraphs": [
-          "[PREENCHER] Por que a Instituição foi renomeada em homenagem a ela e o que fazemos hoje."
+          "Ao longo dos anos, o trabalho alcançou diversas áreas da comunidade. Foram realizados cursos de costura, pintura, artesanato e outras atividades que ofereciam às mulheres conhecimento e possibilidades de gerar renda.",
+          "Também foram organizadas feiras de artesanato e baratilhos, com roupas, utensílios e outros itens a valores simbólicos. Tudo o que era arrecadado virava cestas básicas, produtos de higiene e outras necessidades essenciais."
+        ]
+      },
+      {
+        "title": "Acolher quem mais precisa",
+        "paragraphs": [
+          "A Instituição acolheu crianças enquanto seus pais trabalhavam, apoiou idosos, viúvas e famílias em situação de vulnerabilidade, e mobilizou voluntários para atender pessoas doentes, hospitalizadas, grávidas ou enfrentando dificuldades.",
+          "Campanhas de arrecadação transformavam contribuições simples em alimentos, materiais escolares, roupas e kits de higiene para as famílias necessitadas."
+        ]
+      },
+      {
+        "title": "Amigos de longe",
+        "paragraphs": [
+          "Outro capítulo importante foi a parceria com grupos de voluntários norte-americanos, por meio de Daniel Hickey. As equipes participaram de atividades educacionais, recreativas e espirituais, ofereceram aulas de inglês, de música e outras atividades, e trouxeram contribuições para a comunidade.",
+          "Essas relações criaram oportunidades e laços que tiveram um impacto duradouro na vida de muitas pessoas."
+        ]
+      },
+      {
+        "title": "A casa de Dona Ana",
+        "paragraphs": [
+          "O trabalho ganhou uma estrutura própria com a chegada do galpão em Pau Amarelo, recebido por meio de uma generosa contribuição da Strickland Construction. No início, Ana não queria aceitar, mas eles insistiram.",
+          "A história do galpão se tornou um testemunho da confiança de Ana na providência de Deus. Para receber o galpão, era preciso primeiro construir uma base. Quando uma irmã contou que os recursos pareciam insuficientes, Ana insistiu que era preciso continuar orando e confiando em Deus. No dia seguinte, uma pessoa conhecida da família a procurou com uma contribuição, dizendo que Deus havia colocado aquilo em seu coração. A quantia era exatamente o valor que faltava.",
+          "Com esses recursos foram construídas a base do galpão e as salas laterais, usadas depois para as aulas de informática. O espaço passou a receber cursos, atividades comunitárias e reuniões da igreja. Ainda assim, quem se reunia ali continuava a chamá-lo de “casa de Dona Ana”."
+        ]
+      },
+      {
+        "title": "O programa da carne",
+        "paragraphs": [
+          "Uma das ações que permaneceram ao longo dos anos começou quando um dono de restaurantes ofereceu carnes ainda próprias para consumo, que seriam descartadas por causa da rotina dos estabelecimentos.",
+          "Ana abraçou a oportunidade e passou a organizar a coleta e a distribuição desses alimentos às famílias da comunidade. Com o tempo, o programa chegou a outros estabelecimentos e passou a incluir outros alimentos, como peixe.",
+          "A distribuição sempre esteve ligada à oração e à evangelização: antes da entrega, todos participam de um breve momento de culto, com louvores e uma mensagem."
+        ]
+      },
+      {
+        "title": "Simplicidade: o maior legado",
+        "paragraphs": [
+          "O maior legado de Ana Prado não está em nenhum programa específico, mas na maneira como ela servia. Ana era uma mulher de oração, zelo, organização e, sobretudo, simplicidade. Ela não acreditava que fosse preciso ter muito para fazer o bem: usava o que estava disponível, cuidava de cada detalhe e fazia tudo com dignidade.",
+          "Ana nos ensinou que simplicidade não é fazer menos; é fazer o melhor possível com aquilo que temos. Inspirada por essa herança de fé e simplicidade, a Instituição Ana Prado dá continuidade a essa missão, servindo à comunidade com fé, responsabilidade, dedicação e amor."
         ]
       }
     ]
