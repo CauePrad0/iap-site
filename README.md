@@ -1,6 +1,6 @@
 # Instituição Ana Prado — site
 
-Site da **Instituição Ana Prado (IAP)**, obra social de Pau Amarelo (PE), em homenagem à vovó Ana Prado (1951–2025).
+Site da **Instituição Ana Prado (IAP)**, obra social de Pau Amarelo (PE), em homenagem a Ana Prado (1951–2025).
 Idiomas: português (padrão), espanhol e inglês.
 
 > Termos da casa, em todos os idiomas: sempre **Instituição** e sempre **contribuir / contribuição**.
@@ -33,7 +33,7 @@ As dependências apontam sempre para dentro: `presentation → application → d
 Trocar o banco (memória ↔ Postgres) ou o transporte (HTTP) não muda nenhum caso de uso.
 
 ### Visual: identidade "Colo de vó"
-Acolhedora, de confiança e cheia de cuidado, como a casa da vovó Ana:
+Acolhedora, de confiança e cheia de cuidado, como a casa de Ana Prado:
 - **Tipografia**: Fraunces bem macia nos títulos, Nunito (redonda e fácil de ler) no texto e Caveat, uma letra à mão, nos destaques, como um bilhete dela.
 - **Cores**: creme `#FBF6EC`, pêssego `#F8DFCB`, sálvia `#5C7550`, verde-folha `#3E5535`, dourado `#D2AB6B` e terracota `#C7714A`.
 - **Formas**: tudo arredondado (botões em pílula, cartões macios, foto numa moldura orgânica), rabiscos feitos à mão (coração, folhinha, sublinhado) que se desenham ao aparecer.

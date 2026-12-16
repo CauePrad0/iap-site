@@ -5,7 +5,7 @@
     "name": "Ana Prado"
   },
   "meta": {
-    "description": "Institución Ana Prado (IAP): obra social en Pau Amarelo (Pernambuco, Brasil) creada en homenaje a la abuela Ana Prado. Conozca nuestra historia, nuestras obras y cómo ayudar."
+    "description": "Institución Ana Prado (IAP): obra social en Pau Amarelo (Pernambuco, Brasil) creada en homenaje a Ana Prado. Conozca nuestra historia, nuestras obras y cómo ayudar."
   },
   "a11y": {
     "skipToContent": "Saltar al contenido",
@@ -93,7 +93,7 @@
   },
   "works": {
     "title": "Nuestras Obras",
-    "intro": "Cada obra es una forma de continuar el cuidado que la abuela Ana tenía por las personas.",
+    "intro": "Cada obra es una forma de continuar el cuidado que Ana Prado tenía por las personas.",
     "more": "Saber más",
     "less": "Mostrar menos",
     "empty": "Pronto publicaremos nuestras obras aquí.",
@@ -107,7 +107,7 @@
   },
   "testimonials": {
     "title": "Testimonios",
-    "intro": "Historias de quienes convivieron con la abuela Ana y de quienes participan en nuestras obras.",
+    "intro": "Historias de quienes convivieron con Ana Prado y de quienes participan en nuestras obras.",
     "listTitle": "Lo que dicen las personas",
     "empty": "Todavía no hay testimonios publicados. ¿Quiere ser el primero?",
     "loading": "Cargando testimonios…",
@@ -117,8 +117,8 @@
       "title": "Deje su testimonio",
       "intro": "Nuestro equipo lee con cariño todos los testimonios antes de que aparezcan en el sitio.",
       "name": "Su nombre",
-      "relation": "Su relación con la Institución o con la abuela Ana",
-      "relationHint": "Ej.: voluntaria, familia atendida, vecino, nieta de la abuela Ana",
+      "relation": "Su relación con la Institución o con Ana Prado",
+      "relationHint": "Ej.: voluntaria, familia atendida, vecino, nieta de Ana Prado",
       "message": "Su testimonio",
       "charsLeft": "{{count}} caracteres restantes",
       "language": "Idioma en que escribió",
@@ -177,7 +177,7 @@
     }
   },
   "footer": {
-    "memory": "Con cariño, en memoria de la abuela Ana Prado (1951–2025).",
+    "memory": "Con cariño, en memoria de Ana Prado (1951–2025).",
     "contact": "Contacto",
     "followUs": "Síganos",
     "rights": "© {{year}} Institución Ana Prado",
