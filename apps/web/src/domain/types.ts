@@ -22,6 +22,8 @@ export interface Stat {
 export interface HistorySection {
   title: string;
   paragraphs: string[];
+  /** Frase em destaque no fim do capítulo (opcional) */
+  quote?: string;
   image?: { src: string; alt: string; caption?: string };
 }
 

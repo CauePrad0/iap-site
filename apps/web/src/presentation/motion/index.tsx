@@ -10,11 +10,14 @@ import { formatStat } from '../utils/format';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Sobe e aparece quando entra na tela */
+/**
+ * Sobe suavemente quando chega perto da tela. Não mexe na opacidade:
+ * o texto nunca fica apagado (legível mesmo rolando rápido).
+ */
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 20,
   className,
   as = 'div',
 }: {
@@ -28,10 +31,10 @@ export function Reveal({
   return (
     <M
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -12% 0px' }}
-      transition={{ duration: 0.9, delay, ease: EASE }}
+      initial={{ y }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, margin: '0px 0px 15% 0px' }}
+      transition={{ duration: 0.55, delay, ease: EASE }}
     >
       {children}
     </M>
@@ -62,12 +65,12 @@ export function SplitTitle({
   const words = text.split(/\s+/).filter(Boolean);
   let italic = false;
   const trigger = onView
-    ? { initial: 'hidden', whileInView: 'show', viewport: { once: true, margin: '0px 0px -10% 0px' } }
+    ? { initial: 'hidden', whileInView: 'show', viewport: { once: true, margin: '0px 0px 15% 0px' } }
     : { initial: 'hidden', animate: 'show' };
 
   return (
     <Tag id={id} className={className} aria-label={text.replaceAll('*', '')}>
-      <motion.span aria-hidden="true" className="inline" {...trigger} transition={{ staggerChildren: 0.07, delayChildren: delay }}>
+      <motion.span aria-hidden="true" className="inline" {...trigger} transition={{ staggerChildren: 0.04, delayChildren: delay }}>
         {words.map((w, i) => {
           const starts = w.startsWith('*');
           const ends = w.endsWith('*');
@@ -79,7 +82,7 @@ export function SplitTitle({
             <span key={i} className="inline-block">
               <motion.span
                 className="inline-block will-change-transform"
-                variants={{ hidden: { opacity: 0, y: '0.35em' }, show: { opacity: 1, y: '0em', transition: { duration: 0.8, ease: EASE } } }}
+                variants={{ hidden: { y: '0.25em' }, show: { y: '0em', transition: { duration: 0.5, ease: EASE } } }}
               >
                 {isItalic ? <em>{clean}</em> : clean}
               </motion.span>
