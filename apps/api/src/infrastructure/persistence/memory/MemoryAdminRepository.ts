@@ -9,10 +9,19 @@ export class MemoryAdminRepository implements AdminRepository {
     return this.byEmail.get(email.toLowerCase()) ?? null;
   }
 
-  async upsert(email: string, passwordHash: string) {
+  async findById(id: string) {
+    return [...this.byEmail.values()].find((a) => a.id === id) ?? null;
+  }
+
+  async upsert(email: string, passwordHash: string, { mustChangePassword = false } = {}) {
     const key = email.toLowerCase();
-    const admin = { id: this.byEmail.get(key)?.id ?? randomUUID(), email: key, passwordHash };
+    const admin: Admin = { id: this.byEmail.get(key)?.id ?? randomUUID(), email: key, passwordHash, mustChangePassword };
     this.byEmail.set(key, admin);
     return admin;
+  }
+
+  async updatePassword(id: string, passwordHash: string) {
+    const admin = await this.findById(id);
+    if (admin) this.byEmail.set(admin.email, { ...admin, passwordHash, mustChangePassword: false });
   }
 }

@@ -31,12 +31,11 @@
   },
   "cover": {
     "welcome": "Bienvenido(a)",
-    "tagline": "En memoria de la abuela Ana Prado (1951–2025)",
+    "tagline": "En memoria de Ana Prado (1951–2025)",
     "enter": "Entrar",
-    "photoAlt": "Foto de la abuela Ana Prado sonriendo",
+    "photoAlt": "Foto de Ana Prado sonriendo",
     "illustrationAlt": "Foto del terreno de la Institución Ana Prado: un gran árbol de mango, el parque infantil de colores, el césped y el edificio blanco",
-    "place": "Pau Amarelo · Pernambuco, Brasil",
-    "stamp": "En memoria de la abuela Ana • 1951–2025 • "
+    "place": "Pau Amarelo · Pernambuco, Brasil"
   },
   "home": {
     "title": "Bienvenido(a) a la Institución Ana Prado",
@@ -68,7 +67,26 @@
       "Familia"
     ],
     "ctaTitle": "Sé parte de *esta historia.*",
-    "ctaText": "Toda contribución, de cualquier tamaño, llega a las familias de Pau Amarelo."
+    "ctaText": "Toda contribución, de cualquier tamaño, llega a las familias de Pau Amarelo.",
+    "values": {
+      "title": "Lo que *nos mueve*",
+      "verse": "“Sírvanse por amor los unos a los otros.”",
+      "verseRef": "Gálatas 5:13",
+      "items": [
+        {
+          "title": "Fe en Dios",
+          "text": "Todo comienza en Dios. Es Él quien sostiene esta obra y nos llama a servir."
+        },
+        {
+          "title": "Amor al prójimo",
+          "text": "Acoger a cada persona con el amor de Cristo, como Ana Prado recibía a todos en su casa."
+        },
+        {
+          "title": "Servir con las manos",
+          "text": "Llevar alimento y cuidado a las familias de Pau Amarelo, como Jesús nos enseñó."
+        }
+      ]
+    }
   },
   "history": {
     "title": "Nuestra Historia"
@@ -189,7 +207,22 @@
     "refresh": "Actualizar",
     "actionError": "La acción falló. Inténtelo de nuevo.",
     "devWarning": "Modo de desarrollo: los datos están en memoria y se pierden al reiniciar el servidor. Inicio de sesión predeterminado: admin@iap.local / admin12345 (cámbielo en .env).",
-    "apiError": "No fue posible comunicarse con el servidor. Verifique que la API esté en ejecución."
+    "apiError": "No fue posible comunicarse con el servidor. Verifique que la API esté en ejecución.",
+    "setPasswordTitle": "Cree su contraseña",
+    "setPasswordIntro": "¡Bienvenido(a)! Entró con la contraseña provisional. Para continuar, cree una contraseña propia, con al menos {{min}} caracteres.",
+    "currentPassword": "Contraseña provisional",
+    "newPassword": "Nueva contraseña",
+    "confirmPassword": "Repita la nueva contraseña",
+    "savePassword": "Guardar mi contraseña",
+    "savingPassword": "Guardando…",
+    "passwordSaved": "Contraseña creada. ¡Listo, puede comenzar!",
+    "passwordErrors": {
+      "passwordTooShort": "La nueva contraseña debe tener al menos {{min}} caracteres.",
+      "passwordTooLong": "La nueva contraseña es demasiado larga.",
+      "passwordSameAsCurrent": "La nueva contraseña debe ser distinta de la provisional.",
+      "currentPasswordWrong": "La contraseña provisional es incorrecta.",
+      "mismatch": "Las dos contraseñas no coinciden."
+    }
   },
   "notFound": {
     "title": "Página no encontrada",

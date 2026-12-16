@@ -1,4 +1,5 @@
 import type { AuthenticateAdmin } from '../../application/use-cases/AuthenticateAdmin';
+import type { ChangeAdminPassword } from '../../application/use-cases/ChangeAdminPassword';
 import type { DeleteTestimonial } from '../../application/use-cases/DeleteTestimonial';
 import type { ListPublicTestimonials } from '../../application/use-cases/ListPublicTestimonials';
 import type { ListTestimonialsForModeration } from '../../application/use-cases/ListTestimonialsForModeration';
@@ -15,6 +16,7 @@ export interface HttpDependencies {
     moderateTestimonial: ModerateTestimonial;
     deleteTestimonial: DeleteTestimonial;
     authenticateAdmin: AuthenticateAdmin;
+    changeAdminPassword: ChangeAdminPassword;
   };
   tokens: TokenService;
   options: {

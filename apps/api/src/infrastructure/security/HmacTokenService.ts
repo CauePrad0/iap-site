@@ -25,7 +25,7 @@ export class HmacTokenService implements TokenService {
     try {
       const data = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
       if (typeof data.exp !== 'number' || data.exp * 1000 < this.now()) return null;
-      return { sub: String(data.sub), email: String(data.email) };
+      return { sub: String(data.sub), email: String(data.email), ...(data.mcp === true ? { mcp: true } : {}) };
     } catch {
       return null;
     }

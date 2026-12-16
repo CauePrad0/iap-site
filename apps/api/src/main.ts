@@ -4,6 +4,7 @@
  */
 import { env } from './infrastructure/config/env';
 import { AuthenticateAdmin } from './application/use-cases/AuthenticateAdmin';
+import { ChangeAdminPassword } from './application/use-cases/ChangeAdminPassword';
 import { DeleteTestimonial } from './application/use-cases/DeleteTestimonial';
 import { EnsureAdmin } from './application/use-cases/EnsureAdmin';
 import { ListPublicTestimonials } from './application/use-cases/ListPublicTestimonials';
@@ -21,9 +22,23 @@ async function main() {
   const hasher = new ScryptPasswordHasher();
   const tokens = new HmacTokenService(env.sessionSecret, env.sessionHours * 3600);
 
+  const ensureAdmin = new EnsureAdmin(admins, hasher);
+
+  // Administradores convidados (ADMIN_INVITES): entram com a senha provisória e criam a própria
+  if (env.adminInvites.length) {
+    if (!env.adminInvitePassword) {
+      console.warn('[admin] ADMIN_INVITES definido sem ADMIN_INVITE_PASSWORD: nenhum convite foi criado.');
+    } else {
+      for (const email of env.adminInvites) {
+        const admin = await ensureAdmin.execute(email, env.adminInvitePassword, { temporary: true });
+        if (admin.mustChangePassword) console.log(`[admin] Convite ativo: ${admin.email} (troca de senha pendente)`);
+      }
+    }
+  }
+
   // Administrador inicial vindo do .env (ADMIN_EMAIL / ADMIN_PASSWORD)
   if (env.adminEmail && env.adminPassword) {
-    await new EnsureAdmin(admins, hasher).execute(env.adminEmail, env.adminPassword);
+    await ensureAdmin.execute(env.adminEmail, env.adminPassword);
     if (!env.isProduction && !process.env.ADMIN_PASSWORD) {
       console.warn(`[dev] Admin de desenvolvimento: ${env.adminEmail} / ${env.adminPassword} (defina ADMIN_EMAIL e ADMIN_PASSWORD no .env)`);
     }
@@ -37,6 +52,7 @@ async function main() {
       moderateTestimonial: new ModerateTestimonial(testimonials, systemClock),
       deleteTestimonial: new DeleteTestimonial(testimonials),
       authenticateAdmin: new AuthenticateAdmin(admins, hasher, tokens),
+      changeAdminPassword: new ChangeAdminPassword(admins, hasher, tokens),
     },
     tokens,
     options: {

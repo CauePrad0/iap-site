@@ -85,8 +85,23 @@ export const moderationSchema = z.object({
   status: z.enum(['approved', 'rejected']),
 });
 
+/** Senhas de administrador: mínimo de caracteres */
+export const PASSWORD_MIN = 10;
+
+/** Troca de senha (obrigatória no primeiro acesso com a senha provisória) */
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1).max(200),
+    newPassword: z.string().min(PASSWORD_MIN, 'passwordTooShort').max(200, 'passwordTooLong'),
+  })
+  .refine((v) => v.newPassword !== v.currentPassword, { path: ['newPassword'], message: 'passwordSameAsCurrent' });
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+export type PasswordErrorCode = 'passwordTooShort' | 'passwordTooLong' | 'passwordSameAsCurrent' | 'currentPasswordWrong';
+
 export interface AdminDTO {
   email: string;
+  /** true = entrou com a senha provisória e precisa criar a própria senha */
+  mustChangePassword: boolean;
 }
 
 /** Formato padrão de erro da API */

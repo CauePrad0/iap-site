@@ -31,12 +31,11 @@
   },
   "cover": {
     "welcome": "Welcome",
-    "tagline": "In loving memory of Grandma Ana Prado (1951–2025)",
+    "tagline": "In loving memory of Ana Prado (1951–2025)",
     "enter": "Enter",
-    "photoAlt": "Photo of Grandma Ana Prado smiling",
+    "photoAlt": "Photo of Ana Prado smiling",
     "illustrationAlt": "Photo of the Ana Prado Institution grounds: a large mango tree, the colorful playground, the lawn and the white building",
-    "place": "Pau Amarelo · Pernambuco, Brazil",
-    "stamp": "In memory of Grandma Ana • 1951–2025 • "
+    "place": "Pau Amarelo · Pernambuco, Brazil"
   },
   "home": {
     "title": "Welcome to the Ana Prado Institution",
@@ -68,7 +67,26 @@
       "Family"
     ],
     "ctaTitle": "Be part of *this story.*",
-    "ctaText": "Every contribution, of any size, reaches families in Pau Amarelo."
+    "ctaText": "Every contribution, of any size, reaches families in Pau Amarelo.",
+    "values": {
+      "title": "What *moves us*",
+      "verse": "“Serve one another humbly in love.”",
+      "verseRef": "Galatians 5:13",
+      "items": [
+        {
+          "title": "Faith in God",
+          "text": "Everything begins with God. He sustains this work and calls us to serve."
+        },
+        {
+          "title": "Love for others",
+          "text": "Welcoming every person with the love of Christ, the way Ana Prado welcomed everyone into her home."
+        },
+        {
+          "title": "Serving with our hands",
+          "text": "Bringing food and care to families in Pau Amarelo, as Jesus taught us."
+        }
+      ]
+    }
   },
   "history": {
     "title": "Our Story"
@@ -189,7 +207,22 @@
     "refresh": "Refresh",
     "actionError": "The action failed. Please try again.",
     "devWarning": "Development mode: data is kept in memory and is lost when the server restarts. Default login: admin@iap.local / admin12345 (change it in .env).",
-    "apiError": "Could not reach the server. Check that the API is running."
+    "apiError": "Could not reach the server. Check that the API is running.",
+    "setPasswordTitle": "Create your password",
+    "setPasswordIntro": "Welcome! You signed in with the temporary password. To continue, create your own password with at least {{min}} characters.",
+    "currentPassword": "Temporary password",
+    "newPassword": "New password",
+    "confirmPassword": "Repeat the new password",
+    "savePassword": "Save my password",
+    "savingPassword": "Saving…",
+    "passwordSaved": "Password created. You're all set!",
+    "passwordErrors": {
+      "passwordTooShort": "The new password must have at least {{min}} characters.",
+      "passwordTooLong": "The new password is too long.",
+      "passwordSameAsCurrent": "The new password must be different from the temporary one.",
+      "currentPasswordWrong": "The temporary password is incorrect.",
+      "mismatch": "The two passwords don't match."
+    }
   },
   "notFound": {
     "title": "Page not found",

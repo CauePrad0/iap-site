@@ -5,7 +5,7 @@ import path from 'node:path';
 import type { HttpDependencies } from './container';
 import { AdminController } from './controllers/AdminController';
 import { TestimonialController } from './controllers/TestimonialController';
-import { errorBody, errorHandler, rateLimit, requireAdmin, requireJson } from './middlewares';
+import { errorBody, errorHandler, rateLimit, requireAdmin, requireJson, requirePasswordChanged } from './middlewares';
 
 /** Monta o app Express (sem abrir porta — facilita os testes) */
 export function createApp(deps: HttpDependencies) {
@@ -47,9 +47,11 @@ export function createApp(deps: HttpDependencies) {
   api.post('/admin/session', rateLimit({ windowMs: 15 * 60_000, max: 10, disabled: options.disableRateLimit }), admin.login);
   api.get('/admin/session', auth, admin.me);
   api.delete('/admin/session', admin.logout);
-  api.get('/admin/testimonials', auth, admin.list);
-  api.patch('/admin/testimonials/:id', auth, admin.moderate);
-  api.delete('/admin/testimonials/:id', auth, admin.remove);
+  api.post('/admin/password', rateLimit({ windowMs: 15 * 60_000, max: 10, disabled: options.disableRateLimit }), auth, admin.changePassword);
+  const moderator = [auth, requirePasswordChanged];
+  api.get('/admin/testimonials', ...moderator, admin.list);
+  api.patch('/admin/testimonials/:id', ...moderator, admin.moderate);
+  api.delete('/admin/testimonials/:id', ...moderator, admin.remove);
 
   api.use((_req, res) => {
     res.status(404).json(errorBody('not_found', 'Rota não encontrada'));

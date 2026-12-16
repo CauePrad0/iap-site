@@ -20,7 +20,10 @@ export class AuthenticateAdmin {
     const ok = await this.hasher.verify(parsed.data.password, admin?.passwordHash ?? DUMMY_HASH);
     if (!admin || !ok) throw new InvalidCredentialsError();
 
-    return { token: this.tokens.sign({ sub: admin.id, email: admin.email }), admin: { email: admin.email } };
+    return {
+      token: this.tokens.sign({ sub: admin.id, email: admin.email, ...(admin.mustChangePassword ? { mcp: true } : {}) }),
+      admin: { email: admin.email, mustChangePassword: admin.mustChangePassword },
+    };
   }
 }
 
