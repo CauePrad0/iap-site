@@ -6,9 +6,9 @@ export const exampleTestimonials: TestimonialProps[] = [
     id: '00000000-0000-4000-8000-000000000001',
     createdAt: new Date('2025-03-10T12:00:00Z'),
     name: 'Maria das Graças',
-    relation: 'Vizinha de vovó Ana',
+    relation: 'Vizinha de Ana Prado',
     message:
-      '(Exemplo) Vovó Ana nunca deixava ninguém sair da casa dela sem um prato de comida e uma palavra de carinho. Ver esse trabalho continuar é uma bênção para Pau Amarelo.',
+      '(Exemplo) Ana Prado nunca deixava ninguém sair da casa dela sem um prato de comida e uma palavra de carinho. Ver esse trabalho continuar é uma bênção para Pau Amarelo.',
     language: 'pt',
     status: 'approved',
     reviewedAt: new Date('2025-03-11T12:00:00Z'),

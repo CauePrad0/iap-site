@@ -5,7 +5,7 @@
     "name": "Ana Prado"
   },
   "meta": {
-    "description": "Ana Prado Institution (IAP): a community charity in Pau Amarelo, Pernambuco, Brazil, created in honor of Grandma Ana Prado. Learn our story, our projects and how to help."
+    "description": "Ana Prado Institution (IAP): a community charity in Pau Amarelo, Pernambuco, Brazil, created in honor of Ana Prado. Learn our story, our projects and how to help."
   },
   "a11y": {
     "skipToContent": "Skip to content",
@@ -93,7 +93,7 @@
   },
   "works": {
     "title": "Our Projects",
-    "intro": "Each project is a way of carrying on the care Grandma Ana had for people.",
+    "intro": "Each project is a way of carrying on the care Ana Prado had for people.",
     "more": "Learn more",
     "less": "Show less",
     "empty": "We will publish our projects here soon.",
@@ -107,7 +107,7 @@
   },
   "testimonials": {
     "title": "Testimonials",
-    "intro": "Stories from people who knew Grandma Ana and from those who take part in our projects.",
+    "intro": "Stories from people who knew Ana Prado and from those who take part in our projects.",
     "listTitle": "What people say",
     "empty": "No testimonials have been published yet. Would you like to be the first?",
     "loading": "Loading testimonials…",
@@ -117,8 +117,8 @@
       "title": "Share your testimonial",
       "intro": "Our team carefully reads every testimonial before it appears on the site.",
       "name": "Your name",
-      "relation": "Your connection to the Institution or to Grandma Ana",
-      "relationHint": "E.g.: volunteer, family we serve, neighbor, Grandma Ana's granddaughter",
+      "relation": "Your connection to the Institution or to Ana Prado",
+      "relationHint": "E.g.: volunteer, family we serve, neighbor, Ana Prado's granddaughter",
       "message": "Your testimonial",
       "charsLeft": "{{count}} characters left",
       "language": "Language you wrote in",
@@ -177,7 +177,7 @@
     }
   },
   "footer": {
-    "memory": "With love, in memory of Grandma Ana Prado (1951–2025).",
+    "memory": "With love, in memory of Ana Prado (1951–2025).",
     "contact": "Contact",
     "followUs": "Follow us",
     "rights": "© {{year}} Ana Prado Institution",
