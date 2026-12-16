@@ -5,7 +5,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 // Fraunces "macia" (títulos) + Nunito (texto, redonda e fácil de ler) + Caveat (bilhetes à mão)
-import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/soft.css';
 import '@fontsource-variable/nunito/index.css';
 import '@fontsource-variable/caveat/index.css';
 import './infrastructure/i18n';

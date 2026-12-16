@@ -3,7 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import pt from './locales/pt.json';
 import es from './locales/es.json';
 import en from './locales/en.json';
-import { LANGS, type Lang } from '@iap/shared';
+import { LANGS, type Lang } from '@iap/shared/constants';
 import { LOCALE } from '../../domain/types';
 
 export { LANGS, LOCALE };

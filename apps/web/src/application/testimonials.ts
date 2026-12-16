@@ -2,7 +2,7 @@
  * Casos de uso de depoimentos no site. Validam com as MESMAS regras da API
  * (@iap/shared) antes de enviar, e falam com o servidor só pelas portas.
  */
-import { newTestimonialSchema, testimonialErrors, type NewTestimonialInput, type TestimonialErrorCode } from '@iap/shared';
+import type { NewTestimonialInput, TestimonialErrorCode } from '@iap/shared';
 import { GatewayError, type AdminGateway, type TestimonialGateway } from '../domain/ports';
 import type { TestimonialStatus } from '../domain/types';
 
@@ -14,14 +14,18 @@ export type SubmitResult =
 export class SubmitTestimonial {
   constructor(private readonly gateway: TestimonialGateway) {}
 
-  /** Só valida (para mostrar os erros sem enviar) */
-  validate(input: NewTestimonialInput) {
+  /**
+   * Só valida (para mostrar os erros sem enviar). O validador é baixado
+   * apenas aqui, na hora de enviar, para não pesar no celular de quem só lê.
+   */
+  async validate(input: NewTestimonialInput) {
+    const { newTestimonialSchema, testimonialErrors } = await import('@iap/shared');
     const parsed = newTestimonialSchema.safeParse(input);
     return parsed.success ? {} : testimonialErrors(parsed.error);
   }
 
   async execute(input: NewTestimonialInput, honeypot = ''): Promise<SubmitResult> {
-    const fields = this.validate(input);
+    const fields = await this.validate(input);
     if (Object.keys(fields).length) return { ok: false, reason: 'invalid', fields };
     try {
       await this.gateway.submit({ ...input, website: honeypot });

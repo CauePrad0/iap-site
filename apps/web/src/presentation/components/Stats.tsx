@@ -20,7 +20,7 @@ export default function Stats({ title, stats }: { title: string; stats: Stat[] }
         {stats.map((s, i) => (
           <Reveal key={i} delay={i * 0.08} className={`flex flex-col-reverse rounded-[26px] px-6 py-7 ${TINTS[i % TINTS.length]}`}>
             <dt className="mt-1 text-lg leading-snug text-ink-soft">{s.label[lang]}</dt>
-            <dd className="font-display text-5xl font-bold text-forest sm:text-[3.4rem]" style={{ fontVariationSettings: "'SOFT' 100, 'opsz' 72" }}>
+            <dd className="font-display text-5xl font-bold text-forest sm:text-[3.4rem]" style={{ fontVariationSettings: "'SOFT' 100" }}>
               <CountUp stat={s} lang={lang} />
             </dd>
           </Reveal>

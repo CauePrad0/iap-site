@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { PASSWORD_MIN } from '@iap/shared';
+import { PASSWORD_MIN } from '@iap/shared/constants';
 import { useTranslation } from 'react-i18next';
 import { GatewayError } from '../../domain/ports';
 import type { Admin as AdminUser, Testimonial, TestimonialStatus } from '../../domain/types';
