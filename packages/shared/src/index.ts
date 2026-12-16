@@ -5,29 +5,8 @@
  */
 import { z } from 'zod';
 
-export const LANGS = ['pt', 'es', 'en'] as const;
-export type Lang = (typeof LANGS)[number];
-
-export const TESTIMONIAL_STATUSES = ['pending', 'approved', 'rejected'] as const;
-export type TestimonialStatus = (typeof TESTIMONIAL_STATUSES)[number];
-
-/** Limites — iguais às restrições (CHECK) da tabela no banco */
-export const LIMITS = {
-  nameMax: 80,
-  relationMax: 120,
-  messageMin: 20,
-  messageMax: 2000,
-} as const;
-
-/** Códigos de erro de validação (o site traduz cada um) */
-export type TestimonialErrorCode =
-  | 'nameRequired'
-  | 'nameTooLong'
-  | 'relationTooLong'
-  | 'messageTooShort'
-  | 'messageTooLong'
-  | 'consentRequired'
-  | 'languageInvalid';
+export * from './constants';
+import { LANGS, LIMITS, PASSWORD_MIN, type Lang, type TestimonialStatus, type TestimonialErrorCode } from './constants';
 
 const trimmed = z.string().transform((s) => s.trim());
 
@@ -85,8 +64,6 @@ export const moderationSchema = z.object({
   status: z.enum(['approved', 'rejected']),
 });
 
-/** Senhas de administrador: mínimo de caracteres */
-export const PASSWORD_MIN = 10;
 
 /** Troca de senha (obrigatória no primeiro acesso com a senha provisória) */
 export const changePasswordSchema = z

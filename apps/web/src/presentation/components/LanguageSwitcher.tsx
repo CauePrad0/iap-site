@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'motion/react';
-import { LANGS } from '@iap/shared';
+import { LANGS } from '@iap/shared/constants';
 import type { Lang } from '../../domain/types';
 import { useLang } from '../hooks/useContent';
 import { CheckIcon, GlobeIcon } from '../icons';

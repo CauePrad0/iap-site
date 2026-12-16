@@ -74,7 +74,7 @@
     letter-spacing: -0.01em;
     color: var(--color-forest);
     /* Fraunces bem macia (SOFT) e sem as irregularidades: cheinha e amigável */
-    font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 48;
+    font-variation-settings: 'SOFT' 100;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }

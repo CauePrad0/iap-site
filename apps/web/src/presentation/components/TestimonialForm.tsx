@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LANGS, LIMITS, type TestimonialErrorCode } from '@iap/shared';
+import { LANGS, LIMITS, type TestimonialErrorCode } from '@iap/shared/constants';
 import type { Lang } from '../../domain/types';
 import { useLang } from '../hooks/useContent';
 import { useDependencies } from '../providers/DependenciesProvider';
@@ -66,7 +66,7 @@ export default function TestimonialForm() {
     setFormError('');
     const input = { name, relation, message, language, consent: consent as true };
 
-    const local = submitTestimonial.validate(input);
+    const local = await submitTestimonial.validate(input);
     setErrors(translate(local));
     if (Object.keys(local).length) return showFormError(t('testimonials.errors.summary'));
 

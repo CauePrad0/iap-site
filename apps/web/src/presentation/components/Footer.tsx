@@ -38,10 +38,10 @@ export default function Footer() {
 
             <nav aria-label={t('nav.menu')}>
               <p className="font-bold text-gold-light">{t('nav.menu')}</p>
-              <ul className="mt-3 space-y-1.5">
+              <ul className="mt-2">
                 {NAV_ITEMS.map((item) => (
                   <li key={item.to}>
-                    <Link to={item.to} className="text-lg text-white/90 transition-colors hover:text-peach">
+                    <Link to={item.to} className="inline-flex min-h-11 items-center text-lg text-white/90 transition-colors hover:text-peach">
                       {t(item.key)}
                     </Link>
                   </li>
@@ -56,7 +56,7 @@ export default function Footer() {
                 initial="rest"
                 whileHover="hover"
                 whileFocus="hover"
-                className="mt-3 inline-flex items-center gap-2 break-all text-lg text-white/90 hover:text-peach"
+                className="mt-2 inline-flex min-h-11 items-center gap-2 break-all text-lg text-white/90 hover:text-peach"
               >
                 <MailIcon size={20} />
                 {site.contactEmail}
@@ -88,7 +88,7 @@ export default function Footer() {
 
           <div className="mt-10 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/15 pt-6 text-sm text-white/70 sm:flex-row sm:items-center">
             <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
-            <motion.a href="#conteudo" initial="rest" whileHover="hover" whileFocus="hover" className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 font-bold text-white hover:bg-white/25">
+            <motion.a href="#conteudo" initial="rest" whileHover="hover" whileFocus="hover" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/15 px-5 py-2 font-bold text-white hover:bg-white/25">
               {t('footer.backToTop')}
               <ArrowIcon size={18} style={{ rotate: -90 }} />
             </motion.a>

@@ -15,7 +15,7 @@ export function Wordmark({ light = false }: { light?: boolean }) {
       <span className={`text-[0.78rem] font-bold ${light ? 'text-white/80' : 'text-terracotta-dark'}`}>{t('brand.kicker')}</span>
       <span
         className={`mt-0.5 whitespace-nowrap font-display text-[1.3rem] font-bold sm:text-[1.5rem] ${light ? 'text-white' : 'text-forest'}`}
-        style={{ fontVariationSettings: "'SOFT' 100, 'opsz' 36" }}
+        style={{ fontVariationSettings: "'SOFT' 100" }}
       >
         {t('brand.name')}
       </span>
@@ -74,7 +74,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
         }`}
       >
         <div className="flex h-[66px] items-center justify-between gap-3 pl-3 pr-2 sm:h-[72px] sm:pl-4 sm:pr-3">
-          <Link to="/inicio" aria-label={t('a11y.home')} className="group flex items-center gap-3 rounded-full">
+          <Link to="/inicio" aria-label={t('a11y.home')} className="group flex min-h-11 items-center gap-3 rounded-full">
             <img
               src="/logo-192.jpg"
               alt=""

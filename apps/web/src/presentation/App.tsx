@@ -1,18 +1,48 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import Cover from './pages/Cover';
 import Home from './pages/Home';
-import History from './pages/History';
-import Works from './pages/Works';
-import Testimonials from './pages/Testimonials';
-import Contribute from './pages/Contribute';
-import NotFound from './pages/NotFound';
 
+/*
+ * Celular primeiro: a Capa e a Inicial vêm no pacote principal (são as
+ * primeiras telas). As outras páginas são baixadas sob demanda e, assim que
+ * o celular fica ocioso, já são buscadas em segundo plano para a navegação
+ * continuar instantânea.
+ */
+const loadHistory = () => import('./pages/History');
+const loadWorks = () => import('./pages/Works');
+const loadTestimonials = () => import('./pages/Testimonials');
+const loadContribute = () => import('./pages/Contribute');
+const loadNotFound = () => import('./pages/NotFound');
+
+const History = lazy(loadHistory);
+const Works = lazy(loadWorks);
+const Testimonials = lazy(loadTestimonials);
+const Contribute = lazy(loadContribute);
+const NotFound = lazy(loadNotFound);
 // O /admin é carregado só quando acessado (não pesa para o público)
 const Admin = lazy(() => import('./pages/Admin'));
 
+function Page({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<div className="min-h-[70vh]" aria-busy="true" />}>{children}</Suspense>;
+}
+
+/** Pré-carrega as páginas públicas quando o navegador estiver ocioso */
+function usePrefetchPages() {
+  useEffect(() => {
+    const run = () => [loadHistory, loadWorks, loadTestimonials, loadContribute].forEach((load) => load().catch(() => {}));
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(run, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(run, 2500);
+    return () => clearTimeout(id);
+  }, []);
+}
+
 export default function App() {
+  usePrefetchPages();
   return (
     <BrowserRouter>
       <Routes>
@@ -21,19 +51,12 @@ export default function App() {
         </Route>
         <Route element={<Layout />}>
           <Route path="/inicio" element={<Home />} />
-          <Route path="/historia" element={<History />} />
-          <Route path="/obras" element={<Works />} />
-          <Route path="/depoimentos" element={<Testimonials />} />
-          <Route path="/contribuir" element={<Contribute />} />
-          <Route
-            path="/admin"
-            element={
-              <Suspense fallback={<p className="p-10 text-center">…</p>}>
-                <Admin />
-              </Suspense>
-            }
-          />
-          <Route path="*" element={<NotFound />} />
+          <Route path="/historia" element={<Page><History /></Page>} />
+          <Route path="/obras" element={<Page><Works /></Page>} />
+          <Route path="/depoimentos" element={<Page><Testimonials /></Page>} />
+          <Route path="/contribuir" element={<Page><Contribute /></Page>} />
+          <Route path="/admin" element={<Page><Admin /></Page>} />
+          <Route path="*" element={<Page><NotFound /></Page>} />
         </Route>
       </Routes>
     </BrowserRouter>
