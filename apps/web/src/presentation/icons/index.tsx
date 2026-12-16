@@ -145,7 +145,8 @@ export function MailIcon(p: P) {
   return (
     <Svg {...p}>
       <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
-      <motion.path variants={{ rest: { d: 'M3.5 7.5l8.5 6 8.5-6' }, hover: { d: 'M3.5 7.5l8.5-5 8.5 5' } }} transition={spring} />
+      {/* Números sempre separados por espaço: o motion interpola o texto do caminho */}
+      <motion.path variants={{ rest: { d: 'M 3.5 7.5 l 8.5 6 l 8.5 -6' }, hover: { d: 'M 3.5 7.5 l 8.5 -5 l 8.5 5' } }} transition={spring} />
     </Svg>
   );
 }
