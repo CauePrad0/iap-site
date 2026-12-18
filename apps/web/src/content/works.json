@@ -1,11 +1,11 @@
 [
   {
-    "id": "distribuicao-de-carne",
-    "icon": "meat",
+    "id": "distribuicao-de-alimentos",
+    "icon": "basket",
     "image": "",
     "hidden": false,
     "pt": {
-      "title": "Programa da carne",
+      "title": "Distribuição de alimentos",
       "summary": "Carnes e peixes ainda próprios para consumo, que seriam descartados por restaurantes e outros estabelecimentos, chegam às famílias de Pau Amarelo.",
       "details": [
         "O programa começou quando um dono de restaurantes ofereceu carnes que seriam descartadas por causa da rotina dos estabelecimentos. Ana Prado organizou a coleta e a distribuição às famílias da comunidade.",
@@ -19,7 +19,7 @@
       ]
     },
     "es": {
-      "title": "Programa de la carne",
+      "title": "Distribución de alimentos",
       "summary": "Carne y pescado en buen estado, que restaurantes y otros negocios iban a descartar, llegan a las familias de Pau Amarelo.",
       "details": [
         "El programa comenzó cuando el dueño de unos restaurantes ofreció carne que iba a ser descartada por la rutina de los establecimientos. Ana Prado organizó la recolección y la distribución a las familias de la comunidad.",
@@ -33,7 +33,7 @@
       ]
     },
     "en": {
-      "title": "Meat program",
+      "title": "Food distribution",
       "summary": "Meat and fish that are still good to eat, which restaurants and other businesses would otherwise throw away, reach families in Pau Amarelo.",
       "details": [
         "The program began when a restaurant owner offered meat that would otherwise be discarded because of the restaurants' routines. Ana Prado organized its collection and distribution to local families.",

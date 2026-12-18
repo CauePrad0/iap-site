@@ -20,7 +20,7 @@ export const exampleTestimonials: TestimonialProps[] = [
     name: 'Lucía Fernández',
     relation: 'Voluntaria',
     message:
-      '(Ejemplo) Participar en la distribución de carne me enseñó lo que significa servir con alegría. Cada familia nos recibe como si fuéramos parte de la suya.',
+      '(Ejemplo) Participar en la distribución de alimentos me enseñó lo que significa servir con alegría. Cada familia nos recibe como si fuéramos parte de la suya.',
     language: 'es',
     status: 'approved',
     reviewedAt: new Date('2025-05-03T12:00:00Z'),
@@ -28,12 +28,12 @@ export const exampleTestimonials: TestimonialProps[] = [
     translations: {
       pt: {
         message:
-          '(Exemplo) Participar da distribuição de carne me ensinou o que significa servir com alegria. Cada família nos recebe como se fôssemos parte da sua.',
+          '(Exemplo) Participar da distribuição de alimentos me ensinou o que significa servir com alegria. Cada família nos recebe como se fôssemos parte da sua.',
         relation: 'Voluntária',
       },
       en: {
         message:
-          '(Example) Taking part in the meat distribution taught me what it means to serve with joy. Every family welcomes us as if we were part of their own.',
+          '(Example) Taking part in the food distribution taught me what it means to serve with joy. Every family welcomes us as if we were part of their own.',
         relation: 'Volunteer',
       },
     },
