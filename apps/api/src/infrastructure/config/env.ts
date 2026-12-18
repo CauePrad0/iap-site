@@ -19,6 +19,11 @@ const driver = (process.env.DATA_DRIVER || 'memory').toLowerCase();
 if (driver !== 'memory' && driver !== 'postgres') throw new Error(`DATA_DRIVER inválido: ${driver}`);
 
 let sessionSecret = process.env.SESSION_SECRET || '';
+// Segredos fracos ou de exemplo deixariam qualquer um forjar o login do /admin
+const KNOWN_PLACEHOLDERS = ['segredo-local-apenas-para-teste-troque-em-producao'];
+if (isProduction && sessionSecret && (sessionSecret.length < 32 || KNOWN_PLACEHOLDERS.includes(sessionSecret))) {
+  throw new Error('SESSION_SECRET fraco ou de exemplo. Gere um novo com: openssl rand -hex 32');
+}
 if (!sessionSecret) {
   if (isProduction) throw new Error('Defina SESSION_SECRET em produção (ex.: openssl rand -hex 32).');
   sessionSecret = randomBytes(32).toString('hex'); // dev: novo a cada início (logins expiram ao reiniciar)

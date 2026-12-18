@@ -191,3 +191,11 @@ SITE_URL=https://iaprado.org          # também como build arg
 ```
 
 Opções de hospedagem de baixo custo: **Render** (Web Service com Docker, plano gratuito — "dorme" sem acesso e acorda em ~30 s), **Fly.io**, **Railway** ou **Koyeb**. Aponte para o repositório, escolha `Dockerfile.prod`, porta `3000` e cadastre as variáveis acima. Health check: `/api/health`.
+
+### Segurança antes de publicar
+- **Segredos só nas variáveis da hospedagem**, nunca no código: `.env` e `.env.*` são ignorados pelo git e pelo Docker. A chave do DeepL e o `SESSION_SECRET` ficam só no servidor e nunca vão para o site.
+- `SESSION_SECRET` com pelo menos 32 caracteres (`openssl rand -hex 32`). Em produção a API **se recusa a iniciar** com um segredo vazio, curto ou de exemplo.
+- Senhas de administrador com pelo menos 10 caracteres.
+- **Senha provisória dos convites:** todos os convidados recebem a mesma. Assim que todos criarem a própria senha, apague `ADMIN_INVITES` e `ADMIN_INVITE_PASSWORD` da hospedagem.
+- `TRUST_PROXY` = número de proxies na frente da API (1 no Render/Fly/Railway). Errado, o limite de tentativas de login pode ser contornado.
+- Use HTTPS (as hospedagens acima já dão). O cookie de login só funciona com HTTPS em produção.
