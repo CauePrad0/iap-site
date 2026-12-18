@@ -37,6 +37,13 @@
     "illustrationAlt": "Foto do terreno da Instituição Ana Prado: uma grande mangueira, o parquinho colorido, o gramado e o prédio branco",
     "place": "Pau Amarelo · Pernambuco"
   },
+  "intro": {
+    "label": "Vídeo de abertura",
+    "description": "Animação: a mão de Ana Prado desenha o terreno da Instituição, que ganha cores, crianças brincando, pessoas lendo a Bíblia e, no fim, Ana Prado sorrindo.",
+    "soundOn": "Ligar som",
+    "soundOff": "Desligar som",
+    "skip": "Pular"
+  },
   "home": {
     "title": "Bem-vindo(a) à Instituição Ana Prado",
     "historyButton": "Nossa História",

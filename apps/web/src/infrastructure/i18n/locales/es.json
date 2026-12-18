@@ -37,6 +37,13 @@
     "illustrationAlt": "Foto del terreno de la Institución Ana Prado: un gran árbol de mango, el parque infantil de colores, el césped y el edificio blanco",
     "place": "Pau Amarelo · Pernambuco, Brasil"
   },
+  "intro": {
+    "label": "Video de apertura",
+    "description": "Animación: la mano de Ana Prado dibuja el terreno de la Institución, que se llena de colores, niños jugando, personas leyendo la Biblia y, al final, Ana Prado sonriendo.",
+    "soundOn": "Activar sonido",
+    "soundOff": "Quitar sonido",
+    "skip": "Saltar"
+  },
   "home": {
     "title": "Bienvenido(a) a la Institución Ana Prado",
     "historyButton": "Nuestra Historia",
