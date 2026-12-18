@@ -301,7 +301,7 @@ function Moderation() {
                     {t('admin.receivedAt', { date: formatDate(it.createdAt, lang) })} · {it.language.toUpperCase()}
                   </p>
                   <p className="mt-1 font-semibold text-ink">
-                    {it.name}
+                    {it.name ?? <em className="font-normal">{t('testimonials.anonymous')}</em>}
                     {it.relation && <span className="font-normal text-ink-soft"> — {it.relation}</span>}
                   </p>
                   <p lang={it.language} className="mt-2 whitespace-pre-line">

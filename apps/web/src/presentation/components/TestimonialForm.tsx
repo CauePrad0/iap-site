@@ -7,7 +7,7 @@ import { useDependencies } from '../providers/DependenciesProvider';
 import { CheckIcon, QuoteIcon } from '../icons';
 import { Reveal, SplitTitle } from '../motion';
 
-type Field = 'name' | 'relation' | 'message' | 'consent';
+type Field = 'name' | 'relation' | 'message';
 
 const MIN_FILL_MS = 3000; // robôs costumam enviar em menos de 3 s
 
@@ -18,7 +18,6 @@ const ERROR_PARAMS: Record<TestimonialErrorCode, Record<string, number>> = {
   relationTooLong: { max: LIMITS.relationMax },
   messageTooShort: { min: LIMITS.messageMin },
   messageTooLong: { max: LIMITS.messageMax },
-  consentRequired: {},
   languageInvalid: {},
 };
 
@@ -40,7 +39,7 @@ export default function TestimonialForm() {
   const [relation, setRelation] = useState('');
   const [message, setMessage] = useState('');
   const [language, setLanguage] = useState<Lang>(uiLang);
-  const [consent, setConsent] = useState(false);
+  const [anonymous, setAnonymous] = useState(false);
   const [website, setWebsite] = useState(''); // honeypot
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [formError, setFormError] = useState('');
@@ -64,7 +63,7 @@ export default function TestimonialForm() {
   async function onSubmit(ev: FormEvent) {
     ev.preventDefault();
     setFormError('');
-    const input = { name, relation, message, language, consent: consent as true };
+    const input = { anonymous, name: anonymous ? '' : name, relation, message, language };
 
     const local = await submitTestimonial.validate(input);
     setErrors(translate(local));
@@ -90,7 +89,7 @@ export default function TestimonialForm() {
     setName('');
     setRelation('');
     setMessage('');
-    setConsent(false);
+    setAnonymous(false);
     requestAnimationFrame(() => successRef.current?.focus());
   }
 
@@ -144,6 +143,28 @@ export default function TestimonialForm() {
       )}
 
       <div>
+        <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl bg-peach-light px-4 py-3">
+          <input
+            type="checkbox"
+            checked={anonymous}
+            onChange={(e) => {
+              setAnonymous(e.target.checked);
+              if (e.target.checked) setErrors(({ name: _n, ...rest }) => rest);
+            }}
+            aria-describedby="t-anonymous-hint"
+            className="mt-1 h-6 w-6 shrink-0 accent-sage"
+          />
+          <span>
+            <span className="block font-semibold">{t('testimonials.form.anonymous')}</span>
+            <span id="t-anonymous-hint" className="block text-ink-soft">
+              {t('testimonials.form.anonymousHint')}
+            </span>
+          </span>
+        </label>
+      </div>
+
+      {!anonymous && (
+      <div>
         <label htmlFor="t-name" className="field-label">
           {t('testimonials.form.name')}
         </label>
@@ -161,6 +182,7 @@ export default function TestimonialForm() {
         />
         {errorText('name')}
       </div>
+      )}
 
       <div>
         <label htmlFor="t-relation" className="field-label">
@@ -220,24 +242,10 @@ export default function TestimonialForm() {
         <input id="t-website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </div>
 
-      <div>
-        <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-peach-light px-4 py-3">
-          <input
-            type="checkbox"
-            checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
-            aria-invalid={!!errors.consent}
-            aria-describedby={errors.consent ? 'err-consent' : undefined}
-            className="mt-1 h-6 w-6 shrink-0 accent-sage"
-          />
-          <span>{t('testimonials.form.consent')}</span>
-        </label>
-        {errorText('consent')}
-      </div>
-
       <button type="submit" disabled={sending} className="btn btn-primary w-full text-lg sm:w-auto">
         {sending ? t('testimonials.form.sending') : t('testimonials.form.submit')}
       </button>
+      <p className="text-ink-soft">{t('testimonials.form.publishNote')}</p>
     </form>
       </Reveal>
     </div>

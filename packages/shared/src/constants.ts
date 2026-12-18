@@ -24,8 +24,10 @@ export type TestimonialErrorCode =
   | 'relationTooLong'
   | 'messageTooShort'
   | 'messageTooLong'
-  | 'consentRequired'
   | 'languageInvalid';
+
+/** Traduções automáticas de um depoimento, por idioma (só os que não são o original) */
+export type TestimonialTranslations = Partial<Record<Lang, { message: string; relation: string | null }>>;
 
 /** Senhas de administrador: mínimo de caracteres */
 export const PASSWORD_MIN = 10;

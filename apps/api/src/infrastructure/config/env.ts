@@ -44,6 +44,11 @@ export const env = {
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean),
   adminInvitePassword: process.env.ADMIN_INVITE_PASSWORD || '',
+  /**
+   * Chave da API do DeepL para traduzir os depoimentos aprovados para os outros
+   * idiomas. Vazio = sem tradução (cada depoimento aparece no idioma original).
+   */
+  deeplApiKey: process.env.DEEPL_API_KEY || '',
   /** Pasta do site compilado (apps/web/dist). Em produção a API também serve o site. */
   webDist: process.env.WEB_DIST || '',
   /** Quantos proxies confiáveis existem na frente (para pegar o IP real no limite de envios) */

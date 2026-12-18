@@ -11,10 +11,12 @@ import { ListPublicTestimonials } from './application/use-cases/ListPublicTestim
 import { ListTestimonialsForModeration } from './application/use-cases/ListTestimonialsForModeration';
 import { ModerateTestimonial } from './application/use-cases/ModerateTestimonial';
 import { SubmitTestimonial } from './application/use-cases/SubmitTestimonial';
+import { TranslateTestimonial } from './application/use-cases/TranslateTestimonial';
 import { createRepositories } from './infrastructure/persistence';
 import { HmacTokenService } from './infrastructure/security/HmacTokenService';
 import { ScryptPasswordHasher } from './infrastructure/security/ScryptPasswordHasher';
 import { systemClock, uuidGenerator } from './infrastructure/system';
+import { DeepLTranslator } from './infrastructure/translation/DeepLTranslator';
 import { createApp } from './interfaces/http/app';
 
 async function main() {
@@ -44,12 +46,21 @@ async function main() {
     }
   }
 
+  // Tradução automática dos depoimentos (DEEPL_API_KEY). Sem chave: só o original.
+  const translate = new TranslateTestimonial(env.deeplApiKey ? new DeepLTranslator(env.deeplApiKey) : null);
+  if (env.deeplApiKey) {
+    translate
+      .backfill(testimonials)
+      .then((n) => n && console.log(`[tradução] ${n} depoimento(s) aprovado(s) traduzido(s)`))
+      .catch((err) => console.warn('[tradução] falha ao traduzir os depoimentos já aprovados:', err.message));
+  }
+
   const app = createApp({
     useCases: {
       submitTestimonial: new SubmitTestimonial(testimonials, uuidGenerator, systemClock),
       listPublicTestimonials: new ListPublicTestimonials(testimonials),
       listForModeration: new ListTestimonialsForModeration(testimonials),
-      moderateTestimonial: new ModerateTestimonial(testimonials, systemClock),
+      moderateTestimonial: new ModerateTestimonial(testimonials, systemClock, translate),
       deleteTestimonial: new DeleteTestimonial(testimonials),
       authenticateAdmin: new AuthenticateAdmin(admins, hasher, tokens),
       changeAdminPassword: new ChangeAdminPassword(admins, hasher, tokens),

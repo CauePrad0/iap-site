@@ -12,6 +12,7 @@ export const exampleTestimonials: TestimonialProps[] = [
     language: 'pt',
     status: 'approved',
     reviewedAt: new Date('2025-03-11T12:00:00Z'),
+    translations: {},
   },
   {
     id: '00000000-0000-4000-8000-000000000002',
@@ -23,6 +24,19 @@ export const exampleTestimonials: TestimonialProps[] = [
     language: 'es',
     status: 'approved',
     reviewedAt: new Date('2025-05-03T12:00:00Z'),
+    // Exemplo de como fica a tradução automática (com DEEPL_API_KEY ela é feita ao aprovar)
+    translations: {
+      pt: {
+        message:
+          '(Exemplo) Participar da distribuição de carne me ensinou o que significa servir com alegria. Cada família nos recebe como se fôssemos parte da sua.',
+        relation: 'Voluntária',
+      },
+      en: {
+        message:
+          '(Example) Taking part in the meat distribution taught me what it means to serve with joy. Every family welcomes us as if we were part of their own.',
+        relation: 'Volunteer',
+      },
+    },
   },
   {
     id: '00000000-0000-4000-8000-000000000003',
@@ -34,6 +48,7 @@ export const exampleTestimonials: TestimonialProps[] = [
     language: 'en',
     status: 'approved',
     reviewedAt: new Date('2025-07-22T12:00:00Z'),
+    translations: {},
   },
   {
     id: '00000000-0000-4000-8000-000000000004',
@@ -44,5 +59,17 @@ export const exampleTestimonials: TestimonialProps[] = [
     language: 'pt',
     status: 'pending',
     reviewedAt: null,
+    translations: {},
+  },
+  {
+    id: '00000000-0000-4000-8000-000000000005',
+    createdAt: new Date('2025-10-12T12:00:00Z'),
+    name: null,
+    relation: 'Família atendida',
+    message: '(Exemplo anônimo) A carne que chegou naquele dezembro foi a nossa ceia de Natal. Obrigado por lembrarem da gente.',
+    language: 'pt',
+    status: 'approved',
+    reviewedAt: new Date('2025-10-13T12:00:00Z'),
+    translations: {},
   },
 ];

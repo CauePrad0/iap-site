@@ -20,8 +20,8 @@ export class TestimonialController {
       res.status(202).json({ status: 'pending' });
       return;
     }
-    const { name, relation, message, language, consent } = body;
-    await this.uc.submitTestimonial.execute({ name, relation, message, language, consent });
+    const { anonymous, name, relation, message, language } = body;
+    await this.uc.submitTestimonial.execute({ anonymous, name, relation, message, language });
     res.status(202).json({ status: 'pending' });
   };
 }
