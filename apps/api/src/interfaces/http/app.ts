@@ -25,6 +25,12 @@ export function createApp(deps: HttpDependencies) {
     }),
   );
 
+  // O site não usa câmera, microfone, localização nem pagamentos no navegador
+  app.use((_req, res, next) => {
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+    next();
+  });
+
   // ---------------- API ----------------
   const api = express.Router();
   api.use(express.json({ limit: '16kb' }));

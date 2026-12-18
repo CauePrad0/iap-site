@@ -76,8 +76,8 @@ services:
     environment:
       DATA_DRIVER: ${PROD_DATA_DRIVER:-postgres}
       DATABASE_URL: ${DOCKER_DATABASE_URL:-postgres://iap:iap@db:5432/iap}
-      # Só para testar localmente; em produção de verdade defina um segredo forte
-      SESSION_SECRET: ${SESSION_SECRET:-segredo-local-apenas-para-teste-troque-em-producao}
+      # Obrigatório: gere com  openssl rand -hex 32  e coloque no .env
+      SESSION_SECRET: ${SESSION_SECRET:-}
       TRUST_PROXY: "0"
     ports:
       - "${PROD_PORT:-8080}:3000"

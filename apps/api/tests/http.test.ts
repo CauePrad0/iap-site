@@ -111,6 +111,16 @@ describe('API de administração', () => {
     await request(app).post('/api/admin/session').send({ email: 'ninguem@iap.test', password: 'x' }).expect(401);
   });
 
+  it('envia cabeçalhos de segurança', async () => {
+    const { app } = await setup();
+    const res = await request(app).get('/api/health');
+    expect(res.headers['content-security-policy']).toContain("script-src 'self'");
+    expect(res.headers['strict-transport-security']).toBeTruthy();
+    expect(res.headers['x-content-type-options']).toBe('nosniff');
+    expect(res.headers['permissions-policy']).toContain('camera=()');
+    expect(res.headers['x-powered-by']).toBeUndefined();
+  });
+
   it('cookie de sessão é httpOnly e SameSite=Strict', async () => {
     const { app } = await setup();
     const cookie = (await login(app))[0]!;

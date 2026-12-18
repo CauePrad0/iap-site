@@ -1,3 +1,4 @@
+import { PASSWORD_MIN } from '@iap/shared/constants';
 import type { AdminRepository } from '../../domain/repositories/AdminRepository';
 import type { PasswordHasher } from '../../domain/services';
 
@@ -14,7 +15,7 @@ export class EnsureAdmin {
   async execute(email: string, password: string, { overwrite = false, temporary = false } = {}) {
     const normalized = email.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) throw new Error(`E-mail inválido: ${email}`);
-    if (password.length < 8) throw new Error('A senha precisa ter pelo menos 8 caracteres.');
+    if (password.length < PASSWORD_MIN) throw new Error(`A senha precisa ter pelo menos ${PASSWORD_MIN} caracteres.`);
     const existing = await this.admins.findByEmail(normalized);
     if (existing && !overwrite) return existing;
     return this.admins.upsert(normalized, await this.hasher.hash(password), { mustChangePassword: temporary });
