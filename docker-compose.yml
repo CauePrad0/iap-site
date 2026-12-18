@@ -69,7 +69,7 @@ services:
       context: .
       dockerfile: Dockerfile.prod
       args:
-        SITE_URL: ${SITE_URL:-https://exemplo.org}
+        SITE_URL: ${SITE_URL:-https://iaprado.org}
     env_file:
       - path: .env
         required: false
