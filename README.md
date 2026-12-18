@@ -187,7 +187,7 @@ SESSION_SECRET=...          # openssl rand -hex 32
 ADMIN_EMAIL=... / ADMIN_PASSWORD=...   # primeiro administrador
 ADMIN_INVITES=... / ADMIN_INVITE_PASSWORD=...   # convidados (opcional)
 DEEPL_API_KEY=...           # tradução automática dos depoimentos (opcional)
-SITE_URL=https://seu-dominio.org       # também como build arg
+SITE_URL=https://iaprado.org          # também como build arg
 ```
 
 Opções de hospedagem de baixo custo: **Render** (Web Service com Docker, plano gratuito — "dorme" sem acesso e acorda em ~30 s), **Fly.io**, **Railway** ou **Koyeb**. Aponte para o repositório, escolha `Dockerfile.prod`, porta `3000` e cadastre as variáveis acima. Health check: `/api/health`.

@@ -9,7 +9,7 @@ const envDir = path.resolve(__dirname, '../..');
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, envDir, ''), ...process.env };
   // URL pública do site (usada nas tags Open Graph, que precisam de URL absoluta).
-  const siteUrl = (env.SITE_URL || 'https://exemplo.org').replace(/\/$/, '');
+  const siteUrl = (env.SITE_URL || 'https://iaprado.org').replace(/\/$/, '');
 
   return {
     envDir,

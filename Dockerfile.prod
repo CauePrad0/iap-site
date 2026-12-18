@@ -12,7 +12,7 @@ COPY apps/web/package.json apps/web/
 RUN npm ci
 COPY . .
 # Endereço público do site (Open Graph / compartilhamento)
-ARG SITE_URL=https://exemplo.org
+ARG SITE_URL=https://iaprado.org
 ENV SITE_URL=$SITE_URL
 RUN npm run build
 
