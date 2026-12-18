@@ -19,6 +19,12 @@ describe('Testimonial', () => {
     expect(t.isPublic).toBe(true);
     expect(t.toJSON().reviewedAt).toEqual(now);
   });
+
+  it('nunca guarda tradução para o próprio idioma original', () => {
+    const t = Testimonial.submit(base, new Date());
+    t.setTranslations({ pt: { message: 'x', relation: null }, en: { message: 'y', relation: null } });
+    expect(Object.keys(t.translations)).toEqual(['en']);
+  });
 });
 
 describe('segurança', () => {

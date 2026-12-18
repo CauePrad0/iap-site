@@ -123,7 +123,11 @@ Em `apps/web/src/content/works.json`, copie um bloco (há um modelo com `"hidden
 ## 3. Depoimentos e administração
 
 - Envio público → status **pendente**. Só depoimentos **aprovados** aparecem no site.
-- Exibidos sempre no idioma original (o autor escolhe o idioma no formulário).
+- Quem envia pode marcar **"Enviar como anônimo"**: o nome não é pedido nem guardado, e o depoimento aparece como "Anônimo". Ao enviar, a pessoa concorda com a publicação depois da revisão (aviso no formulário).
+- **Tradução automática (DeepL):** ao aprovar, o depoimento é traduzido para os outros dois idiomas e a tradução fica guardada no banco. O site mostra o texto no idioma escolhido pelo visitante, com o botão "Ver original". O texto original nunca muda.
+  - Crie uma conta gratuita da API em https://www.deepl.com/pro-api (500 mil caracteres/mês) e coloque a chave em `DEEPL_API_KEY`.
+  - Ao iniciar, a API também traduz os depoimentos aprovados que ainda não têm tradução.
+  - Sem chave, ou se o DeepL falhar, cada depoimento aparece no idioma original (a aprovação funciona normalmente).
 - Validação igual no site e na API (`packages/shared`), e limites também no banco.
 - Anti-spam: campo invisível (honeypot), tempo mínimo de preenchimento, 5 envios / 15 min por IP.
 - Login do /admin: senha com scrypt, sessão em cookie `httpOnly` + `SameSite=Strict` (e `Secure` em produção), 10 tentativas / 15 min por IP.
@@ -182,6 +186,7 @@ DATABASE_SSL=true
 SESSION_SECRET=...          # openssl rand -hex 32
 ADMIN_EMAIL=... / ADMIN_PASSWORD=...   # primeiro administrador
 ADMIN_INVITES=... / ADMIN_INVITE_PASSWORD=...   # convidados (opcional)
+DEEPL_API_KEY=...           # tradução automática dos depoimentos (opcional)
 SITE_URL=https://seu-dominio.org       # também como build arg
 ```
 

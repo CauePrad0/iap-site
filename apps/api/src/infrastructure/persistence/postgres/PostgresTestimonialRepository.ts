@@ -1,4 +1,4 @@
-import type { Lang, TestimonialStatus } from '@iap/shared';
+import type { Lang, TestimonialStatus, TestimonialTranslations } from '@iap/shared';
 import type pg from 'pg';
 import { Testimonial } from '../../../domain/entities/Testimonial';
 import type { TestimonialRepository } from '../../../domain/repositories/TestimonialRepository';
@@ -6,15 +6,16 @@ import type { TestimonialRepository } from '../../../domain/repositories/Testimo
 interface Row {
   id: string;
   created_at: Date;
-  name: string;
+  name: string | null;
   relation: string | null;
   message: string;
   language: Lang;
   status: TestimonialStatus;
   reviewed_at: Date | null;
+  translations: TestimonialTranslations | null;
 }
 
-const COLUMNS = 'id, created_at, name, relation, message, language, status, reviewed_at';
+const COLUMNS = 'id, created_at, name, relation, message, language, status, reviewed_at, translations';
 
 const toEntity = (r: Row) =>
   Testimonial.restore({
@@ -26,6 +27,7 @@ const toEntity = (r: Row) =>
     language: r.language,
     status: r.status,
     reviewedAt: r.reviewed_at,
+    translations: r.translations ?? {},
   });
 
 export class PostgresTestimonialRepository implements TestimonialRepository {
@@ -34,9 +36,10 @@ export class PostgresTestimonialRepository implements TestimonialRepository {
   async save(t: Testimonial) {
     const p = t.toJSON();
     await this.pool.query(
-      `insert into testimonials (${COLUMNS}) values ($1,$2,$3,$4,$5,$6,$7,$8)
-       on conflict (id) do update set status = excluded.status, reviewed_at = excluded.reviewed_at`,
-      [p.id, p.createdAt, p.name, p.relation, p.message, p.language, p.status, p.reviewedAt],
+      `insert into testimonials (${COLUMNS}) values ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+       on conflict (id) do update
+         set status = excluded.status, reviewed_at = excluded.reviewed_at, translations = excluded.translations`,
+      [p.id, p.createdAt, p.name, p.relation, p.message, p.language, p.status, p.reviewedAt, JSON.stringify(p.translations)],
     );
   }
 

@@ -1,4 +1,5 @@
 /** Portas para serviços técnicos usados pelos casos de uso */
+import type { Lang } from '@iap/shared';
 
 export interface PasswordHasher {
   hash(plain: string): Promise<string>;
@@ -19,6 +20,12 @@ export interface TokenService {
 
 export interface IdGenerator {
   next(): string;
+}
+
+/** Tradução automática de textos (ex.: DeepL) */
+export interface Translator {
+  /** Traduz vários textos de uma vez, mantendo a ordem */
+  translate(texts: string[], from: Lang, to: Lang): Promise<string[]>;
 }
 
 export interface Clock {

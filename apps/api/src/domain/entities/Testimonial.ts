@@ -1,25 +1,29 @@
-import type { Lang, TestimonialStatus } from '@iap/shared';
+import type { Lang, TestimonialStatus, TestimonialTranslations } from '@iap/shared';
 
 export interface TestimonialProps {
   id: string;
   createdAt: Date;
-  name: string;
+  /** null = anônimo */
+  name: string | null;
   relation: string | null;
   message: string;
   language: Lang;
   status: TestimonialStatus;
   reviewedAt: Date | null;
+  /** Traduções automáticas para os outros idiomas */
+  translations: TestimonialTranslations;
 }
 
 /**
  * Depoimento. Nasce sempre "pendente" e só pode ser publicado
- * por um administrador (approve). Escrito no idioma original — nunca traduzido.
+ * por um administrador (approve). O texto original nunca muda; as traduções
+ * automáticas ficam guardadas à parte (translations).
  */
 export class Testimonial {
   private constructor(private props: TestimonialProps) {}
 
-  static submit(input: { id: string; name: string; relation: string | null; message: string; language: Lang }, now: Date) {
-    return new Testimonial({ ...input, createdAt: now, status: 'pending', reviewedAt: null });
+  static submit(input: { id: string; name: string | null; relation: string | null; message: string; language: Lang }, now: Date) {
+    return new Testimonial({ ...input, createdAt: now, status: 'pending', reviewedAt: null, translations: {} });
   }
 
   /** Recria a partir do banco (sem regras de criação) */
@@ -37,8 +41,27 @@ export class Testimonial {
     this.props.reviewedAt = now;
   }
 
+  /** Guarda as traduções (nunca a do próprio idioma original) */
+  setTranslations(translations: TestimonialTranslations) {
+    const next = { ...translations };
+    delete next[this.props.language];
+    this.props.translations = next;
+  }
+
   get id() {
     return this.props.id;
+  }
+  get language() {
+    return this.props.language;
+  }
+  get message() {
+    return this.props.message;
+  }
+  get relation() {
+    return this.props.relation;
+  }
+  get translations() {
+    return this.props.translations;
   }
   get status() {
     return this.props.status;
@@ -48,6 +71,6 @@ export class Testimonial {
   }
 
   toJSON(): TestimonialProps {
-    return { ...this.props };
+    return { ...this.props, translations: { ...this.props.translations } };
   }
 }

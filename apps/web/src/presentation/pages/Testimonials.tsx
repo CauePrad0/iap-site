@@ -14,7 +14,6 @@ import { Reveal } from '../motion';
 /** Depoimentos (/depoimentos): lista dos aprovados + formulário */
 export default function Testimonials() {
   const { t } = useTranslation();
-  const lang = useLang();
   const { listApprovedTestimonials, serverInfo } = useDependencies();
   usePageMeta(t('testimonials.title'));
 
@@ -60,36 +59,7 @@ export default function Testimonials() {
           <ul className="gap-6 md:columns-2 xl:columns-3">
             {items.map((item, i) => (
               <Reveal as="li" key={item.id} delay={(i % 3) * 0.08} className="mb-6 break-inside-avoid">
-                {/* lang = idioma original: o texto não é traduzido */}
-                <motion.figure
-                  lang={item.language}
-                  whileHover={{ y: -4, rotate: i % 2 ? 0.8 : -0.8 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                  className={`relative rounded-[30px] px-6 pb-7 pt-14 sm:px-8 ${
-                    i % 3 === 1 ? 'bg-leaf' : i % 3 === 2 ? 'bg-peach-light' : 'sheet'
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-6 top-2 font-display text-8xl font-bold leading-none text-terracotta/80"
-                  >
-                    “
-                  </span>
-                  <blockquote className="whitespace-pre-line text-xl leading-relaxed">{item.message}</blockquote>
-                  <figcaption className="mt-6 flex items-center gap-3">
-                    <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white font-display text-lg font-bold text-terracotta-dark shadow-sm">
-                      {item.name.trim().charAt(0).toUpperCase()}
-                    </span>
-                    <span>
-                    <span className="hand block text-2xl leading-none text-forest">{item.name}</span>
-                    {item.relation && <span className="block text-ink-soft">{item.relation}</span>}
-                    <span className="block text-sm text-ink-soft" lang={lang}>
-                      {formatDate(item.createdAt, lang)}
-                      {item.language !== lang && ` · ${t('testimonials.writtenIn', { lang: t(`languages.${item.language}`) })}`}
-                    </span>
-                    </span>
-                  </figcaption>
-                </motion.figure>
+                <TestimonialCard item={item} index={i} />
               </Reveal>
             ))}
           </ul>
@@ -100,5 +70,74 @@ export default function Testimonials() {
         <TestimonialForm />
       </section>
     </div>
+  );
+}
+
+/**
+ * Um depoimento. Mostra a tradução automática no idioma do site quando ela
+ * existe, com um botão para ver o texto original (e voltar).
+ */
+function TestimonialCard({ item, index: i }: { item: Testimonial; index: number }) {
+  const { t } = useTranslation();
+  const lang = useLang();
+  const [showOriginal, setShowOriginal] = useState(false);
+
+  const translation = item.language !== lang ? item.translations?.[lang] : undefined;
+  const translated = !!translation && !showOriginal;
+  const message = translated ? translation.message : item.message;
+  const relation = translated ? translation.relation : item.relation;
+  const textLang = translated ? lang : item.language;
+  const from = t(`languages.${item.language}`);
+  const name = item.name ?? t('testimonials.anonymous');
+
+  return (
+    <motion.figure
+      whileHover={{ y: -4, rotate: i % 2 ? 0.8 : -0.8 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+      className={`relative rounded-[30px] px-6 pb-7 pt-14 sm:px-8 ${
+        i % 3 === 1 ? 'bg-leaf' : i % 3 === 2 ? 'bg-peach-light' : 'sheet'
+      }`}
+    >
+      <span aria-hidden="true" className="absolute left-6 top-2 font-display text-8xl font-bold leading-none text-terracotta/80">
+        “
+      </span>
+      {/* lang = idioma do texto mostrado (original ou tradução), para leitores de tela */}
+      <blockquote lang={textLang} className="whitespace-pre-line text-xl leading-relaxed" aria-live="polite">
+        {message}
+      </blockquote>
+      <figcaption className="mt-6 flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white font-display text-lg font-bold text-terracotta-dark shadow-sm"
+        >
+          {item.name ? item.name.trim().charAt(0).toUpperCase() : '♥'}
+        </span>
+        <span>
+          <span lang={item.name ? undefined : lang} className="hand block text-2xl leading-none text-forest">
+            {name}
+          </span>
+          {relation && (
+            <span lang={textLang} className="block text-ink-soft">
+              {relation}
+            </span>
+          )}
+          <span className="block text-sm text-ink-soft">
+            {formatDate(item.createdAt, lang)}
+            {item.language !== lang &&
+              ` · ${translated ? t('testimonials.translatedFrom', { lang: from }) : t('testimonials.writtenIn', { lang: from })}`}
+          </span>
+        </span>
+      </figcaption>
+      {translation && (
+        <button
+          type="button"
+          onClick={() => setShowOriginal((v) => !v)}
+          aria-pressed={showOriginal}
+          className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-forest underline decoration-gold underline-offset-4"
+        >
+          {showOriginal ? t('testimonials.showTranslation') : t('testimonials.showOriginal', { lang: from })}
+        </button>
+      )}
+    </motion.figure>
   );
 }

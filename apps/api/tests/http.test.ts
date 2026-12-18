@@ -8,6 +8,8 @@ import { ListPublicTestimonials } from '../src/application/use-cases/ListPublicT
 import { ListTestimonialsForModeration } from '../src/application/use-cases/ListTestimonialsForModeration';
 import { ModerateTestimonial } from '../src/application/use-cases/ModerateTestimonial';
 import { SubmitTestimonial } from '../src/application/use-cases/SubmitTestimonial';
+import { TranslateTestimonial } from '../src/application/use-cases/TranslateTestimonial';
+import type { Translator } from '../src/domain/services';
 import { MemoryAdminRepository } from '../src/infrastructure/persistence/memory/MemoryAdminRepository';
 import { MemoryTestimonialRepository } from '../src/infrastructure/persistence/memory/MemoryTestimonialRepository';
 import { HmacTokenService } from '../src/infrastructure/security/HmacTokenService';
@@ -15,9 +17,13 @@ import { ScryptPasswordHasher } from '../src/infrastructure/security/ScryptPassw
 import { systemClock, uuidGenerator } from '../src/infrastructure/system';
 import { createApp } from '../src/interfaces/http/app';
 
-const valid = { name: 'Maria', relation: 'Vizinha', message: 'Um depoimento com mais de vinte caracteres.', language: 'pt', consent: true };
+const valid = { name: 'Maria', relation: 'Vizinha', message: 'Um depoimento com mais de vinte caracteres.', language: 'pt' };
 
-async function setup({ rateLimit = false } = {}) {
+/** Tradutor falso: prefixa o idioma de destino */
+const fakeTranslator: Translator = { translate: async (texts, _from, to) => texts.map((t) => `[${to}] ${t}`) };
+const brokenTranslator: Translator = { translate: async () => { throw new Error('fora do ar'); } };
+
+async function setup({ rateLimit = false, translator = null as Translator | null } = {}) {
   const testimonials = new MemoryTestimonialRepository();
   const admins = new MemoryAdminRepository();
   const hasher = new ScryptPasswordHasher(1024);
@@ -29,7 +35,7 @@ async function setup({ rateLimit = false } = {}) {
       submitTestimonial: new SubmitTestimonial(testimonials, uuidGenerator, systemClock),
       listPublicTestimonials: new ListPublicTestimonials(testimonials),
       listForModeration: new ListTestimonialsForModeration(testimonials),
-      moderateTestimonial: new ModerateTestimonial(testimonials, systemClock),
+      moderateTestimonial: new ModerateTestimonial(testimonials, systemClock, new TranslateTestimonial(translator, () => {})),
       deleteTestimonial: new DeleteTestimonial(testimonials),
       authenticateAdmin: new AuthenticateAdmin(admins, hasher, tokens),
       changeAdminPassword: new ChangeAdminPassword(admins, hasher, tokens),
@@ -66,14 +72,19 @@ describe('API de depoimentos', () => {
   });
 
   it('valida campos e devolve códigos por campo', async () => {
-    const res = await request(ctx.app).post('/api/testimonials').send({ name: ' ', message: 'curto', language: 'xx', consent: false });
+    const res = await request(ctx.app).post('/api/testimonials').send({ name: ' ', message: 'curto', language: 'xx' });
     expect(res.status).toBe(422);
     expect(res.body.error.fields).toMatchObject({
       name: 'nameRequired',
       message: 'messageTooShort',
       language: 'languageInvalid',
-      consent: 'consentRequired',
     });
+  });
+
+  it('aceita depoimento anônimo e não guarda o nome', async () => {
+    await request(ctx.app).post('/api/testimonials').send({ ...valid, anonymous: true }).expect(202);
+    const [saved] = await ctx.testimonials.listByStatus('pending');
+    expect(saved!.toJSON().name).toBeNull();
   });
 
   it('honeypot preenchido finge sucesso e não salva', async () => {
@@ -123,6 +134,30 @@ describe('API de administração', () => {
     await request(app).delete(`/api/admin/testimonials/${id}`).set('Cookie', cookie).expect(204);
     await request(app).delete(`/api/admin/testimonials/${id}`).set('Cookie', cookie).expect(404);
     expect((await request(app).get('/api/testimonials')).body.testimonials).toHaveLength(0);
+  });
+
+  it('ao aprovar, traduz a mensagem e a relação para os outros idiomas', async () => {
+    const { app } = await setup({ translator: fakeTranslator });
+    await request(app).post('/api/testimonials').send(valid).expect(202);
+    const cookie = await login(app);
+    const id = (await request(app).get('/api/admin/testimonials?status=pending').set('Cookie', cookie)).body.testimonials[0].id;
+    await request(app).patch(`/api/admin/testimonials/${id}`).set('Cookie', cookie).send({ status: 'approved' }).expect(204);
+    const [pub] = (await request(app).get('/api/testimonials')).body.testimonials;
+    expect(pub.message).toBe(valid.message); // o original não muda
+    expect(pub.translations).toEqual({
+      es: { message: `[es] ${valid.message}`, relation: '[es] Vizinha' },
+      en: { message: `[en] ${valid.message}`, relation: '[en] Vizinha' },
+    });
+  });
+
+  it('se a tradução falhar, aprova mesmo assim e mostra o original', async () => {
+    const { app } = await setup({ translator: brokenTranslator });
+    await request(app).post('/api/testimonials').send(valid).expect(202);
+    const cookie = await login(app);
+    const id = (await request(app).get('/api/admin/testimonials?status=pending').set('Cookie', cookie)).body.testimonials[0].id;
+    await request(app).patch(`/api/admin/testimonials/${id}`).set('Cookie', cookie).send({ status: 'approved' }).expect(204);
+    const [pub] = (await request(app).get('/api/testimonials')).body.testimonials;
+    expect(pub).toMatchObject({ status: 'approved', translations: {} });
   });
 
   it('logout encerra a sessão no navegador', async () => {

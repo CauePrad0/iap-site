@@ -11,5 +11,6 @@ export function toTestimonialDTO(t: Testimonial): TestimonialDTO {
     message: p.message,
     language: p.language,
     status: p.status,
+    translations: p.translations,
   };
 }
