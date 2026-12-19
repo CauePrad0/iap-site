@@ -6,6 +6,7 @@ import { useLang } from '../hooks/useContent';
 import { mailto } from '../utils/mailto';
 import { usePageMeta } from '../hooks/usePageMeta';
 import PageHero from '../components/PageHero';
+import RecurringContributionForm from '../components/RecurringContributionForm';
 import Stats from '../components/Stats';
 import Grainient from '../effects/Grainient';
 import { CopyIcon, HeartIcon, MailIcon } from '../icons';
@@ -86,6 +87,9 @@ export default function Contribute() {
             </section>
           </Reveal>
         </div>
+
+        {/* Contribuidor recorrente: cadastro para receber lembretes */}
+        <RecurringContributionForm />
 
         {/* Contribuições que não são dinheiro */}
         <Reveal as="section" className="mt-16 grid items-center gap-8 rounded-[36px] bg-peach-light px-7 py-10 sm:px-12 md:grid-cols-[auto_1fr_auto] md:gap-12">

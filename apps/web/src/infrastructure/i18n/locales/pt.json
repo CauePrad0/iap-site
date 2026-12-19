@@ -186,6 +186,58 @@
       "button": "Enviar e-mail",
       "subject": "Quero contribuir com itens ou serviços",
       "body": "Olá, Instituição Ana Prado!\n\nGostaria de contribuir.\n\nO que vou oferecer:\nQuantidade:\nPosso entregar ou preciso que busquem?\nNome:\nTelefone/WhatsApp:\n\nObrigado(a)!"
+    },
+    "recurring": {
+      "tag": "Contribuidor recorrente",
+      "title": "Quer receber um lembrete para contribuir?",
+      "intro": "Escolha o valor, a data e de quanto em quanto tempo. A gente manda um lembrete carinhoso no dia certo, pelo WhatsApp ou por e-mail, com os dados do Pix ou do Zelle.",
+      "noCharge": "Nada é cobrado automaticamente: você contribui quando receber o lembrete.",
+      "name": "Seu nome",
+      "channel": "Como prefere receber o lembrete?",
+      "whatsapp": "WhatsApp",
+      "email": "E-mail",
+      "phone": "Seu WhatsApp",
+      "phoneHint": "Com DDD. Fora do Brasil, comece com + e o código do país (ex.: +1).",
+      "emailLabel": "Seu e-mail",
+      "amount": "Valor da contribuição",
+      "currency": "Moeda e forma de contribuir",
+      "startDate": "Primeiro lembrete em",
+      "startDateHint": "Os próximos chegam no mesmo dia do mês.",
+      "frequency": "De quanto em quanto tempo?",
+      "frequencies": {
+        "1": "Todo mês",
+        "2": "A cada 2 meses",
+        "3": "A cada 3 meses",
+        "6": "A cada 6 meses",
+        "12": "Uma vez por ano"
+      },
+      "consent": "Aceito receber estes lembretes da Instituição Ana Prado. Posso parar quando quiser pelo link que vem em cada mensagem.",
+      "submit": "Quero receber os lembretes",
+      "sending": "Enviando…",
+      "privacy": "Seus dados são usados só para enviar os lembretes e ficam visíveis apenas para a equipe da Instituição.",
+      "successTitle": "Pronto, {{name}}!",
+      "successText": "Seu primeiro lembrete chega em {{date}}. Obrigado por caminhar com a gente!",
+      "another": "Cadastrar outra pessoa",
+      "errors": {
+        "summary": "Confira os campos destacados.",
+        "tooSoon": "Muitos envios em pouco tempo. Aguarde alguns minutos e tente de novo.",
+        "generic": "Não foi possível enviar agora. Tente novamente em instantes.",
+        "nameRequired": "Conte pra gente o seu nome.",
+        "nameTooLong": "O nome pode ter até {{max}} caracteres.",
+        "channelInvalid": "Escolha WhatsApp ou e-mail.",
+        "emailInvalid": "Digite um e-mail válido, como nome@exemplo.com.",
+        "phoneInvalid": "Digite o número com DDD (e o código do país, se for de fora do Brasil).",
+        "amountInvalid": "Digite o valor só com números, como 50 ou 50,00.",
+        "amountTooLow": "O valor precisa ser de pelo menos {{min}}.",
+        "amountTooHigh": "O valor pode ser de até {{max}}.",
+        "currencyInvalid": "Escolha a moeda.",
+        "startDateInvalid": "Escolha uma data válida.",
+        "startDateInPast": "Escolha hoje ou uma data futura.",
+        "startDateTooFar": "Escolha uma data dentro dos próximos 12 meses.",
+        "frequencyInvalid": "Escolha de quanto em quanto tempo.",
+        "languageInvalid": "Idioma inválido.",
+        "consentRequired": "Marque esta opção para podermos enviar os lembretes."
+      }
     }
   },
   "footer": {
@@ -196,7 +248,7 @@
     "backToTop": "Voltar ao topo"
   },
   "admin": {
-    "title": "Administração de depoimentos",
+    "title": "Administração",
     "loginTitle": "Entrar como administrador",
     "email": "E-mail",
     "password": "Senha",
@@ -234,7 +286,63 @@
       "passwordSameAsCurrent": "A nova senha precisa ser diferente da provisória.",
       "currentPasswordWrong": "A senha provisória está incorreta.",
       "mismatch": "As duas senhas não são iguais."
+    },
+    "sections": {
+      "testimonials": "Depoimentos",
+      "contributors": "Contribuidores"
+    },
+    "contributors": {
+      "title": "Contribuidores recorrentes",
+      "intro": "Pessoas que pediram lembretes de contribuição. Quando o envio automático não está configurado, os lembretes do dia aparecem destacados para você enviar à mão.",
+      "dueSummary_one": "{{count}} lembrete para enviar hoje.",
+      "dueSummary_other": "{{count}} lembretes para enviar hoje.",
+      "empty": "Ninguém se cadastrou ainda.",
+      "due": "Lembrete de hoje",
+      "channel": {
+        "email": "E-mail",
+        "whatsapp": "WhatsApp"
+      },
+      "nextOn": "Próximo lembrete: {{date}}",
+      "lastOn": "Último lembrete: {{date}}",
+      "never": "Nenhum lembrete enviado ainda",
+      "send": {
+        "email": "Enviar e-mail",
+        "whatsapp": "Enviar no WhatsApp"
+      },
+      "markSent": "Marcar como enviado",
+      "confirmDelete": "Apagar o cadastro de {{name}}? Essa pessoa deixa de receber lembretes.",
+      "download": "Baixar planilha",
+      "downloadHint": "Abre no Excel, Google Planilhas ou Numbers. Tem o contato, o valor, a data e a mensagem pronta de cada pessoa. Guarde com cuidado: são dados pessoais.",
+      "sheet": {
+        "name": "Nome",
+        "channel": "Canal",
+        "whatsapp": "WhatsApp",
+        "email": "E-mail",
+        "amount": "Valor",
+        "currency": "Moeda",
+        "frequency": "Frequência",
+        "nextReminder": "Próximo lembrete",
+        "status": "Situação",
+        "lastReminder": "Último lembrete enviado",
+        "firstReminder": "Primeiro lembrete",
+        "signedUp": "Cadastrado em",
+        "language": "Idioma",
+        "link": "Link para enviar",
+        "message": "Mensagem"
+      }
     }
+  },
+  "unsubscribe": {
+    "title": "Parar de receber os lembretes?",
+    "text": "Ao confirmar, seu cadastro de contribuidor recorrente é apagado e você não recebe mais lembretes da Instituição Ana Prado.",
+    "confirm": "Sim, parar de receber",
+    "busy": "Cancelando…",
+    "failed": "Não foi possível cancelar agora. Tente novamente em instantes.",
+    "doneTitle": "Pronto, lembretes cancelados",
+    "doneText": "Seus dados foram apagados. Obrigado por tudo que você já fez pela Instituição!",
+    "back": "Voltar para Contribuir",
+    "invalidTitle": "Link inválido ou já usado",
+    "invalidText": "Este link não é válido ou o cadastro já foi cancelado. Se continuar recebendo lembretes, fale com a gente."
   },
   "notFound": {
     "title": "Página não encontrada",

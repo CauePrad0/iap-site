@@ -1,5 +1,6 @@
 /** Portas para serviços técnicos usados pelos casos de uso */
 import type { Lang } from '@iap/shared';
+import type { ContributorProps } from '../entities/Contributor';
 
 export interface PasswordHasher {
   hash(plain: string): Promise<string>;
@@ -30,4 +31,23 @@ export interface Translator {
 
 export interface Clock {
   now(): Date;
+}
+
+/** Mensagem de lembrete já pronta, no idioma da pessoa */
+export interface ReminderMessage {
+  subject: string;
+  text: string;
+  /** Dados soltos (para modelos de mensagem do WhatsApp) */
+  params: { name: string; amount: string; frequency: string; unsubscribeUrl: string };
+}
+
+/** Envia um lembrete por um canal (e-mail, WhatsApp...) */
+export interface ReminderSender {
+  send(to: ContributorProps, message: ReminderMessage): Promise<void>;
+}
+
+/** Link assinado para a pessoa parar de receber os lembretes */
+export interface UnsubscribeTokens {
+  create(contributorId: string): string;
+  verify(contributorId: string, token: string): boolean;
 }

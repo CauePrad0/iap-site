@@ -3,7 +3,7 @@
  */
 import type { Lang } from '@iap/shared';
 
-export type { Lang, TestimonialDTO as Testimonial, TestimonialStatus, AdminDTO as Admin } from '@iap/shared';
+export type { Lang, TestimonialDTO as Testimonial, TestimonialStatus, AdminDTO as Admin, ContributorDTO as Contributor } from '@iap/shared';
 
 export type Localized = Record<Lang, string>;
 

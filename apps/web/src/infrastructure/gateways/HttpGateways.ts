@@ -1,6 +1,6 @@
-import type { AdminGateway, ServerInfoGateway, TestimonialGateway } from '../../domain/ports';
+import type { AdminGateway, ContributorGateway, ServerInfoGateway, TestimonialGateway } from '../../domain/ports';
 import { GatewayError } from '../../domain/ports';
-import type { Admin, Testimonial } from '../../domain/types';
+import type { Admin, Contributor, Testimonial } from '../../domain/types';
 import { api } from '../http/apiClient';
 
 export class HttpTestimonialGateway implements TestimonialGateway {
@@ -9,6 +9,15 @@ export class HttpTestimonialGateway implements TestimonialGateway {
   }
   async submit(input: Parameters<TestimonialGateway['submit']>[0]) {
     await api('/testimonials', { method: 'POST', body: input });
+  }
+}
+
+export class HttpContributorGateway implements ContributorGateway {
+  async register(input: Parameters<ContributorGateway['register']>[0]) {
+    await api('/contributors', { method: 'POST', body: input });
+  }
+  async unsubscribe(id: string, token: string) {
+    await api('/contributors/unsubscribe', { method: 'POST', body: { id, token } });
   }
 }
 
@@ -38,6 +47,15 @@ export class HttpAdminGateway implements AdminGateway {
   }
   async remove(id: string) {
     await api(`/admin/testimonials/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  }
+  async listContributors() {
+    return (await api<{ contributors: Contributor[] }>('/admin/contributors')).contributors;
+  }
+  async removeContributor(id: string) {
+    await api(`/admin/contributors/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  }
+  async markContributorReminded(id: string) {
+    await api(`/admin/contributors/${encodeURIComponent(id)}/reminded`, { method: 'POST', body: {} });
   }
 }
 

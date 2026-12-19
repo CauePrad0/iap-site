@@ -186,6 +186,58 @@
       "button": "Enviar correo",
       "subject": "Quiero contribuir con artículos o servicios",
       "body": "¡Hola, Institución Ana Prado!\n\nMe gustaría contribuir.\n\nQué voy a ofrecer:\nCantidad:\n¿Puedo entregarlo o necesito que lo recojan?\nNombre:\nTeléfono/WhatsApp:\n\n¡Gracias!"
+    },
+    "recurring": {
+      "tag": "Contribuyente recurrente",
+      "title": "¿Quieres que te recordemos contribuir?",
+      "intro": "Elige el monto, la fecha y cada cuánto tiempo. Te enviamos un recordatorio cariñoso el día indicado, por WhatsApp o por correo, con los datos de Pix o de Zelle.",
+      "noCharge": "No se cobra nada automáticamente: contribuyes cuando recibes el recordatorio.",
+      "name": "Tu nombre",
+      "channel": "¿Cómo prefieres recibir el recordatorio?",
+      "whatsapp": "WhatsApp",
+      "email": "Correo",
+      "phone": "Tu WhatsApp",
+      "phoneHint": "Empieza con + y el código de tu país (ej.: +1, +34, +52).",
+      "emailLabel": "Tu correo electrónico",
+      "amount": "Monto de la contribución",
+      "currency": "Moneda y forma de contribuir",
+      "startDate": "Primer recordatorio el",
+      "startDateHint": "Los siguientes llegan el mismo día del mes.",
+      "frequency": "¿Cada cuánto tiempo?",
+      "frequencies": {
+        "1": "Cada mes",
+        "2": "Cada 2 meses",
+        "3": "Cada 3 meses",
+        "6": "Cada 6 meses",
+        "12": "Una vez al año"
+      },
+      "consent": "Acepto recibir estos recordatorios de la Institución Ana Prado. Puedo dejar de recibirlos cuando quiera con el enlace que viene en cada mensaje.",
+      "submit": "Quiero recibir los recordatorios",
+      "sending": "Enviando…",
+      "privacy": "Tus datos se usan solo para enviar los recordatorios y solo el equipo de la Institución puede verlos.",
+      "successTitle": "¡Listo, {{name}}!",
+      "successText": "Tu primer recordatorio llega el {{date}}. ¡Gracias por caminar con nosotros!",
+      "another": "Registrar a otra persona",
+      "errors": {
+        "summary": "Revisa los campos marcados.",
+        "tooSoon": "Demasiados envíos en poco tiempo. Espera unos minutos e inténtalo de nuevo.",
+        "generic": "No fue posible enviar ahora. Inténtalo de nuevo en unos instantes.",
+        "nameRequired": "Cuéntanos tu nombre.",
+        "nameTooLong": "El nombre puede tener hasta {{max}} caracteres.",
+        "channelInvalid": "Elige WhatsApp o correo.",
+        "emailInvalid": "Escribe un correo válido, como nombre@ejemplo.com.",
+        "phoneInvalid": "Escribe el número con el código de país (ej.: +1 555 123 4567).",
+        "amountInvalid": "Escribe el monto solo con números, como 25 o 25.00.",
+        "amountTooLow": "El monto debe ser de al menos {{min}}.",
+        "amountTooHigh": "El monto puede ser de hasta {{max}}.",
+        "currencyInvalid": "Elige la moneda.",
+        "startDateInvalid": "Elige una fecha válida.",
+        "startDateInPast": "Elige hoy o una fecha futura.",
+        "startDateTooFar": "Elige una fecha dentro de los próximos 12 meses.",
+        "frequencyInvalid": "Elige cada cuánto tiempo.",
+        "languageInvalid": "Idioma no válido.",
+        "consentRequired": "Marca esta opción para que podamos enviarte los recordatorios."
+      }
     }
   },
   "footer": {
@@ -196,7 +248,7 @@
     "backToTop": "Volver arriba"
   },
   "admin": {
-    "title": "Administración de testimonios",
+    "title": "Administración",
     "loginTitle": "Entrar como administrador",
     "email": "Correo electrónico",
     "password": "Contraseña",
@@ -234,7 +286,63 @@
       "passwordSameAsCurrent": "La nueva contraseña debe ser distinta de la provisional.",
       "currentPasswordWrong": "La contraseña provisional es incorrecta.",
       "mismatch": "Las dos contraseñas no coinciden."
+    },
+    "sections": {
+      "testimonials": "Testimonios",
+      "contributors": "Contribuyentes"
+    },
+    "contributors": {
+      "title": "Contribuyentes recurrentes",
+      "intro": "Personas que pidieron recordatorios de contribución. Cuando el envío automático no está configurado, los recordatorios del día aparecen destacados para enviarlos a mano.",
+      "dueSummary_one": "{{count}} recordatorio para enviar hoy.",
+      "dueSummary_other": "{{count}} recordatorios para enviar hoy.",
+      "empty": "Nadie se ha registrado todavía.",
+      "due": "Recordatorio de hoy",
+      "channel": {
+        "email": "Correo",
+        "whatsapp": "WhatsApp"
+      },
+      "nextOn": "Próximo recordatorio: {{date}}",
+      "lastOn": "Último recordatorio: {{date}}",
+      "never": "Aún no se envió ningún recordatorio",
+      "send": {
+        "email": "Enviar correo",
+        "whatsapp": "Enviar por WhatsApp"
+      },
+      "markSent": "Marcar como enviado",
+      "confirmDelete": "¿Borrar el registro de {{name}}? Esta persona dejará de recibir recordatorios.",
+      "download": "Descargar hoja de cálculo",
+      "downloadHint": "Se abre en Excel, Google Sheets o Numbers. Tiene el contacto, el monto, la fecha y el mensaje listo de cada persona. Guárdala con cuidado: son datos personales.",
+      "sheet": {
+        "name": "Nombre",
+        "channel": "Canal",
+        "whatsapp": "WhatsApp",
+        "email": "Correo",
+        "amount": "Monto",
+        "currency": "Moneda",
+        "frequency": "Frecuencia",
+        "nextReminder": "Próximo recordatorio",
+        "status": "Estado",
+        "lastReminder": "Último recordatorio enviado",
+        "firstReminder": "Primer recordatorio",
+        "signedUp": "Registrado el",
+        "language": "Idioma",
+        "link": "Enlace para enviar",
+        "message": "Mensaje"
+      }
     }
+  },
+  "unsubscribe": {
+    "title": "¿Dejar de recibir los recordatorios?",
+    "text": "Al confirmar, se borra tu registro de contribuyente recurrente y ya no recibirás recordatorios de la Institución Ana Prado.",
+    "confirm": "Sí, dejar de recibirlos",
+    "busy": "Cancelando…",
+    "failed": "No fue posible cancelar ahora. Inténtalo de nuevo en unos instantes.",
+    "doneTitle": "Listo, recordatorios cancelados",
+    "doneText": "Tus datos fueron borrados. ¡Gracias por todo lo que ya hiciste por la Institución!",
+    "back": "Volver a Contribuir",
+    "invalidTitle": "Enlace no válido o ya usado",
+    "invalidText": "Este enlace no es válido o el registro ya fue cancelado. Si sigues recibiendo recordatorios, escríbenos."
   },
   "notFound": {
     "title": "Página no encontrada",

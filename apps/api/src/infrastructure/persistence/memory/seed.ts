@@ -1,4 +1,7 @@
+import { INSTITUTION_TIME_ZONE } from '@iap/shared';
+import type { ContributorProps } from '../../../domain/entities/Contributor';
 import type { TestimonialProps } from '../../../domain/entities/Testimonial';
+import { addDays, localDateTime } from '../../../domain/values/dates';
 
 /** Depoimentos de exemplo do modo memória */
 export const exampleTestimonials: TestimonialProps[] = [
@@ -73,3 +76,40 @@ export const exampleTestimonials: TestimonialProps[] = [
     translations: {},
   },
 ];
+
+/** Contribuidores de exemplo do modo memória (um com lembrete para hoje) */
+export function exampleContributors(now: Date): ContributorProps[] {
+  const today = localDateTime(now, INSTITUTION_TIME_ZONE).date;
+  return [
+    {
+      id: '00000000-0000-4000-8000-00000000c001',
+      createdAt: now,
+      name: '(Exemplo) Joana Lima',
+      channel: 'whatsapp',
+      email: null,
+      phone: '5581999990000',
+      amountCents: 5000,
+      currency: 'BRL',
+      startDate: today,
+      frequencyMonths: 1,
+      language: 'pt',
+      nextReminderOn: today,
+      lastRemindedAt: null,
+    },
+    {
+      id: '00000000-0000-4000-8000-00000000c002',
+      createdAt: now,
+      name: '(Example) Mark Davis',
+      channel: 'email',
+      email: 'mark@example.com',
+      phone: null,
+      amountCents: 2500,
+      currency: 'USD',
+      startDate: addDays(today, 12),
+      frequencyMonths: 3,
+      language: 'en',
+      nextReminderOn: addDays(today, 12),
+      lastRemindedAt: null,
+    },
+  ];
+}

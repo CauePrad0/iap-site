@@ -3,6 +3,7 @@
  * os casos de uso por aqui, sem saber se a fonte é HTTP, teste etc.
  */
 import { createContext, useContext, type ReactNode } from 'react';
+import type { RegisterContributor, UnsubscribeContributor } from '../../application/contributors';
 import type { ListApprovedTestimonials, ModerationService, SubmitTestimonial } from '../../application/testimonials';
 import type { ServerInfoGateway } from '../../domain/ports';
 
@@ -10,6 +11,8 @@ export interface Dependencies {
   submitTestimonial: SubmitTestimonial;
   listApprovedTestimonials: ListApprovedTestimonials;
   moderation: ModerationService;
+  registerContributor: RegisterContributor;
+  unsubscribeContributor: UnsubscribeContributor;
   serverInfo: ServerInfoGateway;
 }
 

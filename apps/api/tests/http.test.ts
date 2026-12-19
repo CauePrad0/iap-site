@@ -2,6 +2,13 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { AuthenticateAdmin } from '../src/application/use-cases/AuthenticateAdmin';
 import { ChangeAdminPassword } from '../src/application/use-cases/ChangeAdminPassword';
+import {
+  DeleteContributor,
+  ListContributors,
+  MarkContributorReminded,
+  RegisterContributor,
+  UnsubscribeContributor,
+} from '../src/application/use-cases/Contributors';
 import { DeleteTestimonial } from '../src/application/use-cases/DeleteTestimonial';
 import { EnsureAdmin } from '../src/application/use-cases/EnsureAdmin';
 import { ListPublicTestimonials } from '../src/application/use-cases/ListPublicTestimonials';
@@ -11,6 +18,8 @@ import { SubmitTestimonial } from '../src/application/use-cases/SubmitTestimonia
 import { TranslateTestimonial } from '../src/application/use-cases/TranslateTestimonial';
 import type { Translator } from '../src/domain/services';
 import { MemoryAdminRepository } from '../src/infrastructure/persistence/memory/MemoryAdminRepository';
+import { MemoryContributorRepository } from '../src/infrastructure/persistence/memory/MemoryContributorRepository';
+import { HmacUnsubscribeTokens } from '../src/infrastructure/security/HmacUnsubscribeTokens';
 import { MemoryTestimonialRepository } from '../src/infrastructure/persistence/memory/MemoryTestimonialRepository';
 import { HmacTokenService } from '../src/infrastructure/security/HmacTokenService';
 import { ScryptPasswordHasher } from '../src/infrastructure/security/ScryptPasswordHasher';
@@ -28,6 +37,9 @@ async function setup({ rateLimit = false, translator = null as Translator | null
   const admins = new MemoryAdminRepository();
   const hasher = new ScryptPasswordHasher(1024);
   const tokens = new HmacTokenService('test-secret', 3600);
+  const contributors = new MemoryContributorRepository();
+  const unsubscribeTokens = new HmacUnsubscribeTokens('test-secret');
+  const reminderSettings = { siteUrl: 'https://iaprado.test', timeZone: 'America/Recife' };
   await new EnsureAdmin(admins, hasher).execute('admin@iap.test', 'senha-segura');
   await new EnsureAdmin(admins, hasher).execute('convidada@iap.test', 'provisoria-123', { temporary: true });
   const app = createApp({
@@ -39,11 +51,16 @@ async function setup({ rateLimit = false, translator = null as Translator | null
       deleteTestimonial: new DeleteTestimonial(testimonials),
       authenticateAdmin: new AuthenticateAdmin(admins, hasher, tokens),
       changeAdminPassword: new ChangeAdminPassword(admins, hasher, tokens),
+      registerContributor: new RegisterContributor(contributors, uuidGenerator, systemClock, reminderSettings),
+      unsubscribeContributor: new UnsubscribeContributor(contributors, unsubscribeTokens),
+      listContributors: new ListContributors(contributors, unsubscribeTokens, systemClock, reminderSettings),
+      deleteContributor: new DeleteContributor(contributors),
+      markContributorReminded: new MarkContributorReminded(contributors, systemClock, reminderSettings),
     },
     tokens,
     options: { secureCookies: false, sessionHours: 1, trustProxy: 0, disableRateLimit: !rateLimit },
   });
-  return { app, testimonials, admins };
+  return { app, testimonials, admins, contributors, unsubscribeTokens };
 }
 
 async function login(app: Awaited<ReturnType<typeof setup>>['app']) {
@@ -233,5 +250,92 @@ describe('Convites: senha provisória no primeiro acesso', () => {
     const { app } = await setup();
     const res = await request(app).post('/api/admin/session').send({ email: 'admin@iap.test', password: 'senha-segura' });
     expect(res.body.admin).toEqual({ email: 'admin@iap.test', mustChangePassword: false });
+  });
+});
+
+/** Hoje em Pernambuco (AAAA-MM-DD) */
+const todayRecife = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Recife' }).format(new Date());
+
+const contributor = () => ({
+  name: 'Joana',
+  channel: 'whatsapp',
+  phone: '(81) 99999-0000',
+  email: 'nao-deve-ser-guardado@example.com',
+  amount: 50,
+  currency: 'BRL',
+  startDate: todayRecife(),
+  frequencyMonths: 1,
+  language: 'pt',
+  consent: true,
+});
+
+describe('API de contribuidores recorrentes', () => {
+  let ctx: Awaited<ReturnType<typeof setup>>;
+  beforeEach(async () => {
+    ctx = await setup();
+  });
+
+  it('cadastra guardando só o contato do canal escolhido', async () => {
+    await request(ctx.app).post('/api/contributors').send(contributor()).expect(202);
+    const [c] = await ctx.contributors.list();
+    expect(c!.toJSON()).toMatchObject({ name: 'Joana', channel: 'whatsapp', phone: '5581999990000', email: null, amountCents: 5000 });
+  });
+
+  it('valida campos e devolve códigos por campo', async () => {
+    const res = await request(ctx.app)
+      .post('/api/contributors')
+      .send({ name: '', channel: 'email', email: 'x@', amount: 0, currency: 'EUR', startDate: '2026-02-30', frequencyMonths: 4, language: 'pt' });
+    expect(res.status).toBe(422);
+    expect(res.body.error.fields).toMatchObject({
+      name: 'nameRequired',
+      email: 'emailInvalid',
+      amount: 'amountTooLow',
+      currency: 'currencyInvalid',
+      startDate: 'startDateInvalid',
+      frequencyMonths: 'frequencyInvalid',
+      consent: 'consentRequired',
+    });
+  });
+
+  it('recusa data no passado e telefone curto', async () => {
+    const past = await request(ctx.app).post('/api/contributors').send({ ...contributor(), startDate: '2020-01-10' });
+    expect(past.body.error.fields).toEqual({ startDate: 'startDateInPast' });
+    const phone = await request(ctx.app).post('/api/contributors').send({ ...contributor(), phone: '1234' });
+    expect(phone.body.error.fields).toMatchObject({ phone: 'phoneInvalid' });
+  });
+
+  it('honeypot preenchido: responde ok e não salva', async () => {
+    await request(ctx.app).post('/api/contributors').send({ ...contributor(), website: 'spam' }).expect(202);
+    expect(await ctx.contributors.list()).toEqual([]);
+  });
+
+  it('lista, marca como lembrado e apaga só com login', async () => {
+    await request(ctx.app).post('/api/contributors').send(contributor()).expect(202);
+    expect((await request(ctx.app).get('/api/admin/contributors')).status).toBe(401);
+
+    const cookie = await login(ctx.app);
+    const list = await request(ctx.app).get('/api/admin/contributors').set('Cookie', cookie);
+    const [c] = list.body.contributors;
+    expect(c).toMatchObject({ name: 'Joana', due: true, nextReminderOn: todayRecife() });
+    expect(c.reminder.text).toContain('R$');
+    expect(c.reminder.text).toContain('05.564.028/0001-75');
+    expect(c.reminder.text).toContain('https://iaprado.test/lembretes/cancelar?id=');
+
+    await request(ctx.app).post(`/api/admin/contributors/${c.id}/reminded`).set('Cookie', cookie).send({}).expect(204);
+    const after = await request(ctx.app).get('/api/admin/contributors').set('Cookie', cookie);
+    expect(after.body.contributors[0].due).toBe(false);
+
+    await request(ctx.app).delete(`/api/admin/contributors/${c.id}`).set('Cookie', cookie).expect(204);
+    expect(await ctx.contributors.list()).toEqual([]);
+  });
+
+  it('descadastro exige o token certo e apaga os dados', async () => {
+    await request(ctx.app).post('/api/contributors').send(contributor()).expect(202);
+    const [c] = await ctx.contributors.list();
+    await request(ctx.app).post('/api/contributors/unsubscribe').send({ id: c!.id, token: 'errado' }).expect(404);
+    expect((await ctx.contributors.list()).length).toBe(1);
+    const token = ctx.unsubscribeTokens.create(c!.id);
+    await request(ctx.app).post('/api/contributors/unsubscribe').send({ id: c!.id, token }).expect(204);
+    expect(await ctx.contributors.list()).toEqual([]);
   });
 });
