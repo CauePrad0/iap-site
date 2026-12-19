@@ -1,22 +1,36 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { site } from '../../config/site';
 import { ArrowIcon } from '../icons';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { EASE } from '../motion';
 import { HeartDoodle } from '../components/Doodles';
+import IntroVideo, { shouldPlayIntro } from '../components/IntroVideo';
 
 const MotionLink = motion.create(Link);
 
 /**
  * Capa (/): a foto da Instituição em tela cheia (arquivo original, sem
  * recompressão) e um cartão de boas-vindas acolhedor, com a foto de
- * Ana Prado numa moldura redonda.
+ * Ana Prado numa moldura redonda. Na primeira visita, um vídeo de abertura
+ * toca antes e a capa (com o botão Entrar) aparece quando ele termina.
  */
 export default function Cover() {
-  const { t } = useTranslation();
   usePageMeta();
+  const [showIntro, setShowIntro] = useState(shouldPlayIntro);
+
+  return (
+    <>
+      <AnimatePresence>{showIntro && <IntroVideo onDone={() => setShowIntro(false)} />}</AnimatePresence>
+      {!showIntro && <CoverCard />}
+    </>
+  );
+}
+
+function CoverCard() {
+  const { t } = useTranslation();
   const img = site.backgroundImage;
 
   return (
