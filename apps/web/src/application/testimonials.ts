@@ -57,4 +57,7 @@ export class ModerationService {
   approve = (id: string) => this.gateway.moderate(id, 'approved');
   reject = (id: string) => this.gateway.moderate(id, 'rejected');
   remove = (id: string) => this.gateway.remove(id);
+  listContributors = () => this.gateway.listContributors();
+  removeContributor = (id: string) => this.gateway.removeContributor(id);
+  markContributorReminded = (id: string) => this.gateway.markContributorReminded(id);
 }

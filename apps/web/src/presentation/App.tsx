@@ -23,6 +23,8 @@ const Contribute = lazy(loadContribute);
 const NotFound = lazy(loadNotFound);
 // O /admin é carregado só quando acessado (não pesa para o público)
 const Admin = lazy(() => import('./pages/Admin'));
+// Link "parar de receber" dos lembretes de contribuição
+const Unsubscribe = lazy(() => import('./pages/Unsubscribe'));
 
 function Page({ children }: { children: ReactNode }) {
   return <Suspense fallback={<div className="min-h-[70vh]" aria-busy="true" />}>{children}</Suspense>;
@@ -56,6 +58,7 @@ export default function App() {
           <Route path="/depoimentos" element={<Page><Testimonials /></Page>} />
           <Route path="/contribuir" element={<Page><Contribute /></Page>} />
           <Route path="/admin" element={<Page><Admin /></Page>} />
+          <Route path="/lembretes/cancelar" element={<Page><Unsubscribe /></Page>} />
           <Route path="*" element={<Page><NotFound /></Page>} />
         </Route>
       </Routes>

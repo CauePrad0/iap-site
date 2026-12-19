@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import type { HttpDependencies } from './container';
 import { AdminController } from './controllers/AdminController';
+import { ContributorController } from './controllers/ContributorController';
 import { TestimonialController } from './controllers/TestimonialController';
 import { errorBody, errorHandler, rateLimit, requireAdmin, requireJson, requirePasswordChanged } from './middlewares';
 
@@ -48,6 +49,18 @@ export function createApp(deps: HttpDependencies) {
     testimonials.submit,
   );
 
+  const contributors = new ContributorController(deps.useCases);
+  api.post(
+    '/contributors',
+    rateLimit({ windowMs: 15 * 60_000, max: 5, disabled: options.disableRateLimit }),
+    contributors.register,
+  );
+  api.post(
+    '/contributors/unsubscribe',
+    rateLimit({ windowMs: 15 * 60_000, max: 20, disabled: options.disableRateLimit }),
+    contributors.unsubscribe,
+  );
+
   const admin = new AdminController(deps);
   const auth = requireAdmin(deps.tokens);
   api.post('/admin/session', rateLimit({ windowMs: 15 * 60_000, max: 10, disabled: options.disableRateLimit }), admin.login);
@@ -58,6 +71,9 @@ export function createApp(deps: HttpDependencies) {
   api.get('/admin/testimonials', ...moderator, admin.list);
   api.patch('/admin/testimonials/:id', ...moderator, admin.moderate);
   api.delete('/admin/testimonials/:id', ...moderator, admin.remove);
+  api.get('/admin/contributors', ...moderator, contributors.list);
+  api.delete('/admin/contributors/:id', ...moderator, contributors.remove);
+  api.post('/admin/contributors/:id/reminded', ...moderator, contributors.reminded);
 
   api.use((_req, res) => {
     res.status(404).json(errorBody('not_found', 'Rota não encontrada'));

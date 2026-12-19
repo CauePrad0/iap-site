@@ -54,6 +54,29 @@ export const env = {
    * idiomas. Vazio = sem tradução (cada depoimento aparece no idioma original).
    */
   deeplApiKey: process.env.DEEPL_API_KEY || '',
+  /** Endereço público do site (links dos lembretes) */
+  siteUrl: (process.env.SITE_URL || (isProduction ? 'https://iaprado.org' : 'http://localhost:5173')).replace(/\/$/, ''),
+  /**
+   * Lembretes de contribuição por e-mail (SMTP). Sem SMTP_HOST: em produção os
+   * lembretes por e-mail ficam no /admin para envio manual; em desenvolvimento
+   * aparecem no terminal.
+   */
+  smtp: {
+    host: process.env.SMTP_HOST || '',
+    port: Number(process.env.SMTP_PORT || 587),
+    user: process.env.SMTP_USER || '',
+    pass: process.env.SMTP_PASS || '',
+    from: process.env.MAIL_FROM || '',
+  },
+  /** Lembretes por WhatsApp (API oficial da Meta). Sem token: envio manual pelo /admin. */
+  whatsapp: {
+    token: process.env.WHATSAPP_TOKEN || '',
+    phoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID || '',
+    template: process.env.WHATSAPP_TEMPLATE || 'lembrete_contribuicao',
+    apiVersion: process.env.WHATSAPP_API_VERSION || 'v23.0',
+  },
+  /** A partir de que hora (horário de Pernambuco) os lembretes do dia são enviados */
+  reminderHour: Number(process.env.REMINDER_HOUR || 9),
   /** Pasta do site compilado (apps/web/dist). Em produção a API também serve o site. */
   webDist: process.env.WEB_DIST || '',
   /** Quantos proxies confiáveis existem na frente (para pegar o IP real no limite de envios) */

@@ -143,6 +143,11 @@ Em `apps/web/src/content/works.json`, copie um bloco (há um modelo com `"hidden
 | GET | `/api/admin/testimonials?status=pending` | admin |
 | PATCH | `/api/admin/testimonials/:id` `{ "status": "approved" \| "rejected" }` | admin |
 | DELETE | `/api/admin/testimonials/:id` | admin |
+| POST | `/api/contributors` | público (cadastro de lembretes) |
+| POST | `/api/contributors/unsubscribe` `{ "id", "token" }` | público (link assinado do lembrete) |
+| GET | `/api/admin/contributors` | admin |
+| POST | `/api/admin/contributors/:id/reminded` | admin (lembrete enviado à mão) |
+| DELETE | `/api/admin/contributors/:id` | admin |
 
 ### Banco de dados
 `DATA_DRIVER=memory` (padrão) ou `DATA_DRIVER=postgres` + `DATABASE_URL`.
@@ -174,7 +179,46 @@ Quem já criou a própria senha não é afetado se a senha provisória mudar dep
 
 ---
 
-## 4. Deploy
+## 4. Contribuidores recorrentes (lembretes)
+
+Na página **Contribuir**, a pessoa se cadastra para ser lembrada de contribuir: escolhe o **valor** (R$ pelo Pix ou US$ pelo Zelle), a **data do primeiro lembrete**, **de quanto em quanto tempo** (todo mês, a cada 2, 3 ou 6 meses, ou uma vez por ano) e **por onde quer receber**: WhatsApp ou e-mail.
+
+- **Nada é cobrado.** O lembrete só traz o valor escolhido e os dados do Pix ou do Zelle (no idioma que a pessoa usou no site).
+- Os lembretes saem a partir das 9h (horário de Pernambuco, `REMINDER_HOUR`) no dia marcado. Os próximos caem no mesmo dia do mês (dia 31 vira o último dia em meses mais curtos).
+- Cada lembrete tem um link **"parar de receber"** (assinado, só funciona para aquele cadastro). Ao confirmar, o cadastro é **apagado**.
+- Só o contato do canal escolhido é guardado, e só os administradores veem a lista (**/admin → Contribuidores**).
+- Anti-spam igual ao dos depoimentos (honeypot, tempo mínimo, 5 cadastros / 15 min por IP) e consentimento obrigatório.
+- Os dados do Pix e do Zelle que vão no lembrete ficam em `apps/api/src/application/reminders/message.ts`. Mudou em `apps/web/src/config/site.ts`? Mude lá também.
+
+### Envio por e-mail (SMTP)
+Funciona com qualquer serviço SMTP. Sugestões: **Resend** ou **Brevo** (planos gratuitos, depois de verificar o domínio iaprado.org) ou uma conta Gmail/Google Workspace da Instituição (com senha de app).
+```
+SMTP_HOST=smtp.resend.com
+SMTP_PORT=587               # 465 também funciona
+SMTP_USER=resend
+SMTP_PASS=...               # chave/senha do serviço
+MAIL_FROM=Instituição Ana Prado <contato@iaprado.org>
+```
+
+### Envio por WhatsApp (API oficial da Meta)
+Exige uma conta **WhatsApp Business Platform** (Meta Business verificada, um número só para isso) e um **modelo de mensagem aprovado**, porque a Meta só deixa empresas iniciarem conversa com modelos. A Meta cobra por mensagem.
+1. Em *WhatsApp Manager → Modelos*, crie o modelo `lembrete_contribuicao` (categoria *Utilidade*) nos idiomas **Português (BR)**, **Espanhol** e **Inglês (EUA)**, com 4 variáveis. Exemplo em português:
+   > Olá, {{1}}! Chegou o dia da sua contribuição {{3}} de {{2}} para a Instituição Ana Prado. Pix (CNPJ) 05.564.028/0001-75 · Banco do Brasil. Obrigado por caminhar com a gente! Para parar de receber: {{4}}
+2. Cadastre:
+   ```
+   WHATSAPP_TOKEN=...              # token permanente (usuário do sistema)
+   WHATSAPP_PHONE_NUMBER_ID=...    # ID do número remetente
+   WHATSAPP_TEMPLATE=lembrete_contribuicao
+   ```
+
+### Sem configurar o envio
+Funciona do mesmo jeito: em produção, os lembretes do dia ficam **destacados no /admin → Contribuidores**, com os botões **"Enviar no WhatsApp"** / **"Enviar e-mail"** (abrem a conversa com o texto pronto) e **"Marcar como enviado"**. Em desenvolvimento, os lembretes aparecem no terminal da API.
+
+> **Hospedagem que "dorme"** (ex.: plano gratuito do Render): enquanto o servidor dorme, nenhum lembrete sai. Use um plano que fique sempre ligado ou um serviço gratuito como o cron-job.org chamando `https://iaprado.org/api/health` a cada 15 minutos.
+
+---
+
+## 5. Deploy
 
 O `Dockerfile.prod` gera **um único servidor Node** que entrega o site e a API (sem servidor extra).
 
@@ -187,13 +231,16 @@ SESSION_SECRET=...          # openssl rand -hex 32
 ADMIN_EMAIL=... / ADMIN_PASSWORD=...   # primeiro administrador
 ADMIN_INVITES=... / ADMIN_INVITE_PASSWORD=...   # convidados (opcional)
 DEEPL_API_KEY=...           # tradução automática dos depoimentos (opcional)
-SITE_URL=https://iaprado.org          # também como build arg
+SMTP_HOST=... / SMTP_USER=... / SMTP_PASS=... / MAIL_FROM=...   # lembretes por e-mail (opcional)
+WHATSAPP_TOKEN=... / WHATSAPP_PHONE_NUMBER_ID=...                # lembretes por WhatsApp (opcional)
+SITE_URL=https://iaprado.org          # também como build arg (e nos links dos lembretes)
 ```
 
 Opções de hospedagem de baixo custo: **Render** (Web Service com Docker, plano gratuito — "dorme" sem acesso e acorda em ~30 s), **Fly.io**, **Railway** ou **Koyeb**. Aponte para o repositório, escolha `Dockerfile.prod`, porta `3000` e cadastre as variáveis acima. Health check: `/api/health`.
 
 ### Segurança antes de publicar
-- **Segredos só nas variáveis da hospedagem**, nunca no código: `.env` e `.env.*` são ignorados pelo git e pelo Docker. A chave do DeepL e o `SESSION_SECRET` ficam só no servidor e nunca vão para o site.
+- **Segredos só nas variáveis da hospedagem**, nunca no código: `.env` e `.env.*` são ignorados pelo git e pelo Docker. A chave do DeepL, a senha do SMTP, o token do WhatsApp e o `SESSION_SECRET` ficam só no servidor e nunca vão para o site.
+- O `SESSION_SECRET` também assina os links "parar de receber" dos lembretes: se ele for trocado, os links de lembretes antigos deixam de funcionar (os novos lembretes já saem com links válidos).
 - `SESSION_SECRET` com pelo menos 32 caracteres (`openssl rand -hex 32`). Em produção a API **se recusa a iniciar** com um segredo vazio, curto ou de exemplo.
 - Senhas de administrador com pelo menos 10 caracteres.
 - **Senha provisória dos convites:** todos os convidados recebem a mesma. Assim que todos criarem a própria senha, apague `ADMIN_INVITES` e `ADMIN_INVITE_PASSWORD` da hospedagem.

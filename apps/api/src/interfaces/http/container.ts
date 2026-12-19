@@ -1,5 +1,12 @@
 import type { AuthenticateAdmin } from '../../application/use-cases/AuthenticateAdmin';
 import type { ChangeAdminPassword } from '../../application/use-cases/ChangeAdminPassword';
+import type {
+  DeleteContributor,
+  ListContributors,
+  MarkContributorReminded,
+  RegisterContributor,
+  UnsubscribeContributor,
+} from '../../application/use-cases/Contributors';
 import type { DeleteTestimonial } from '../../application/use-cases/DeleteTestimonial';
 import type { ListPublicTestimonials } from '../../application/use-cases/ListPublicTestimonials';
 import type { ListTestimonialsForModeration } from '../../application/use-cases/ListTestimonialsForModeration';
@@ -17,6 +24,11 @@ export interface HttpDependencies {
     deleteTestimonial: DeleteTestimonial;
     authenticateAdmin: AuthenticateAdmin;
     changeAdminPassword: ChangeAdminPassword;
+    registerContributor: RegisterContributor;
+    unsubscribeContributor: UnsubscribeContributor;
+    listContributors: ListContributors;
+    deleteContributor: DeleteContributor;
+    markContributorReminded: MarkContributorReminded;
   };
   tokens: TokenService;
   options: {

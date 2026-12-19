@@ -186,6 +186,58 @@
       "button": "Send an email",
       "subject": "I want to contribute goods or services",
       "body": "Hello, Ana Prado Institution!\n\nI would like to contribute.\n\nWhat I am offering:\nQuantity:\nCan I drop it off, or does it need to be picked up?\nName:\nPhone/WhatsApp:\n\nThank you!"
+    },
+    "recurring": {
+      "tag": "Recurring contributor",
+      "title": "Would you like a reminder to contribute?",
+      "intro": "Choose the amount, the date and how often. We'll send you a warm reminder on the right day, by WhatsApp or email, with the Pix or Zelle details.",
+      "noCharge": "Nothing is charged automatically: you contribute when the reminder arrives.",
+      "name": "Your name",
+      "channel": "How would you like to be reminded?",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "phone": "Your WhatsApp number",
+      "phoneHint": "Start with + and your country code (e.g. +1 for the US).",
+      "emailLabel": "Your email",
+      "amount": "Contribution amount",
+      "currency": "Currency and way to contribute",
+      "startDate": "First reminder on",
+      "startDateHint": "The next ones arrive on the same day of the month.",
+      "frequency": "How often?",
+      "frequencies": {
+        "1": "Every month",
+        "2": "Every 2 months",
+        "3": "Every 3 months",
+        "6": "Every 6 months",
+        "12": "Once a year"
+      },
+      "consent": "I agree to receive these reminders from the Ana Prado Institution. I can stop anytime with the link in each message.",
+      "submit": "Send me reminders",
+      "sending": "Sending…",
+      "privacy": "Your details are used only to send the reminders and are visible only to the Institution's team.",
+      "successTitle": "All set, {{name}}!",
+      "successText": "Your first reminder arrives on {{date}}. Thank you for walking with us!",
+      "another": "Sign up someone else",
+      "errors": {
+        "summary": "Please check the highlighted fields.",
+        "tooSoon": "Too many attempts in a short time. Please wait a few minutes and try again.",
+        "generic": "We couldn't send it right now. Please try again in a moment.",
+        "nameRequired": "Please tell us your name.",
+        "nameTooLong": "Your name can have up to {{max}} characters.",
+        "channelInvalid": "Choose WhatsApp or email.",
+        "emailInvalid": "Enter a valid email, like name@example.com.",
+        "phoneInvalid": "Enter the number with your country code (e.g. +1 555 123 4567).",
+        "amountInvalid": "Enter the amount using numbers only, like 25 or 25.00.",
+        "amountTooLow": "The amount must be at least {{min}}.",
+        "amountTooHigh": "The amount can be up to {{max}}.",
+        "currencyInvalid": "Choose the currency.",
+        "startDateInvalid": "Choose a valid date.",
+        "startDateInPast": "Choose today or a future date.",
+        "startDateTooFar": "Choose a date within the next 12 months.",
+        "frequencyInvalid": "Choose how often.",
+        "languageInvalid": "Invalid language.",
+        "consentRequired": "Please tick this box so we can send you reminders."
+      }
     }
   },
   "footer": {
@@ -196,7 +248,7 @@
     "backToTop": "Back to top"
   },
   "admin": {
-    "title": "Testimonials admin",
+    "title": "Administration",
     "loginTitle": "Admin sign in",
     "email": "Email",
     "password": "Password",
@@ -234,7 +286,63 @@
       "passwordSameAsCurrent": "The new password must be different from the temporary one.",
       "currentPasswordWrong": "The temporary password is incorrect.",
       "mismatch": "The two passwords don't match."
+    },
+    "sections": {
+      "testimonials": "Testimonials",
+      "contributors": "Contributors"
+    },
+    "contributors": {
+      "title": "Recurring contributors",
+      "intro": "People who asked for contribution reminders. When automatic sending isn't set up, today's reminders are highlighted so you can send them by hand.",
+      "dueSummary_one": "{{count}} reminder to send today.",
+      "dueSummary_other": "{{count}} reminders to send today.",
+      "empty": "Nobody has signed up yet.",
+      "due": "Today's reminder",
+      "channel": {
+        "email": "Email",
+        "whatsapp": "WhatsApp"
+      },
+      "nextOn": "Next reminder: {{date}}",
+      "lastOn": "Last reminder: {{date}}",
+      "never": "No reminder sent yet",
+      "send": {
+        "email": "Send email",
+        "whatsapp": "Send on WhatsApp"
+      },
+      "markSent": "Mark as sent",
+      "confirmDelete": "Delete {{name}}'s sign-up? They will stop receiving reminders.",
+      "download": "Download spreadsheet",
+      "downloadHint": "Opens in Excel, Google Sheets or Numbers. It has each person's contact, amount, date and ready-made message. Keep it safe: it contains personal data.",
+      "sheet": {
+        "name": "Name",
+        "channel": "Channel",
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "amount": "Amount",
+        "currency": "Currency",
+        "frequency": "Frequency",
+        "nextReminder": "Next reminder",
+        "status": "Status",
+        "lastReminder": "Last reminder sent",
+        "firstReminder": "First reminder",
+        "signedUp": "Signed up on",
+        "language": "Language",
+        "link": "Link to send",
+        "message": "Message"
+      }
     }
+  },
+  "unsubscribe": {
+    "title": "Stop receiving reminders?",
+    "text": "Once you confirm, your recurring contributor sign-up is deleted and you won't receive any more reminders from the Ana Prado Institution.",
+    "confirm": "Yes, stop the reminders",
+    "busy": "Cancelling…",
+    "failed": "We couldn't cancel right now. Please try again in a moment.",
+    "doneTitle": "Done, reminders cancelled",
+    "doneText": "Your details have been deleted. Thank you for everything you've already done for the Institution!",
+    "back": "Back to Contribute",
+    "invalidTitle": "Invalid or already used link",
+    "invalidText": "This link isn't valid or the sign-up was already cancelled. If you keep getting reminders, please contact us."
   },
   "notFound": {
     "title": "Page not found",

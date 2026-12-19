@@ -2,16 +2,18 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { PASSWORD_MIN } from '@iap/shared/constants';
 import { useTranslation } from 'react-i18next';
 import { GatewayError } from '../../domain/ports';
-import type { Admin as AdminUser, Testimonial, TestimonialStatus } from '../../domain/types';
+import { LOCALE, type Admin as AdminUser, type Contributor, type Testimonial, type TestimonialStatus } from '../../domain/types';
 import { formatDate } from '../utils/format';
+import { buildContributorsCsv, downloadCsv, formatPhone, sendLink } from '../utils/contributorsSheet';
 import { useLang } from '../hooks/useContent';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useDependencies } from '../providers/DependenciesProvider';
 
 const TABS: TestimonialStatus[] = ['pending', 'approved', 'rejected'];
+type Section = 'testimonials' | 'contributors';
 
 /**
- * /admin — moderação de depoimentos.
+ * /admin — moderação de depoimentos e lista de contribuidores recorrentes.
  * Login com e-mail e senha na API Node (sessão em cookie httpOnly).
  */
 export default function Admin() {
@@ -75,7 +77,7 @@ export default function Admin() {
           {t('admin.passwordSaved')}
         </p>
       )}
-      {user && !user.mustChangePassword && <Moderation />}
+      {user && !user.mustChangePassword && <Dashboard />}
     </div>
   );
 }
@@ -228,6 +230,155 @@ function ChangePasswordForm({ onDone }: { onDone: (u: AdminUser) => void }) {
   );
 }
 
+function Dashboard() {
+  const { t } = useTranslation();
+  const [section, setSection] = useState<Section>('testimonials');
+  return (
+    <>
+      <nav aria-label={t('admin.title')} className="mt-8 grid grid-cols-2 gap-2 rounded-[22px] bg-white p-1.5 shadow-sm">
+        {(['testimonials', 'contributors'] as const).map((s) => (
+          <button
+            key={s}
+            type="button"
+            aria-pressed={section === s}
+            onClick={() => setSection(s)}
+            className={`btn btn-sm border-transparent ${section === s ? 'bg-forest text-white' : 'text-ink hover:bg-peach-light'}`}
+          >
+            {t(`admin.sections.${s}`)}
+          </button>
+        ))}
+      </nav>
+      {section === 'testimonials' ? <Moderation /> : <Contributors />}
+    </>
+  );
+}
+
+/** Contribuidores recorrentes: quem pediu lembretes, com envio manual quando preciso */
+function Contributors() {
+  const { t } = useTranslation();
+  const lang = useLang();
+  const { moderation } = useDependencies();
+  const [items, setItems] = useState<Contributor[] | null>(null);
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    setError('');
+    try {
+      setItems(await moderation.listContributors());
+    } catch {
+      setError(t('admin.actionError'));
+      setItems([]);
+    }
+  }, [moderation, t]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  async function act(fn: () => Promise<void>) {
+    setError('');
+    try {
+      await fn();
+      await load();
+    } catch {
+      setError(t('admin.actionError'));
+    }
+  }
+
+  const money = (c: Contributor) => new Intl.NumberFormat(LOCALE[lang], { style: 'currency', currency: c.currency }).format(c.amountCents / 100);
+  const day = (iso: string) =>
+    new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+  const dueCount = items?.filter((c) => c.due).length ?? 0;
+
+  return (
+    <section className="mt-6" aria-labelledby="contributors-title">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="contributors-title" className="font-display text-3xl tracking-tight">
+          {t('admin.contributors.title')}
+        </h2>
+        <button type="button" onClick={load} className="btn btn-sm border-transparent text-ink underline">
+          {t('admin.refresh')}
+        </button>
+      </div>
+      <p className="mt-2 text-ink-soft">{t('admin.contributors.intro')}</p>
+      <button
+        type="button"
+        disabled={!items?.length}
+        onClick={() => items && downloadCsv(buildContributorsCsv(items, t, lang), `contribuidores-${new Date().toISOString().slice(0, 10)}.csv`)}
+        className="btn btn-primary mt-4 w-full sm:w-auto"
+      >
+        <DownloadIcon />
+        {t('admin.contributors.download')}
+      </button>
+      <p className="mt-2 text-sm text-ink-soft">{t('admin.contributors.downloadHint')}</p>
+      {dueCount > 0 && (
+        <p role="status" className="mt-4 rounded-2xl bg-gold-light px-4 py-3 font-semibold text-gold-dark">
+          {t('admin.contributors.dueSummary', { count: dueCount })}
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-2 font-semibold text-red-800">
+          {error}
+        </p>
+      )}
+
+      <div className="mt-6" aria-busy={items === null}>
+        {items === null ? (
+          <p className="rounded-xl bg-white px-4 py-2 text-ink-soft">…</p>
+        ) : items.length === 0 ? (
+          <p className="rounded-xl bg-white px-4 py-2 text-ink-soft">{t('admin.contributors.empty')}</p>
+        ) : (
+          <ul className="space-y-4">
+            {items.map((c) => {
+              const contact = c.channel === 'email' ? c.email! : `+${formatPhone(c.phone)}`;
+              const sendHref = sendLink(c);
+              return (
+                <li key={c.id}>
+                  <div className={`sheet px-5 py-5 ${c.due ? 'ring-2 ring-gold' : ''}`}>
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <p className="text-lg font-semibold text-ink">{c.name}</p>
+                      {c.due && <span className="rounded-full bg-gold-light px-3 py-1 text-sm font-bold text-gold-dark">{t('admin.contributors.due')}</span>}
+                    </div>
+                    <div className="mt-2 grid gap-x-6 gap-y-1 text-ink-soft sm:grid-cols-2">
+                      <p>
+                        {t(`admin.contributors.channel.${c.channel}`)}: <span className="break-all font-semibold text-ink">{contact}</span>
+                      </p>
+                      <p>
+                        <span className="font-semibold text-ink">{money(c)}</span> · {t(`contribute.recurring.frequencies.${c.frequencyMonths}`)}
+                      </p>
+                      <p>{t('admin.contributors.nextOn', { date: day(c.nextReminderOn) })}</p>
+                      <p>{c.lastRemindedAt ? t('admin.contributors.lastOn', { date: formatDate(c.lastRemindedAt, lang) }) : t('admin.contributors.never')}</p>
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {c.due && (
+                        <>
+                          <a href={sendHref} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                            {t(`admin.contributors.send.${c.channel}`)}
+                          </a>
+                          <button type="button" className="btn btn-ghost btn-sm" onClick={() => act(() => moderation.markContributorReminded(c.id))}>
+                            {t('admin.contributors.markSent')}
+                          </button>
+                        </>
+                      )}
+                      <button
+                        type="button"
+                        className="btn btn-sm border-red-700 bg-white text-red-800 hover:bg-red-50"
+                        onClick={() => window.confirm(t('admin.contributors.confirmDelete', { name: c.name })) && act(() => moderation.removeContributor(c.id))}
+                      >
+                        {t('admin.delete')}
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function Moderation() {
   const { t } = useTranslation();
   const lang = useLang();
@@ -333,5 +484,13 @@ function Moderation() {
         )}
       </div>
     </section>
+  );
+}
+
+function DownloadIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" />
+    </svg>
   );
 }
