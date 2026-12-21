@@ -38,38 +38,40 @@ export default function Works() {
           </ul>
         )}
 
-        {/* Chamada para voluntários */}
-        <section className="relative isolate mt-24 overflow-hidden rounded-[36px] px-6 py-14 sm:px-14 sm:py-20">
-          <Grainient palette="pessego" className="absolute inset-0 -z-10" />
-          <LeafDoodle className="absolute right-8 top-8 hidden h-20 w-20 text-sage sm:block" />
-          <div className="grid items-end gap-10 lg:grid-cols-[1.3fr_1fr]">
-            <div>
-              <motion.span
-                className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-white text-terracotta-dark shadow-sm"
-                initial="rest"
-                whileInView="hover"
-                viewport={{ once: true }}
-              >
-                <HandsIcon size={32} />
-              </motion.span>
-              <SplitTitle as="h2" onView text={t('works.volunteerTitle')} className="h-section mt-6 max-w-[18ch]" />
+        {/* Chamada para voluntários (respondem por e-mail) */}
+        {site.contactEmail && (
+          <section className="relative isolate mt-24 overflow-hidden rounded-[36px] px-6 py-14 sm:px-14 sm:py-20">
+            <Grainient palette="pessego" className="absolute inset-0 -z-10" />
+            <LeafDoodle className="absolute right-8 top-8 hidden h-20 w-20 text-sage sm:block" />
+            <div className="grid items-end gap-10 lg:grid-cols-[1.3fr_1fr]">
+              <div>
+                <motion.span
+                  className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-white text-terracotta-dark shadow-sm"
+                  initial="rest"
+                  whileInView="hover"
+                  viewport={{ once: true }}
+                >
+                  <HandsIcon size={32} />
+                </motion.span>
+                <SplitTitle as="h2" onView text={t('works.volunteerTitle')} className="h-section mt-6 max-w-[18ch]" />
+              </div>
+              <Reveal delay={0.15}>
+                <p className="text-xl text-ink-soft">{t('works.volunteerText')}</p>
+                <motion.a
+                  href={mailto(site.contactEmail, t('works.volunteerEmail.subject'), t('works.volunteerEmail.body'))}
+                  className="btn btn-primary mt-7 text-left"
+                  initial="rest"
+                  whileHover="hover"
+                  whileFocus="hover"
+                >
+                  <MailIcon />
+                  {t('works.volunteerButton')}
+                </motion.a>
+                <p className="mt-3 text-ink-soft">{site.contactEmail}</p>
+              </Reveal>
             </div>
-            <Reveal delay={0.15}>
-              <p className="text-xl text-ink-soft">{t('works.volunteerText')}</p>
-              <motion.a
-                href={mailto(site.contactEmail, t('works.volunteerEmail.subject'), t('works.volunteerEmail.body'))}
-                className="btn btn-primary mt-7 text-left"
-                initial="rest"
-                whileHover="hover"
-                whileFocus="hover"
-              >
-                <MailIcon />
-                {t('works.volunteerButton')}
-              </motion.a>
-              <p className="mt-3 text-ink-soft">{site.contactEmail}</p>
-            </Reveal>
-          </div>
-        </section>
+          </section>
+        )}
       </div>
     </div>
   );

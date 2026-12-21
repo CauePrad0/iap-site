@@ -5,7 +5,7 @@
  * fotos de fundo) está aqui. Edite os valores e salve: o site atualiza sozinho.
  *
  * Textos com tradução usam o formato { pt: '...', es: '...', en: '...' }.
- * Valores marcados com [PREENCHER] são placeholders.
+ * Campo ainda sem informação: deixe '' (vazio) e o site esconde o que depende dele.
  *
  * Termos da casa: sempre "Instituição" e sempre
  * "contribuir/contribuição" em todos os idiomas.
@@ -13,8 +13,12 @@
 import type { Localized } from '../domain/types';
 
 export const site = {
-  /** E-mail que recebe voluntários e contribuições de itens (botões de e-mail) */
-  contactEmail: 'contato@exemplo.org',
+  /**
+   * E-mail que recebe voluntários e contribuições de itens (botões de e-mail).
+   * Enquanto estiver '' (vazio), o contato do rodapé, a chamada para voluntários
+   * (Obras) e a de itens e serviços (Contribuir) ficam escondidos.
+   */
+  contactEmail: '',
 
   /** Endereço / cidade exibido no rodapé */
   location: 'Pau Amarelo, Paulista – PE, Brasil',
@@ -35,7 +39,6 @@ export const site = {
   /** Foto pequena de vovó Ana na capa */
   anaPhoto: '/images/ana.jpg',
 
-
   pix: {
     key: '05.564.028/0001-75',
     /** Tipo da chave: CNPJ, CPF, e-mail, telefone ou aleatória */
@@ -46,10 +49,12 @@ export const site = {
   },
 
   zelle: {
-    recipient: '[PREENCHER nome do titular]',
+    /** Nome do titular ('' = não aparece) */
+    recipient: '',
     /** E-mail ou telefone cadastrado no Zelle */
     contact: 'contributions@iaprado.org',
-    bank: '[PREENCHER banco nos EUA]',
+    /** Banco nos EUA ('' = não aparece) */
+    bank: '',
     note: {
       pt: 'No campo de mensagem, escreva "Contribuição IAP".',
       es: 'En el campo de mensaje, escriba "Contribución IAP".',
@@ -59,7 +64,7 @@ export const site = {
 
   /** Redes sociais: deixe '' (vazio) para esconder o ícone */
   social: {
-    instagram: 'https://instagram.com/[PREENCHER]',
+    instagram: '',
     facebook: '',
     youtube: '',
     /** Somente números com DDI, ex.: '5581999999999' */

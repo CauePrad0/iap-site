@@ -182,6 +182,7 @@
       "keyLabel": "Pix key",
       "keyType": "Key type",
       "holder": "Recipient",
+      "holderNote": "This is the name your bank app will show: the Ana Prado Institution was registered in 2003 as Instituição Família de Deus.",
       "bank": "Bank",
       "copy": "Copy key",
       "copied": "Key copied!",
