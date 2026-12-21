@@ -3,10 +3,8 @@
  * Só animam transform e opacity → rodam na GPU, a 60 fps no celular.
  * O <MotionConfig reducedMotion="user"> no Layout respeita "reduzir movimento".
  */
-import { useEffect, useRef, type ElementType, type ReactNode } from 'react';
-import { animate, motion, useInView, useReducedMotion } from 'motion/react';
-import type { Stat, Lang } from '../../domain/types';
-import { formatStat } from '../utils/format';
+import type { ElementType, ReactNode } from 'react';
+import { motion } from 'motion/react';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -95,35 +93,6 @@ export function SplitTitle({
   );
 }
 
-/** Número que conta até o valor quando aparece na tela */
-export function CountUp({ stat, lang, className }: { stat: Stat; lang: Lang; className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
-  const reduce = useReducedMotion();
-  const final = formatStat(stat, lang);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !inView || reduce) return;
-    const controls = animate(0, stat.value, {
-      duration: 1.8,
-      ease: EASE,
-      onUpdate: (v) => {
-        el.textContent = formatStat({ ...stat, value: Math.round(v) }, lang);
-      },
-    });
-    return () => controls.stop();
-  }, [inView, reduce, stat, lang]);
-
-  return (
-    <span className={className}>
-      <span className="sr-only">{final}</span>
-      <span ref={ref} aria-hidden="true" className="tabular-nums">
-        {reduce ? final : formatStat({ ...stat, value: 0 }, lang)}
-      </span>
-    </span>
-  );
-}
 
 /** Faixa de palavras correndo devagar, com coraçõezinhos (pausa no hover; parada com "reduzir movimento") */
 export function Marquee({ items, className = '', duration = 55 }: { items: string[]; className?: string; duration?: number }) {

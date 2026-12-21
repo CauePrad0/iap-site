@@ -47,7 +47,6 @@
   "home": {
     "title": "Bem-vindo(a) à Instituição Ana Prado",
     "historyButton": "Nossa História",
-    "impactTitle": "Nossas obras em números",
     "cardsTitle": "Como podemos caminhar juntos",
     "cards": {
       "works": {
@@ -159,7 +158,24 @@
   "contribute": {
     "title": "Contribuir",
     "intro": "Toda contribuição, de qualquer tamanho, faz diferença na vida das famílias de Pau Amarelo. Obrigado por estar aqui!",
-    "numbersTitle": "Transparência",
+    "journey": {
+      "title": "O caminho da sua contribuição",
+      "steps": [
+        {
+          "title": "Você contribui",
+          "text": "Pelo Pix, pelo Zelle ou com itens e serviços. Toda contribuição conta, de qualquer tamanho."
+        },
+        {
+          "title": "Vira cuidado",
+          "text": "Ela sustenta as obras da Instituição, como a distribuição de alimentos."
+        },
+        {
+          "title": "Chega às famílias",
+          "text": "E alcança as famílias de Pau Amarelo de perto, com o carinho que Ana Prado ensinou."
+        }
+      ],
+      "note": "Obrigado por fazer parte desta história!"
+    },
     "pix": {
       "title": "Pix",
       "subtitle": "Para contribuições em reais (Brasil)",

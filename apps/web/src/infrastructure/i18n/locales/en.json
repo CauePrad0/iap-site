@@ -47,7 +47,6 @@
   "home": {
     "title": "Welcome to the Ana Prado Institution",
     "historyButton": "Our Story",
-    "impactTitle": "Our work in numbers",
     "cardsTitle": "How we can walk together",
     "cards": {
       "works": {
@@ -159,7 +158,24 @@
   "contribute": {
     "title": "Contribute",
     "intro": "Every contribution, of any size, makes a difference in the lives of families in Pau Amarelo. Thank you for being here!",
-    "numbersTitle": "Transparency",
+    "journey": {
+      "title": "Where your contribution goes",
+      "steps": [
+        {
+          "title": "You contribute",
+          "text": "Through Pix, Zelle, or with goods and services. Every contribution counts, whatever its size."
+        },
+        {
+          "title": "It becomes care",
+          "text": "It sustains the Institution's work, such as food distribution."
+        },
+        {
+          "title": "It reaches families",
+          "text": "And it reaches families in Pau Amarelo up close, with the care Ana Prado taught us."
+        }
+      ],
+      "note": "Thank you for being part of this story!"
+    },
     "pix": {
       "title": "Pix",
       "subtitle": "For contributions in Brazilian reais",

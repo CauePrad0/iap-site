@@ -7,18 +7,6 @@ export type { Lang, TestimonialDTO as Testimonial, TestimonialStatus, AdminDTO a
 
 export type Localized = Record<Lang, string>;
 
-/** Número de destaque (impacto ou financeiro) */
-export interface Stat {
-  /** Número exibido. Use número puro (ex.: 1200), sem pontos. */
-  value: number;
-  /** 'number' (padrão), 'currencyBRL' (R$) ou 'currencyUSD' (US$) */
-  format?: 'number' | 'currencyBRL' | 'currencyUSD';
-  /** Texto curto antes/depois do número (ex.: '+', ' kg') */
-  prefix?: string;
-  suffix?: string;
-  label: Localized;
-}
-
 export interface HistorySection {
   title: string;
   paragraphs: string[];
