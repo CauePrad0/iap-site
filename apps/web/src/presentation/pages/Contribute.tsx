@@ -7,7 +7,7 @@ import { mailto } from '../utils/mailto';
 import { usePageMeta } from '../hooks/usePageMeta';
 import PageHero from '../components/PageHero';
 import RecurringContributionForm from '../components/RecurringContributionForm';
-import Stats from '../components/Stats';
+import ContributionJourney from '../components/ContributionJourney';
 import Grainient from '../effects/Grainient';
 import { CopyIcon, HeartIcon, MailIcon } from '../icons';
 import { Reveal } from '../motion';
@@ -23,7 +23,7 @@ export default function Contribute() {
       <PageHero index="05" label={t('nav.contribute')} title={t('contribute.title')} intro={t('contribute.intro')} />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <Stats title={t('contribute.numbersTitle')} stats={site.financialNumbers} />
+        <ContributionJourney />
 
         <div className="mt-16 grid gap-6 lg:grid-cols-[1.45fr_1fr]">
           {/* PIX */}

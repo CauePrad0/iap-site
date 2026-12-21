@@ -38,7 +38,7 @@ Acolhedora, de confiança e cheia de cuidado, como a casa de Ana Prado:
 - **Cores**: creme `#FBF6EC`, pêssego `#F8DFCB`, sálvia `#5C7550`, verde-folha `#3E5535`, dourado `#D2AB6B` e terracota `#C7714A`.
 - **Formas**: tudo arredondado (botões em pílula, cartões macios, foto numa moldura orgânica), rabiscos feitos à mão (coração, folhinha, sublinhado) que se desenham ao aparecer.
 - **Gradiente animado com grão** (`effects/Grainient.tsx`, WebGL) em tons de sol e de folha, nas chamadas e no rodapé.
-- **Movimento calmo** com [motion](https://motion.dev): títulos que surgem palavra por palavra, conteúdo que aparece ao rolar, números que contam, transição suave entre páginas (`presentation/motion/`).
+- **Movimento calmo** com [motion](https://motion.dev): títulos que surgem palavra por palavra, conteúdo que aparece ao rolar, transição suave entre páginas (`presentation/motion/`).
 - **Ícones animados** no estilo dos *animated state icons* do 21st.dev (`presentation/icons/`).
 - Desempenho: só `transform`/`opacity` são animados; o gradiente roda em meia resolução e pausa fora da tela.
 - Acessibilidade: respeita "reduzir movimento" e "aumentar contraste"; leitores de tela recebem os títulos inteiros.
@@ -88,7 +88,7 @@ npm start            # roda a API compilada (defina WEB_DIST=apps/web/dist para 
 
 | O quê | Arquivo |
 |---|---|
-| E-mail de contato, Pix, Zelle, números, redes sociais, **foto de fundo** | `apps/web/src/config/site.ts` |
+| E-mail de contato, Pix, Zelle, redes sociais, **foto de fundo** | `apps/web/src/config/site.ts` |
 | Texto da Inicial e da Nossa História (por idioma) | `apps/web/src/content/pt.json`, `es.json`, `en.json` |
 | Obras (cartões da página Obras) | `apps/web/src/content/works.json` |
 | Textos da interface (menus, botões, formulários) | `apps/web/src/infrastructure/i18n/locales/*.json` |

@@ -1,7 +1,7 @@
 /**
  * CONFIGURAÇÃO CENTRAL DO SITE
  * ---------------------------------------------------------------
- * Tudo que costuma mudar (contatos, Pix, Zelle, números, redes sociais,
+ * Tudo que costuma mudar (contatos, Pix, Zelle, redes sociais,
  * fotos de fundo) está aqui. Edite os valores e salve: o site atualiza sozinho.
  *
  * Textos com tradução usam o formato { pt: '...', es: '...', en: '...' }.
@@ -10,7 +10,7 @@
  * Termos da casa: sempre "Instituição" e sempre
  * "contribuir/contribuição" em todos os idiomas.
  */
-import type { Localized, Stat } from '../domain/types';
+import type { Localized } from '../domain/types';
 
 export const site = {
   /** E-mail que recebe voluntários e contribuições de itens (botões de e-mail) */
@@ -35,20 +35,6 @@ export const site = {
   /** Foto pequena de vovó Ana na capa */
   anaPhoto: '/images/ana.jpg',
 
-  /** Números de impacto (página Inicial). Recomendado: 3 ou 4. */
-  impactNumbers: [
-    { value: 120, prefix: '+', label: { pt: 'famílias atendidas', es: 'familias atendidas', en: 'families served' } },
-    { value: 1500, suffix: ' kg', label: { pt: 'de carne distribuídos', es: 'de carne distribuidos', en: 'of meat distributed' } },
-    { value: 40, label: { pt: 'voluntários', es: 'voluntarios', en: 'volunteers' } },
-    { value: 3, label: { pt: 'anos de atuação', es: 'años de actividad', en: 'years of work' } },
-  ] satisfies Stat[],
-
-  /** Números financeiros (página Contribuir) */
-  financialNumbers: [
-    { value: 25000, format: 'currencyBRL', label: { pt: 'recebidos em contribuições em 2025', es: 'recibidos en contribuciones en 2025', en: 'received in contributions in 2025' } },
-    { value: 100, suffix: '%', label: { pt: 'das contribuições vão para as obras', es: 'de las contribuciones va a las obras', en: 'of contributions go to our projects' } },
-    { value: 35, format: 'currencyBRL', label: { pt: 'alimentam uma família por uma semana', es: 'alimentan a una familia por una semana', en: 'feed a family for a week' } },
-  ] satisfies Stat[],
 
   pix: {
     key: '05.564.028/0001-75',
