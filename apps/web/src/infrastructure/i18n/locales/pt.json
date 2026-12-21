@@ -182,6 +182,7 @@
       "keyLabel": "Chave Pix",
       "keyType": "Tipo de chave",
       "holder": "Favorecido",
+      "holderNote": "É este o nome que aparece no app do banco: a Instituição Ana Prado foi registrada em 2003 como Instituição Família de Deus.",
       "bank": "Banco",
       "copy": "Copiar chave",
       "copied": "Chave copiada!",

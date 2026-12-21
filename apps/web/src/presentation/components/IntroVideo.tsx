@@ -7,12 +7,12 @@ const VIDEO_SRC = '/videos/entrada.mp4';
 const POSTER_SRC = '/videos/entrada-poster.jpg';
 const SEEN_KEY = 'iap-intro-vista';
 
-/** O vídeo de abertura toca só uma vez por visita e nunca para quem pede menos movimento */
+/** O vídeo de abertura toca só na primeira visita (por aparelho) e nunca para quem pede menos movimento */
 export function shouldPlayIntro(): boolean {
   if (typeof window === 'undefined') return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   try {
-    return sessionStorage.getItem(SEEN_KEY) !== '1';
+    return localStorage.getItem(SEEN_KEY) !== '1';
   } catch {
     return true;
   }
@@ -20,7 +20,7 @@ export function shouldPlayIntro(): boolean {
 
 function markSeen() {
   try {
-    sessionStorage.setItem(SEEN_KEY, '1');
+    localStorage.setItem(SEEN_KEY, '1');
   } catch {
     /* navegação privada sem storage: tudo bem, só toca de novo */
   }

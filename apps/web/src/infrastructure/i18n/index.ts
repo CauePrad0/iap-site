@@ -9,20 +9,25 @@ import { LOCALE } from '../../domain/types';
 export { LANGS, LOCALE };
 const STORAGE_KEY = 'iap-lang';
 
-
-function readStoredLang(): Lang {
+/** Escolha salva → idioma do aparelho (o primeiro que o site tem) → português */
+function initialLang(): Lang {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && (LANGS as readonly string[]).includes(saved)) return saved as Lang;
   } catch {
     /* localStorage indisponível (modo privado etc.) */
   }
-  return 'pt'; // Português é o padrão
+  for (const tag of navigator.languages ?? []) {
+    const base = tag.toLowerCase().split('-')[0];
+    const match = LANGS.find((l) => l === base);
+    if (match) return match;
+  }
+  return 'pt';
 }
 
 i18n.use(initReactI18next).init({
   resources: { pt: { translation: pt }, es: { translation: es }, en: { translation: en } },
-  lng: readStoredLang(),
+  lng: initialLang(),
   fallbackLng: 'pt',
   interpolation: { escapeValue: false }, // o React já protege contra XSS
 });

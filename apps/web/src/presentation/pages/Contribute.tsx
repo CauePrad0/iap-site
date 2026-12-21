@@ -23,9 +23,7 @@ export default function Contribute() {
       <PageHero index="05" label={t('nav.contribute')} title={t('contribute.title')} intro={t('contribute.intro')} />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <ContributionJourney />
-
-        <div className="mt-16 grid gap-6 lg:grid-cols-[1.45fr_1fr]">
+        <div className="grid gap-6 lg:grid-cols-[1.45fr_1fr]">
           {/* PIX */}
           <Reveal className="sheet px-6 py-8 sm:px-10 sm:py-12">
             <section aria-labelledby="pix-title">
@@ -48,6 +46,7 @@ export default function Contribute() {
                     <Row label={t('contribute.pix.holder')} value={site.pix.holder} />
                     <Row label={t('contribute.pix.bank')} value={site.pix.bank} />
                   </dl>
+                  <p className="mt-3 text-ink-soft">{t('contribute.pix.holderNote')}</p>
                 </div>
                 <motion.figure
                   className="mx-auto text-center"
@@ -88,37 +87,43 @@ export default function Contribute() {
           </Reveal>
         </div>
 
+        <div className="mt-20">
+          <ContributionJourney />
+        </div>
+
         {/* Contribuidor recorrente: cadastro para receber lembretes */}
         <RecurringContributionForm />
 
-        {/* Contribuições que não são dinheiro */}
-        <Reveal as="section" className="mt-16 grid items-center gap-8 rounded-[36px] bg-peach-light px-7 py-10 sm:px-12 md:grid-cols-[auto_1fr_auto] md:gap-12">
-          <motion.span
-            className="flex h-20 w-20 items-center justify-center rounded-full bg-white text-terracotta shadow-sm"
-            initial="rest"
-            whileInView="hover"
-            viewport={{ once: true }}
-          >
-            <HeartIcon size={38} />
-          </motion.span>
-          <div>
-            <h2 className="font-display text-3xl leading-tight sm:text-4xl">{t('contribute.inKind.title')}</h2>
-            <p className="mt-3 max-w-2xl text-lg text-ink-soft">{t('contribute.inKind.text')}</p>
-          </div>
-          <div>
-            <motion.a
-              href={mailto(site.contactEmail, t('contribute.inKind.subject'), t('contribute.inKind.body'))}
-              className="btn btn-warm"
+        {/* Contribuições que não são dinheiro (combinadas por e-mail) */}
+        {site.contactEmail && (
+          <Reveal as="section" className="mt-16 grid items-center gap-8 rounded-[36px] bg-peach-light px-7 py-10 sm:px-12 md:grid-cols-[auto_1fr_auto] md:gap-12">
+            <motion.span
+              className="flex h-20 w-20 items-center justify-center rounded-full bg-white text-terracotta shadow-sm"
               initial="rest"
-              whileHover="hover"
-              whileFocus="hover"
+              whileInView="hover"
+              viewport={{ once: true }}
             >
-              <MailIcon />
-              {t('contribute.inKind.button')}
-            </motion.a>
-            <p className="mt-2 text-sm text-ink-soft">{site.contactEmail}</p>
-          </div>
-        </Reveal>
+              <HeartIcon size={38} />
+            </motion.span>
+            <div>
+              <h2 className="font-display text-3xl leading-tight sm:text-4xl">{t('contribute.inKind.title')}</h2>
+              <p className="mt-3 max-w-2xl text-lg text-ink-soft">{t('contribute.inKind.text')}</p>
+            </div>
+            <div>
+              <motion.a
+                href={mailto(site.contactEmail, t('contribute.inKind.subject'), t('contribute.inKind.body'))}
+                className="btn btn-warm"
+                initial="rest"
+                whileHover="hover"
+                whileFocus="hover"
+              >
+                <MailIcon />
+                {t('contribute.inKind.button')}
+              </motion.a>
+              <p className="mt-2 text-sm text-ink-soft">{site.contactEmail}</p>
+            </div>
+          </Reveal>
+        )}
       </div>
     </div>
   );
@@ -133,6 +138,7 @@ function pixKeyToCopy(key: string) {
 }
 
 function Row({ label, value, big = false }: { label: string; value: string; big?: boolean }) {
+  if (!value) return null; // ainda não informado em site.ts
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
       <dt className="font-bold text-ink-soft">{label}</dt>

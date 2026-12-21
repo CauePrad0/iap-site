@@ -94,7 +94,7 @@ npm start            # roda a API compilada (defina WEB_DIST=apps/web/dist para 
 | Textos da interface (menus, botões, formulários) | `apps/web/src/infrastructure/i18n/locales/*.json` |
 | Fotos e imagens | `apps/web/public/images/` |
 
-Procure por **`[PREENCHER]`** para achar tudo que ainda é placeholder.
+**Ainda falta preencher** em `site.ts`: `contactEmail`, `zelle.recipient`, `zelle.bank` e as redes sociais. Enquanto um campo está vazio (`''`), o site esconde o que depende dele: sem `contactEmail`, não aparecem o contato do rodapé, a chamada para voluntários (Obras) nem a de itens e serviços (Contribuir).
 
 ### Foto de fundo (qualidade máxima)
 A foto é servida **exatamente como o arquivo original**, sem recompressão, sem filtro e sem véu por cima. Para trocar:

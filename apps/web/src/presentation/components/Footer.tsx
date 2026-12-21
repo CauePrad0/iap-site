@@ -49,41 +49,45 @@ export default function Footer() {
               </ul>
             </nav>
 
-            <div>
-              <p className="font-bold text-gold-light">{t('footer.contact')}</p>
-              <motion.a
-                href={`mailto:${site.contactEmail}`}
-                initial="rest"
-                whileHover="hover"
-                whileFocus="hover"
-                className="mt-2 inline-flex min-h-11 items-center gap-2 break-all text-lg text-white/90 hover:text-peach"
-              >
-                <MailIcon size={20} />
-                {site.contactEmail}
-              </motion.a>
-              {socials.length > 0 && (
-                <ul className="mt-5 flex gap-2" aria-label={t('footer.followUs')}>
-                  {socials.map(({ href, label, Icon }) => (
-                    <li key={label}>
-                      <motion.a
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        initial="rest"
-                        whileHover="hover"
-                        whileFocus="hover"
-                        className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-white hover:text-forest"
-                      >
-                        <Icon />
-                        <span className="sr-only">
-                          {label} {t('a11y.newTab')}
-                        </span>
-                      </motion.a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+            {(site.contactEmail || socials.length > 0) && (
+              <div>
+                <p className="font-bold text-gold-light">{t('footer.contact')}</p>
+                {site.contactEmail && (
+                  <motion.a
+                    href={`mailto:${site.contactEmail}`}
+                    initial="rest"
+                    whileHover="hover"
+                    whileFocus="hover"
+                    className="mt-2 inline-flex min-h-11 items-center gap-2 break-all text-lg text-white/90 hover:text-peach"
+                  >
+                    <MailIcon size={20} />
+                    {site.contactEmail}
+                  </motion.a>
+                )}
+                {socials.length > 0 && (
+                  <ul className="mt-5 flex gap-2" aria-label={t('footer.followUs')}>
+                    {socials.map(({ href, label, Icon }) => (
+                      <li key={label}>
+                        <motion.a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          initial="rest"
+                          whileHover="hover"
+                          whileFocus="hover"
+                          className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-white hover:text-forest"
+                        >
+                          <Icon />
+                          <span className="sr-only">
+                            {label} {t('a11y.newTab')}
+                          </span>
+                        </motion.a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="mt-10 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/15 pt-6 text-sm text-white/70 sm:flex-row sm:items-center">
