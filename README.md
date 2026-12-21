@@ -94,7 +94,7 @@ npm start            # roda a API compilada (defina WEB_DIST=apps/web/dist para 
 | Textos da interface (menus, botões, formulários) | `apps/web/src/infrastructure/i18n/locales/*.json` |
 | Fotos e imagens | `apps/web/public/images/` |
 
-**Ainda falta preencher** em `site.ts`: `contactEmail`, `zelle.recipient`, `zelle.bank` e as redes sociais. Enquanto um campo está vazio (`''`), o site esconde o que depende dele: sem `contactEmail`, não aparecem o contato do rodapé, a chamada para voluntários (Obras) nem a de itens e serviços (Contribuir).
+**Ainda falta preencher** em `site.ts`: `zelle.bank` e as redes sociais. Campo vazio (`''`) fica escondido no site. Sem `contactEmail`, também somem o contato do rodapé, a chamada para voluntários (Obras) e a de itens e serviços (Contribuir).
 
 ### Foto de fundo (qualidade máxima)
 A foto é servida **exatamente como o arquivo original**, sem recompressão, sem filtro e sem véu por cima. Para trocar:
@@ -116,6 +116,8 @@ Em `apps/web/src/content/works.json`, copie um bloco (há um modelo com `"hidden
   "pt": { "title": "Biblioteca", "summary": "…", "details": ["…"], "facts": ["Quando: …"] },
   "es": { … }, "en": { … } }
 ```
+Fotos: preencha `photos` como na obra "Distribuição de alimentos" (`src`, versão leve `small` com 640 px de largura se deitada ou 480 px se em pé, `width`, `height`, `alt` e `caption` nos 3 idiomas). Elas aparecem num carrossel automático, em quadro quadrado: `focus` escolhe a parte da foto que fica visível (ex.: `"50% 20%"` mostra mais o topo). Publique só com autorização de quem aparece.
+
 Ícones: `basket`, `cookie`, `book`, `hands`, `heart`. Sem tradução, aparece o texto em português.
 
 ---

@@ -27,10 +27,23 @@ export interface WorkText {
   facts: string[];
 }
 
+/** Foto de uma obra. `small` é a versão leve, usada no celular. */
+export interface WorkPhoto {
+  src: string;
+  small: string;
+  width: number;
+  height: number;
+  /** Parte da foto que fica visível no quadro quadrado (CSS object-position) */
+  focus?: string;
+  alt: Localized;
+  caption: Localized;
+}
+
 export interface Work {
   id: string;
   icon?: string;
   image?: string;
+  photos?: WorkPhoto[];
   hidden?: boolean;
   pt: WorkText;
   es: WorkText;
@@ -42,6 +55,7 @@ export interface LocalizedWork {
   id: string;
   icon?: string;
   image?: string;
+  photos: WorkPhoto[];
   text: WorkText;
 }
 

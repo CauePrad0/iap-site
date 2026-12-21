@@ -103,6 +103,13 @@
     "more": "Learn more",
     "less": "Show less",
     "empty": "We will publish our projects here soon.",
+    "carousel": {
+      "role": "carousel",
+      "label": "Photos: {{title}}",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "position": "Photo {{current}} of {{total}}"
+    },
     "volunteerTitle": "Want to help with your time or talent?",
     "volunteerText": "You can volunteer at our activities or offer a service (health, education, repairs, transportation…). Send us an email telling us how you would like to help.",
     "volunteerButton": "I want to volunteer / offer services",

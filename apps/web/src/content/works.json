@@ -3,6 +3,59 @@
     "id": "distribuicao-de-alimentos",
     "icon": "basket",
     "image": "",
+    "photos": [
+      {
+        "src": "/images/obras/alimentos-familias.webp",
+        "small": "/images/obras/alimentos-familias-p.webp",
+        "width": 1280,
+        "height": 960,
+        "focus": "25% 50%",
+        "alt": {
+          "pt": "Moradores reunidos em frente ao portão da Instituição, num dia de sol",
+          "es": "Vecinos reunidos frente al portón de la Institución, en un día de sol",
+          "en": "Neighbors gathered in front of the Institution's gate on a sunny day"
+        },
+        "caption": {
+          "pt": "A comunidade reunida em frente à Instituição.",
+          "es": "La comunidad reunida frente a la Institución.",
+          "en": "The community gathered in front of the Institution."
+        }
+      },
+      {
+        "src": "/images/obras/alimentos-mensagem.webp",
+        "small": "/images/obras/alimentos-mensagem-p.webp",
+        "width": 960,
+        "height": 1280,
+        "focus": "50% 70%",
+        "alt": {
+          "pt": "Um homem fala no portão para um grupo de pessoas que escuta em pé",
+          "es": "Un hombre habla en el portón a un grupo de personas que escucha de pie",
+          "en": "A man speaks at the gate to a group of people standing and listening"
+        },
+        "caption": {
+          "pt": "Primeiro, louvor e uma mensagem.",
+          "es": "Primero, alabanza y un mensaje.",
+          "en": "First, worship and a message."
+        }
+      },
+      {
+        "src": "/images/obras/alimentos-separados.webp",
+        "small": "/images/obras/alimentos-separados-p.webp",
+        "width": 960,
+        "height": 1280,
+        "focus": "50% 35%",
+        "alt": {
+          "pt": "Duas pessoas organizam os alimentos já separados em saquinhos",
+          "es": "Dos personas organizan los alimentos ya separados en bolsitas",
+          "en": "Two people organize food already packed in small bags"
+        },
+        "caption": {
+          "pt": "Os alimentos já separados para as famílias.",
+          "es": "Los alimentos ya separados para las familias.",
+          "en": "Food packed and ready for the families."
+        }
+      }
+    ],
     "hidden": false,
     "pt": {
       "title": "Distribuição de alimentos",
@@ -51,6 +104,7 @@
     "id": "modelo-nova-obra",
     "icon": "cookie",
     "image": "",
+    "photos": [],
     "hidden": true,
     "pt": {
       "title": "Modelo: Biscoitos",

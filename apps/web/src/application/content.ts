@@ -19,5 +19,5 @@ export function getPageContent(lang: Lang): PageContent {
 export function getVisibleWorks(lang: Lang): LocalizedWork[] {
   return works
     .filter((w) => !w.hidden)
-    .map((w) => ({ id: w.id, icon: w.icon, image: w.image || undefined, text: w[lang]?.title ? w[lang] : w.pt }));
+    .map((w) => ({ id: w.id, icon: w.icon, image: w.image || undefined, photos: w.photos ?? [], text: w[lang]?.title ? w[lang] : w.pt }));
 }
