@@ -18,7 +18,7 @@ export const site = {
    * Enquanto estiver '' (vazio), o contato do rodapé, a chamada para voluntários
    * (Obras) e a de itens e serviços (Contribuir) ficam escondidos.
    */
-  contactEmail: '',
+  contactEmail: 'betty@iaprado.org',
 
   /** Endereço / cidade exibido no rodapé */
   location: 'Pau Amarelo, Paulista – PE, Brasil',
@@ -45,12 +45,13 @@ export const site = {
     keyType: { pt: 'CNPJ', es: 'CNPJ', en: 'CNPJ (Brazilian tax ID)' } as Localized,
     holder: 'Instituição Família de Deus',
     bank: 'Banco do Brasil',
+    /** QR Code Pix fixo (sem valor), gerado a partir da chave acima. Trocou a chave? Gere outro. */
     qrImage: '/images/qrcode-pix.png',
   },
 
   zelle: {
     /** Nome do titular ('' = não aparece) */
-    recipient: '',
+    recipient: 'Renato Prado (Instituição Ana Prado)',
     /** E-mail ou telefone cadastrado no Zelle */
     contact: 'contributions@iaprado.org',
     /** Banco nos EUA ('' = não aparece) */

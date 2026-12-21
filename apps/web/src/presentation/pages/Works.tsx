@@ -7,6 +7,7 @@ import { useWorks } from '../hooks/useContent';
 import { mailto } from '../utils/mailto';
 import { usePageMeta } from '../hooks/usePageMeta';
 import PageHero from '../components/PageHero';
+import PhotoCarousel from '../components/PhotoCarousel';
 import Grainient from '../effects/Grainient';
 import { HandsIcon, MailIcon, NamedIcon } from '../icons';
 import { LeafDoodle } from '../components/Doodles';
@@ -82,68 +83,74 @@ function WorkItem({ work }: { work: LocalizedWork }) {
   const [open, setOpen] = useState(false);
   const detailsId = useId();
   const { title, summary, details, facts } = work.text;
+  const hasPhotos = work.photos.length > 0;
 
   return (
-    <motion.article initial="rest" whileHover="hover" className="grid gap-6 py-8 md:grid-cols-[4rem_1fr_1fr] md:gap-10 md:py-10">
-      <div className="flex items-center gap-4 md:flex-col md:items-start">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-peach text-terracotta-dark" aria-hidden="true">
-          <NamedIcon name={work.icon} size={32} />
-        </span>
+    <motion.article initial="rest" whileHover="hover" className={`grid gap-6 py-8 md:py-10 ${hasPhotos ? 'md:grid-cols-2 md:gap-12' : 'md:grid-cols-[4rem_1fr_1fr] md:gap-10'}`}>
+      {/* Com fotos: texto numa coluna e carrossel na outra. Sem fotos ("contents"): ícone, texto e detalhes em três colunas */}
+      <div className={hasPhotos ? 'flex flex-col gap-6 md:justify-center' : 'contents'}>
+        <div className="flex items-center gap-4 md:flex-col md:items-start">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-peach text-terracotta-dark" aria-hidden="true">
+            <NamedIcon name={work.icon} size={32} />
+          </span>
+        </div>
+
+        <div>
+          {work.image && <img src={work.image} alt="" loading="lazy" className="mb-6 aspect-[16/10] w-full rounded-2xl object-cover" />}
+          <h2 className="font-display text-4xl leading-tight sm:text-[2.6rem]">{title}</h2>
+          <p className="mt-4 text-lg">{summary}</p>
+        </div>
+
+        <div>
+          {facts.length > 0 && (
+            <ul className="space-y-2">
+              {facts.map((f, i) => (
+                <li key={i} className="flex gap-3 text-lg text-ink-soft">
+                  <span aria-hidden="true" className="mt-[0.55em] h-2.5 w-2.5 shrink-0 rounded-full bg-gold" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+          )}
+          {details.length > 0 && (
+            <>
+              <AnimatePresence initial={false}>
+                {open && (
+                  <motion.div
+                    id={detailsId}
+                    key="details"
+                    className="overflow-hidden"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.5, ease: EASE }}
+                  >
+                    <div className="prose-iap pt-5">
+                      {details.map((d, i) => (
+                        <p key={i}>{d}</p>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls={open ? detailsId : undefined}
+                onClick={() => setOpen((o) => !o)}
+                className="btn btn-ghost btn-sm mt-6"
+              >
+                {open ? t('works.less') : t('works.more')}
+                <motion.span aria-hidden="true" animate={{ rotate: open ? 45 : 0 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }} className="text-xl leading-none">
+                  +
+                </motion.span>
+              </button>
+            </>
+          )}
+        </div>
       </div>
 
-      <div>
-        {work.image && <img src={work.image} alt="" loading="lazy" className="mb-6 aspect-[16/10] w-full rounded-2xl object-cover" />}
-        <h2 className="font-display text-4xl leading-tight sm:text-[2.6rem]">{title}</h2>
-        <p className="mt-4 text-lg">{summary}</p>
-      </div>
-
-      <div>
-        {facts.length > 0 && (
-          <ul className="space-y-2">
-            {facts.map((f, i) => (
-              <li key={i} className="flex gap-3 text-lg text-ink-soft">
-                <span aria-hidden="true" className="mt-[0.55em] h-2.5 w-2.5 shrink-0 rounded-full bg-gold" />
-                {f}
-              </li>
-            ))}
-          </ul>
-        )}
-        {details.length > 0 && (
-          <>
-            <AnimatePresence initial={false}>
-              {open && (
-                <motion.div
-                  id={detailsId}
-                  key="details"
-                  className="overflow-hidden"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.5, ease: EASE }}
-                >
-                  <div className="prose-iap pt-5">
-                    {details.map((d, i) => (
-                      <p key={i}>{d}</p>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={open ? detailsId : undefined}
-              onClick={() => setOpen((o) => !o)}
-              className="btn btn-ghost btn-sm mt-6"
-            >
-              {open ? t('works.less') : t('works.more')}
-              <motion.span aria-hidden="true" animate={{ rotate: open ? 45 : 0 }} transition={{ type: 'spring', stiffness: 400, damping: 25 }} className="text-xl leading-none">
-                +
-              </motion.span>
-            </button>
-          </>
-        )}
-      </div>
+      {hasPhotos && <PhotoCarousel photos={work.photos} title={title} />}
     </motion.article>
   );
 }
